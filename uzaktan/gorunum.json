@@ -35,5 +35,11 @@
     "icerikAyarlari": false,
     "profilAlani": true,
     "profilEkle": true
+  },
+  "canli": {
+    "acik": true,
+    "adres": "https://raw.githubusercontent.com/darknesslord19/Tarama-player/refs/heads/main/tr.m3u",
+    "gizliKategoriler": [],
+    "gizliKanallar": []
   }
 }
