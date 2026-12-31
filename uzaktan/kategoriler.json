@@ -248,15 +248,6 @@
    "sirala": "populer"
   },
   {
-   "id": "yerli-dizi",
-   "ad": "Yerli Diziler",
-   "tip": "raf",
-   "tur": "dizi",
-   "filtre": "dil",
-   "deger": "tr",
-   "sirala": "populer"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -514,6 +505,15 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "yerli-dizi",
+   "ad": "Yerli Diziler",
+   "tip": "raf",
+   "tur": "dizi",
+   "filtre": "dil",
+   "deger": "tr",
+   "sirala": "populer"
   },
   {
    "id": "yeni-film",
