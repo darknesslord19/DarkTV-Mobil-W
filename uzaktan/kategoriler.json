@@ -183,14 +183,6 @@
    "deger": "119"
   },
   {
-   "id": "top-prime-dizi",
-   "ad": "Prime Top 10 Dizi",
-   "tip": "top10",
-   "tur": "dizi",
-   "filtre": "platform",
-   "deger": "119"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -448,6 +440,14 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "top-prime-dizi",
+   "ad": "Prime Top 10 Dizi",
+   "tip": "top10",
+   "tur": "dizi",
+   "filtre": "platform",
+   "deger": "119"
   },
   {
    "id": "top-disney-film",
