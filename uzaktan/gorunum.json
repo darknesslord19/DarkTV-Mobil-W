@@ -23,8 +23,6 @@
     "radyo": true,
     "telefon": true,
     "sozler": true,
-    "gizli": [
-      "damarturkfm"
-    ]
+    "gizli": []
   }
 }
