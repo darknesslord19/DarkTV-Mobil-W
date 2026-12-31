@@ -1870,7 +1870,7 @@
     <string name="addon_already_installed">Ta dodatek je že nameščen.</string>
     <string name="addon_invalid_url">Vnesite veljaven URL dodatka</string>
     <string name="addon_load_manifest_failed">Manifesta ni bilo mogoče naložiti</string>
-    <string name="app_brand_name">Dark TV</string>
+    <string name="app_brand_name">Dark Mobil</string>
     <string name="auth_account_deletion_failed">Brisanje računa ni uspelo</string>
     <string name="auth_sign_in_failed">Prijava ni uspela</string>
     <string name="auth_sign_out_failed">Odjava ni uspela</string>

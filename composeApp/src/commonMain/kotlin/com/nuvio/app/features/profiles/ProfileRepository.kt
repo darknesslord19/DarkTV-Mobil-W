@@ -128,7 +128,7 @@ object ProfileRepository {
             _state.value = ProfileState()
             return
         }
-        val profile = NuvioProfile(profileIndex = 1, name = "Dark TV")
+        val profile = NuvioProfile(profileIndex = 1, name = "Dark Mobil")
         _state.value = ProfileState(profiles = listOf(profile), activeProfile = profile, isLoaded = true)
         persist()
     }
