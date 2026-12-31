@@ -109,7 +109,7 @@ internal object DarkTvPanel {
                 val onceki = kayit.kategoriler
                 if (onceki != null && _durum.value.satirlar.isEmpty()) kategorileriUygula(onceki)
                 val yeni = indir("$KOK/kategoriler.json")
-                if (yeni != onceki || onceki == null) {
+                if (yeni != onceki) {
                     kategorileriUygula(yeni)
                     kaydet { it.copy(kategoriler = yeni) }
                 }

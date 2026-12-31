@@ -56,11 +56,26 @@ jobs:
             echo "NUVIO_RELEASE_KEY_PASSWORD=android"
           } > local.properties
 
-      - name: APK derle
+      # Kotlin ve R8 aynı anda bellekte kalırsa makine kapanıyor; iki adıma bölünür.
+      - name: Bellek
+        run: |
+          sudo fallocate -l 12G /swap-ek && sudo chmod 600 /swap-ek && sudo mkswap /swap-ek && sudo swapon /swap-ek
+          free -g
+
+      - name: Kod derle
         run: |
           chmod +x gradlew
-          ./gradlew :androidApp:assembleFullRelease -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore \
-            -Pnuvio.app.versionName="$SURUM" --stacktrace
+          ./gradlew :androidApp:compileFullReleaseKotlin -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore \
+            -Pnuvio.app.versionName="$SURUM" "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1536m -Dfile.encoding=UTF-8" \
+            -Pkotlin.daemon.jvmargs=-Xmx7g --stacktrace
+          ./gradlew --stop
+          pkill -f KotlinCompileDaemon || true
+
+      - name: APK derle
+        run: |
+          ./gradlew :androidApp:assembleFullRelease -x lintVitalFullRelease -x lintVitalAnalyzeFullRelease -x lintVitalReportFullRelease \
+            -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore -Pnuvio.app.versionName="$SURUM" \
+            "-Dorg.gradle.jvmargs=-Xmx9g -XX:MaxMetaspaceSize=1536m -Dfile.encoding=UTF-8" -Pkotlin.daemon.jvmargs=-Xmx3g --stacktrace
 
       - name: Yayınla
         env:
