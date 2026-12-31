@@ -223,14 +223,6 @@
    "deger": "1899"
   },
   {
-   "id": "top-anime-film",
-   "ad": "Anime Top 10 Film",
-   "tip": "top10",
-   "tur": "film",
-   "filtre": "anahtar",
-   "deger": "anime"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -488,6 +480,14 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "top-anime-film",
+   "ad": "Anime Top 10 Film",
+   "tip": "top10",
+   "tur": "film",
+   "filtre": "anahtar",
+   "deger": "anime"
   },
   {
    "id": "top-anime-dizi",
