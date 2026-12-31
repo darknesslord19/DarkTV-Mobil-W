@@ -284,15 +284,6 @@
    "sirala": "populer"
   },
   {
-   "id": "aksiyon",
-   "ad": "Aksiyon",
-   "tip": "raf",
-   "tur": "film",
-   "filtre": "tur",
-   "deger": "28",
-   "sirala": "populer"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -550,6 +541,15 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "aksiyon",
+   "ad": "Aksiyon",
+   "tip": "raf",
+   "tur": "film",
+   "filtre": "tur",
+   "deger": "28",
+   "sirala": "populer"
   },
   {
    "id": "bilimkurgu",
