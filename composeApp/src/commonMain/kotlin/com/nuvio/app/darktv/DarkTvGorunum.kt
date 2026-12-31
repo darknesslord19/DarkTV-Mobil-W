@@ -10,6 +10,7 @@ internal data class DarkTvGorunum(
     val oynatma: DarkTvOynatma = DarkTvOynatma(),
     val drama: DarkTvDramaAyari = DarkTvDramaAyari(),
     val muzik: DarkTvMuzikAyari = DarkTvMuzikAyari(),
+    val canli: DarkTvCanliAyari = DarkTvCanliAyari(),
     val ana: DarkTvAnaAyari = DarkTvAnaAyari(),
     val uygulama: DarkTvUygulamaAyari = DarkTvUygulamaAyari(),
 )
@@ -72,6 +73,17 @@ internal data class DarkTvDramaAyari(
     val yaziBoyu: String = "orta",
     /** Altyazı görünümü: kutu (siyah zemin), kenar (kenarlıklı yazı) */
     val yaziStili: String = "kutu",
+)
+
+/** Canlı TV: panelden verilen M3U listesindeki ücretsiz kanallar. */
+@Serializable
+internal data class DarkTvCanliAyari(
+    val acik: Boolean = true,
+    val adres: String = "",
+    /** Gizlenen grupların listedeki adı (group-title). */
+    val gizliKategoriler: List<String> = emptyList(),
+    /** Gizlenen kanalların anahtarları (kanalAnahtari). */
+    val gizliKanallar: List<String> = emptyList(),
 )
 
 /** Müzik alanı: canlı radyolar ve telefondaki şarkılar. */

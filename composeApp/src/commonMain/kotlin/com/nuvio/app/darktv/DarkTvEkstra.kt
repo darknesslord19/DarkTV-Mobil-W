@@ -10,22 +10,29 @@ internal object DarkTvEkstra {
     const val KOLEKSIYON = "${DarkTvPanel.ON_EK}ekstra"
     const val DRAMA = "${DarkTvPanel.ON_EK}ekstra-drama"
     const val MUZIK = "${DarkTvPanel.ON_EK}ekstra-muzik"
+    const val CANLI = "${DarkTvPanel.ON_EK}ekstra-canli"
 
     private val yuzler = mapOf(
         DRAMA to DarkTvPlatform(renk = 0xFFE0408FL, logo = null, yazi = "DRAMA"),
-        MUZIK to DarkTvPlatform(renk = 0xFF9B4DFFL, logo = null, yazi = "MÜZİK"),
+        MUZIK to DarkTvPlatform(renk = 0xFF9B4DFFL, logo = null, yazi = "RADYO"),
+        CANLI to DarkTvPlatform(renk = 0xFF1FA8A0L, logo = null, yazi = "CANLI TV"),
     )
 
     fun yuz(kutu: String): DarkTvPlatform? = yuzler[kutu]
 
-    fun satir(dramaAcik: Boolean, muzikAcik: Boolean, sira: List<String> = emptyList()): Collection? {
+    fun satir(dramaAcik: Boolean, muzikAcik: Boolean, canliAcik: Boolean, sira: List<String> = emptyList()): Collection? {
         val kutular = buildList {
+            if (canliAcik) add(kutu(CANLI, "Canlı TV"))
             if (muzikAcik && DarkTvMuzik.motor != null) add(kutu(MUZIK, "Radyo"))
             if (dramaAcik && DarkTvDrama.motor != null) add(kutu(DRAMA, "Drama Dizileri"))
         }
         if (kutular.isEmpty()) return null
         val sirali = kutular.sortedBy { k ->
-            val ad = if (k.id == MUZIK) "muzik" else "drama"
+            val ad = when (k.id) {
+                MUZIK -> "muzik"
+                CANLI -> "canli"
+                else -> "drama"
+            }
             sira.indexOf(ad).let { if (it < 0) sira.size else it }
         }
         return Collection(id = KOLEKSIYON, title = "Ekstra", showAllTab = false, folders = sirali)

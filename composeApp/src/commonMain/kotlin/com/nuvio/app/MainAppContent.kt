@@ -2,7 +2,10 @@ package com.nuvio.app
 
 import com.nuvio.app.darktv.DarkTvEkstra
 import com.nuvio.app.darktv.drama.DramaScreen
+import com.nuvio.app.darktv.canli.CANLI_ONEKI
+import com.nuvio.app.darktv.canli.CanliScreen
 import com.nuvio.app.darktv.muzik.MuzikScreen
+import com.nuvio.app.navigation.CanliRoute
 import com.nuvio.app.navigation.DramaRoute
 import com.nuvio.app.navigation.MuzikRoute
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -1587,7 +1590,9 @@ internal fun MainAppContent(
                                 onCollectionsSettingsClick = { navController.navigate(CollectionsRoute(collectionsTitle)) },
                                 onWatchPartySettingsClick = { navController.navigate(PartyRoute(title = watchPartyTitle)) },
                                 onFolderClick = { collectionId, folderId ->
-                                    if (folderId == DarkTvEkstra.MUZIK) {
+                                    if (folderId == DarkTvEkstra.CANLI) {
+                                        navController.navigate(CanliRoute("Canlı TV"))
+                                    } else if (folderId == DarkTvEkstra.MUZIK) {
                                         navController.navigate(MuzikRoute("Radyo"))
                                     } else if (folderId == DarkTvEkstra.DRAMA) {
                                         navController.navigate(DramaRoute("Drama Dizileri"))
@@ -1754,6 +1759,30 @@ internal fun MainAppContent(
                 }
                 entry<MuzikRoute> { route ->
                     MuzikScreen(onBack = rememberGuardedPopBackStack(navController, route))
+                }
+                entry<CanliRoute> { route ->
+                    CanliScreen(onBack = rememberGuardedPopBackStack(navController, route)) { kanal ->
+                        val kimlik = "$CANLI_ONEKI${kanal.anahtar}"
+                        val yayin = PlayerLaunch(
+                            profileId = activePlaybackProfileId,
+                            title = kanal.ad,
+                            sourceUrl = kanal.adres,
+                            sourceHeaders = kanal.basliklar,
+                            streamTitle = kanal.ad,
+                            providerName = "Canlı TV",
+                            logo = kanal.logo.ifBlank { null },
+                            contentType = "tv",
+                            videoId = kimlik,
+                            parentMetaId = kimlik,
+                            parentMetaType = "tv",
+                        )
+                        if (playerSettingsUiState.externalPlayerEnabled) {
+                            coroutineScope.launch { openExternalPlayback(yayin) }
+                        } else {
+                            val launchId = PlayerLaunchStore.put(yayin)
+                            navController.navigate(PlayerRoute(launchId = launchId, title = yayin.title))
+                        }
+                    }
                 }
                 entry<CalendarRoute> { route ->
                     CalendarDestination(route = route, navController = navController)

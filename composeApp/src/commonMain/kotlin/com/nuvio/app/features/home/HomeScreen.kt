@@ -157,7 +157,7 @@ fun HomeScreen(
     }
     val panelDurumu by DarkTvPanel.durum.collectAsStateWithLifecycle()
     val panelGorunumu by DarkTvPanel.gorunum.collectAsStateWithLifecycle()
-    val panelSatirlari = remember(panelDurumu, panelGorunumu.drama.acik, panelGorunumu.muzik.acik) {
+    val panelSatirlari = remember(panelDurumu, panelGorunumu.drama.acik, panelGorunumu.muzik.acik, panelGorunumu.canli) {
         val satirlar = panelDurumu.satirlar
         val yerTutucu = satirlar.firstOrNull { it.ekstraSira != null }
         val ekstra = if (panelDurumu.ekstraGizli) {
@@ -166,6 +166,7 @@ fun HomeScreen(
             DarkTvEkstra.satir(
                 panelGorunumu.drama.acik,
                 panelGorunumu.muzik.acik,
+                panelGorunumu.canli.acik && panelGorunumu.canli.adres.isNotBlank(),
                 yerTutucu?.ekstraSira.orEmpty(),
             )
         }

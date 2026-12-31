@@ -1196,6 +1196,8 @@ object WatchProgressRepository {
         syncRemote: Boolean = true,
         contentEndPercent: Double? = null,
     ) {
+        // Canlı kanallar "İzlemeye devam et" listesine girmez
+        if (session.parentMetaId.startsWith("darktv-canli:")) return
         ensureLoaded()
         upsert(
             session = session,
@@ -1212,6 +1214,8 @@ object WatchProgressRepository {
         syncRemote: Boolean = true,
         contentEndPercent: Double? = null,
     ) {
+        // Canlı kanallar "İzlemeye devam et" listesine girmez
+        if (session.parentMetaId.startsWith("darktv-canli:")) return
         ensureLoaded()
         upsert(
             session = session,
