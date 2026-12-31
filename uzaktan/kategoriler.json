@@ -266,15 +266,6 @@
    "sirala": "yeni"
   },
   {
-   "id": "yeni-dizi",
-   "ad": "Yeni Çıkan Diziler",
-   "tip": "raf",
-   "tur": "dizi",
-   "filtre": "dil",
-   "deger": "en|tr",
-   "sirala": "yeni"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -532,6 +523,15 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "yeni-dizi",
+   "ad": "Yeni Çıkan Diziler",
+   "tip": "raf",
+   "tur": "dizi",
+   "filtre": "dil",
+   "deger": "en|tr",
+   "sirala": "yeni"
   },
   {
    "id": "kmyaa0fug",
