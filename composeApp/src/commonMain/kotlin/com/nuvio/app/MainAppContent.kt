@@ -1,8 +1,10 @@
 package com.nuvio.app
 
-import com.nuvio.app.darktv.drama.DarkTvDrama
+import com.nuvio.app.darktv.DarkTvEkstra
 import com.nuvio.app.darktv.drama.DramaScreen
+import com.nuvio.app.darktv.muzik.MuzikScreen
 import com.nuvio.app.navigation.DramaRoute
+import com.nuvio.app.navigation.MuzikRoute
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.tween
@@ -1441,6 +1443,7 @@ internal fun MainAppContent(
                         liquidGlassNativeTabBarSupported = liquidGlassNativeTabBarSupported,
                         liquidGlassNativeTabBarEnabled = liquidGlassNativeTabBarEnabled,
                         onCalendarClick = { navController.navigate(CalendarRoute(calendarTitle)) },
+                        onMuzikClick = { navController.navigate(MuzikRoute("Müzik")) },
                         requests = remember(
                             homeScrollToTopRequests,
                             searchScrollToTopRequests,
@@ -1584,7 +1587,9 @@ internal fun MainAppContent(
                                 onCollectionsSettingsClick = { navController.navigate(CollectionsRoute(collectionsTitle)) },
                                 onWatchPartySettingsClick = { navController.navigate(PartyRoute(title = watchPartyTitle)) },
                                 onFolderClick = { collectionId, folderId ->
-                                    if (collectionId == DarkTvDrama.KOLEKSIYON) {
+                                    if (folderId == DarkTvEkstra.MUZIK) {
+                                        navController.navigate(MuzikRoute("Müzik"))
+                                    } else if (folderId == DarkTvEkstra.DRAMA) {
                                         navController.navigate(DramaRoute("Drama Dizileri"))
                                     } else {
                                     val folderTitle = CollectionRepository.collections.value
@@ -1746,6 +1751,9 @@ internal fun MainAppContent(
                 }
                 entry<DramaRoute> { route ->
                     DramaScreen(onBack = rememberGuardedPopBackStack(navController, route))
+                }
+                entry<MuzikRoute> { route ->
+                    MuzikScreen(onBack = rememberGuardedPopBackStack(navController, route))
                 }
                 entry<CalendarRoute> { route ->
                     CalendarDestination(route = route, navController = navController)

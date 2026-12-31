@@ -25,4 +25,10 @@ actual object CollectionStorage {
     actual fun saveDrama(payload: String) {
         NSUserDefaults.standardUserDefaults.setObject(payload, forKey = "darktv_drama")
     }
+
+    actual fun loadDarkTv(key: String): String? = NSUserDefaults.standardUserDefaults.stringForKey(key)
+
+    actual fun saveDarkTv(key: String, payload: String) {
+        NSUserDefaults.standardUserDefaults.setObject(payload, forKey = key)
+    }
 }

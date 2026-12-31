@@ -7,4 +7,6 @@ internal expect object CollectionStorage {
     fun savePanel(payload: String)
     fun loadDrama(): String?
     fun saveDrama(payload: String)
+    fun loadDarkTv(key: String): String?
+    fun saveDarkTv(key: String, payload: String)
 }

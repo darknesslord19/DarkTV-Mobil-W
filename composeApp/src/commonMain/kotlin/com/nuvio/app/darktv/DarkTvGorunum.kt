@@ -9,6 +9,7 @@ internal data class DarkTvGorunum(
     val etiket: DarkTvEtiket = DarkTvEtiket(),
     val oynatma: DarkTvOynatma = DarkTvOynatma(),
     val drama: DarkTvDramaAyari = DarkTvDramaAyari(),
+    val muzik: DarkTvMuzikAyari = DarkTvMuzikAyari(),
 )
 
 @Serializable
@@ -47,4 +48,15 @@ internal data class DarkTvDramaAyari(
     val depo: String = "https://raw.githubusercontent.com/banadabi/arcanadrama-addons/main/repo.json",
     val bolumSayisi: Boolean = true,
     val otomatikGecis: Boolean = true,
+)
+
+/** Müzik alanı: canlı radyolar ve telefondaki şarkılar. */
+@Serializable
+internal data class DarkTvMuzikAyari(
+    val acik: Boolean = true,
+    val radyo: Boolean = true,
+    val telefon: Boolean = true,
+    val sozler: Boolean = true,
+    /** Gizlenen radyoların anahtarları (radyoAnahtari). */
+    val gizli: List<String> = emptyList(),
 )

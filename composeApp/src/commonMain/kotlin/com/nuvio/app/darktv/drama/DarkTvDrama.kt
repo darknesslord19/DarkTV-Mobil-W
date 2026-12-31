@@ -2,10 +2,7 @@ package com.nuvio.app.darktv.drama
 
 import androidx.compose.runtime.mutableStateMapOf
 import com.nuvio.app.darktv.DarkTvPanel
-import com.nuvio.app.darktv.DarkTvPlatform
 import com.nuvio.app.darktv.kucukTr
-import com.nuvio.app.features.collection.Collection
-import com.nuvio.app.features.collection.CollectionFolder
 import com.nuvio.app.features.collection.CollectionStorage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -47,17 +44,6 @@ internal data class DramaKaydi(
 
 /** Drama alanının listesi: film ve dizi eklentilerinden ayrı, yalnızca kendi deposunu kullanır. */
 internal object DarkTvDrama {
-    const val KOLEKSIYON = "${DarkTvPanel.ON_EK}ekstra"
-    const val KUTU = "${DarkTvPanel.ON_EK}ekstra-drama"
-
-    val ekstraSatiri = Collection(
-        id = KOLEKSIYON,
-        title = "Ekstra",
-        showAllTab = false,
-        folders = listOf(CollectionFolder(id = KUTU, title = "Drama Dizileri", tileShape = "landscape", hideTitle = true)),
-    )
-    val kutuYuzu = DarkTvPlatform(renk = 0xFFE0408FL, logo = null, yazi = "DRAMA")
-
     /** Android tarafı uygulama açılırken yerleştirir. */
     var motor: DramaMotoru? = null
 

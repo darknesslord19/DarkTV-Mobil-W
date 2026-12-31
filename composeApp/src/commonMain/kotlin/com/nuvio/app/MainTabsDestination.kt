@@ -24,6 +24,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.app.darktv.muzik.DarkTvMuzik
+import com.nuvio.app.darktv.muzik.MiniMuzik
+import com.nuvio.app.darktv.muzik.MiniMuzikYuksekligi
+import com.nuvio.app.darktv.muzik.miniMuzikGorunur
+import com.nuvio.app.core.ui.nuvioSafeBottomPadding
 import com.nuvio.app.core.ui.LocalNuvioBottomNavigationOverlayPadding
 import com.nuvio.app.core.ui.LocalNuvioNavBarScrollState
 import com.nuvio.app.core.ui.NuvioNavBarScrollState
@@ -64,6 +69,7 @@ internal fun MainTabsDestination(
     onBack: () -> Unit,
     onTabSelected: (AppScreenTab) -> Unit,
     onCalendarClick: () -> Unit,
+    onMuzikClick: () -> Unit,
     onProfileSelected: (NuvioProfile) -> Unit,
     onAddProfileRequested: () -> Unit,
 ) {
@@ -82,6 +88,7 @@ internal fun MainTabsDestination(
         val navBarHazeState = rememberHazeState()
         val navBarStyleSetting by remember { ThemeSettingsRepository.navBarStyle }.collectAsStateWithLifecycle()
         val navBarGlowEnabled by ThemeSettingsRepository.navBarGlowEnabled.collectAsStateWithLifecycle()
+        val muzikCaliyor = miniMuzikGorunur()
         val floatingNavigationItems = listOf(
             FloatingNavigationItem(
                 selected = selectedTab == AppScreenTab.Home,
@@ -168,7 +175,9 @@ internal fun MainTabsDestination(
         ) { innerPadding ->
             Box(modifier = Modifier.fillMaxSize()) {
                 CompositionLocalProvider(
-                    LocalNuvioBottomNavigationOverlayPadding provides if (useNativeBottomTabs) 49.dp else if (!isTabletLayout && navBarStyleSetting != NavBarStyle.CLASSIC) 72.dp else 0.dp,
+                    LocalNuvioBottomNavigationOverlayPadding provides
+                        (if (useNativeBottomTabs) 49.dp else if (!isTabletLayout && navBarStyleSetting != NavBarStyle.CLASSIC) 72.dp else 0.dp) +
+                        (if (muzikCaliyor) MiniMuzikYuksekligi else 0.dp),
                     LocalNuvioNavBarScrollState provides navBarScrollState,
                 ) {
                     AppTabHost(
@@ -181,6 +190,21 @@ internal fun MainTabsDestination(
                             .then(if (isTabletLayout || navBarStyleSetting != NavBarStyle.CLASSIC) Modifier.hazeSource(state = navBarHazeState) else Modifier)
                             .then(if (navBarStyleSetting == NavBarStyle.ADAPTIVE) Modifier.nestedScroll(navBarScrollState.nestedScrollConnection) else Modifier)
                             .padding(innerPadding),
+                    )
+                }
+
+                if (muzikCaliyor) {
+                    val altBosluk = when {
+                        isTabletLayout -> nuvioSafeBottomPadding(12.dp)
+                        navBarStyleSetting == NavBarStyle.CLASSIC -> innerPadding.calculateBottomPadding() + 8.dp
+                        else -> nuvioSafeBottomPadding(80.dp)
+                    }
+                    MiniMuzik(
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = altBosluk),
+                        onAc = {
+                            DarkTvMuzik.oynaticiAcik.value = true
+                            onMuzikClick()
+                        },
                     )
                 }
 

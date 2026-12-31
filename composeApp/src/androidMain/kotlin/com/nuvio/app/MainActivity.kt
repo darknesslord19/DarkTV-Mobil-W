@@ -1,6 +1,8 @@
 package com.nuvio.app
 
 import com.nuvio.app.darktv.drama.DarkTvDrama
+import com.nuvio.app.darktv.muzik.DarkTvMuzik
+import com.nuvio.app.darktv.muzik.MuzikMotoruAndroid
 import com.nuvio.app.darktv.drama.DramaMotoruAndroid
 import android.content.Intent
 import android.content.res.Configuration
@@ -158,6 +160,7 @@ open class MainActivity : AppCompatActivity() {
         PluginStorage.initialize(applicationContext)
         CollectionMobileSettingsStorage.initialize(applicationContext)
         CollectionStorage.initialize(applicationContext)
+        if (DarkTvMuzik.motor == null) DarkTvMuzik.motor = MuzikMotoruAndroid(applicationContext)
         if (DarkTvDrama.motor == null) DarkTvDrama.motor = DramaMotoruAndroid(applicationContext)
         DownloadsStorage.initialize(applicationContext)
         DownloadsPlatformDownloader.initialize(applicationContext)

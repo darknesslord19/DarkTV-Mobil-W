@@ -37,6 +37,7 @@ internal val navigationSavedStateConfiguration = SavedStateConfiguration {
             subclass(DownloadsRoute::class, DownloadsRoute.serializer())
             subclass(CalendarRoute::class, CalendarRoute.serializer())
             subclass(DramaRoute::class, DramaRoute.serializer())
+            subclass(MuzikRoute::class, MuzikRoute.serializer())
             subclass(PartyRoute::class, PartyRoute.serializer())
             subclass(DownloadShowRoute::class, DownloadShowRoute.serializer())
             subclass(AddonsSettingsRoute::class, AddonsSettingsRoute.serializer())
