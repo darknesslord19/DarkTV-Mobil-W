@@ -307,6 +307,8 @@ temaUygula();
       <label class="anahtar"><span class="yz"><b>Drama alanı</b><small>Ana sayfada Drama kutusu görünür</small></span><input type="checkbox" role="switch" id="g-d-acik"></label>
       <label class="anahtar"><span class="yz"><b>Bölüm sayısını göster</b><small>Afişin üstünde "50 Bölüm" yazar</small></span><input type="checkbox" role="switch" id="g-d-bolumSayisi"></label>
       <label class="anahtar"><span class="yz"><b>Sonraki bölüme geç</b><small>Bölüm bitince kendi devam eder</small></span><input type="checkbox" role="switch" id="g-d-otomatikGecis"></label>
+      <h3>Altyazı boyu</h3><div class="uclu" id="g-yaziBoyu"></div>
+      <h3>Altyazı görünümü</h3><div class="uclu" id="g-yaziStili"></div>
     </div>
   </div>
   <div id="muzik" hidden>
@@ -722,11 +724,12 @@ function ciz(){
 }
 // --- Görünüm: seçimler önce burada denenir, Kaydet'e basınca tek seferde gönderilir
 const GKAPI=API.replace("eklentiler.json","gorunum.json");
-const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true},drama:{acik:true,bolumSayisi:true,otomatikGecis:true},muzik:{acik:true,radyo:true,telefon:true,sozler:true,gizli:[]},ana:{afisHareketi:"yumusak",top10:"dev"},uygulama:{icerikAyarlari:true,profilAlani:true,profilEkle:true}};
+const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true},drama:{acik:true,bolumSayisi:true,otomatikGecis:true,yaziBoyu:"orta",yaziStili:"kutu"},muzik:{acik:true,radyo:true,telefon:true,sozler:true,gizli:[]},ana:{afisHareketi:"yumusak",top10:"dev"},uygulama:{icerikAyarlari:true,profilAlani:true,profilEkle:true}};
 const RENKLER=[["Alev","#f59a23","#b0308f"],["Okyanus","#06a3cc","#035388"],["Kırmızı","#ef3340","#8d0f1f"],["Bordo","#8c1c3a","#47091c"],["Turuncu","#ff7a1a","#c63d00"],["Altın","#f7d774","#c9942a","#241a00"],["Limon","#e6f24a","#a8cf1f","#1b2300"],["Yeşil","#22b45e","#0b6b36"],["Zümrüt","#10b99a","#045e57"],["Turkuaz","#3fe0dc","#17a2b5","#002a30"],["Buz","#dff4ff","#9fcdf0","#0a2436"],["Mavi","#2f7bff","#1741b8"],["Gece","#2c3f8f","#111a45"],["Mor","#9b4dff","#5316b3"],["Leylak","#dcc2ff","#b08bf2","#24103f"],["Pembe","#ff5fa8","#c81d72"],["Neon","#ff2bd6","#6a1bff"],["Gümüş","#eceef2","#a9afbb","#17191e"],["Kömür","#3a3c43","#141518"],["Bakır","#d98a5b","#8a4522"]];
 const GSECIM={yer:[["solserit","Sol üst şerit"],["sagserit","Sağ üst şerit"],["solhap","Sol üst hap"],["saghap","Sağ üst hap"],["solalt","Sol alt şerit"],["altserit","Alt boydan"],["altcam","Alt cam"],["capraz","Çapraz köşe"]],duzen:[["klasik","Klasik"],["polaroid","Polaroid"],["cam","Cam"]],kapsam:[["hepsi","Hepsinde"],["yeni","Yenilerde"],["yok","Kapalı"]]};
 const gkopya=v=>({...v,ana:{...GVARSAYILAN.ana,...(v.ana||{})},uygulama:{...GVARSAYILAN.uygulama,...(v.uygulama||{})},etiket:{...GVARSAYILAN.etiket,...(v.etiket||{})},oynatma:{...GVARSAYILAN.oynatma,...(v.oynatma||{})},drama:{...GVARSAYILAN.drama,...(v.drama||{})},muzik:{...GVARSAYILAN.muzik,...(v.muzik||{}),gizli:[...new Set((v.muzik||{}).gizli||[])].sort()}});
 const ANASECIM={afisHareketi:[["yumusak","Yumuşak"],["belirgin","Belirgin"],["kapali","Kapalı"]],top10:[["dev","Dev rakam"],["kose","Köşe bayrağı"],["altin","Altın madalya"]]};
+const DRAMASECIM={yaziBoyu:[["kucuk","Küçük"],["orta","Orta"],["buyuk","Büyük"]],yaziStili:[["kutu","Siyah kutu"],["kenar","Kenarlıklı"]]};
 const UYGULAMA=["icerikAyarlari","profilAlani","profilEkle"];
 const DRAMA=["acik","bolumSayisi","otomatikGecis"], MUZIK=["acik","radyo","telefon","sozler"];
 let gorKayitli=gkopya({}), gor=gkopya({});
@@ -754,6 +757,11 @@ function gorCiz(){
     const kap=$("g-"+alan);
     if(!kap.children.length) kap.append(...l.map(([v,ad])=>{const b=el("button","",ad); b.type="button"; b.dataset.k=v; b.onclick=()=>{gor.ana[alan]=v; gorCiz()}; return b}));
     [...kap.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===gor.ana[alan]));
+  }
+  for(const [alan,l] of Object.entries(DRAMASECIM)){
+    const kap=$("g-"+alan);
+    if(!kap.children.length) kap.append(...l.map(([v,ad])=>{const b=el("button","",ad); b.type="button"; b.dataset.k=v; b.onclick=()=>{gor.drama[alan]=v; gorCiz()}; return b}));
+    [...kap.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===gor.drama[alan]));
   }
   for(const a of UYGULAMA) $("g-u-"+a).checked=gor.uygulama[a];
   for(const a of ["otomatik","onceTurkce","ayarGoster"]) $("g-"+a).checked=o[a];

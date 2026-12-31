@@ -1,5 +1,11 @@
 package com.nuvio.app.darktv.drama
 
+import com.nuvio.app.darktv.DarkTvPanel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.ui.CaptionStyleCompat
+import androidx.media3.common.text.Cue
+import android.util.TypedValue
+import android.graphics.Typeface
 import android.content.Context
 import android.net.Uri
 import android.view.Gravity
@@ -67,6 +73,7 @@ internal fun DramaOynaticisi(
     bolum: DramaBolum,
     baslangicMs: Long,
     duraklat: Boolean,
+    kontrolAcik: Boolean,
     modifier: Modifier,
     onDurum: (DramaOynatma) -> Unit,
 ) {
@@ -99,6 +106,7 @@ internal fun DramaOynaticisi(
             hazir = bolumHazir,
             baslangicMs = baslangicMs,
             duraklat = duraklat,
+            kontrolAcik = kontrolAcik,
             modifier = modifier,
             onDurum = { durumBildir(it) },
             onAcilmadi = { sira += 1 },
@@ -130,6 +138,21 @@ private fun bolumuHazirla(context: Context, dizi: DramaDizi, bulunan: DramaBagla
     return HazirBolum(link, istemci, basliklar, dosya, tur)
 }
 
+/** Dosyadaki konum bilgisi atılır; yazı hep bizim belirlediğimiz yerde durur. */
+@androidx.annotation.OptIn(UnstableApi::class)
+private fun Cue.altaAl(): Cue =
+    if (text == null) {
+        this
+    } else {
+        buildUpon()
+            .setLine(Cue.DIMEN_UNSET, Cue.TYPE_UNSET)
+            .setLineAnchor(Cue.TYPE_UNSET)
+            .setPosition(Cue.DIMEN_UNSET)
+            .setPositionAnchor(Cue.TYPE_UNSET)
+            .setSize(Cue.DIMEN_UNSET)
+            .build()
+    }
+
 private fun SubtitleFile.turkceMi(): Boolean =
     lang.lowercase().let { it.startsWith("tr") || it.startsWith("tür") || it.startsWith("tur") }
 
@@ -139,6 +162,7 @@ private fun VideoYuzeyi(
     hazir: HazirBolum,
     baslangicMs: Long,
     duraklat: Boolean,
+    kontrolAcik: Boolean,
     modifier: Modifier,
     onDurum: (DramaOynatma) -> Unit,
     onAcilmadi: () -> Unit,
@@ -149,6 +173,7 @@ private fun VideoYuzeyi(
     val durumBildir by rememberUpdatedState(onDurum)
     val acilmadi by rememberUpdatedState(onAcilmadi)
     val kap = remember(context) { VideoKabi(context) }
+    val gorunum by DarkTvPanel.gorunum.collectAsStateWithLifecycle()
 
     val oynatici = remember(hazir) {
         val ag = OkHttpDataSource.Factory(hazir.istemci).setDefaultRequestProperties(hazir.basliklar)
@@ -195,7 +220,7 @@ private fun VideoYuzeyi(
             }
 
             override fun onCues(cueGroup: CueGroup) {
-                kap.altyazi.setCues(cueGroup.cues)
+                kap.altyazi.setCues(cueGroup.cues.map { it.altaAl() })
             }
 
             override fun onPlayerError(error: PlaybackException) {
@@ -245,7 +270,10 @@ private fun VideoYuzeyi(
     AndroidView(
         modifier = modifier,
         factory = { kap },
-        update = { it.keepScreenOn = !duraklat },
+        update = {
+            it.keepScreenOn = !duraklat
+            it.yaziyiAyarla(gorunum.drama.yaziBoyu, gorunum.drama.yaziStili, kontrolAcik)
+        },
     )
 }
 
@@ -258,11 +286,33 @@ private class VideoKabi(context: Context) : FrameLayout(context) {
     init {
         cerceve.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
         cerceve.addView(doku, LayoutParams(MATCH_PARENT, MATCH_PARENT))
-        altyazi.setUserDefaultStyle()
-        altyazi.setUserDefaultTextSize()
-        altyazi.setBottomPaddingFraction(0.27f)
+        altyazi.setApplyEmbeddedStyles(false)
+        altyazi.setApplyEmbeddedFontSizes(false)
+        yaziyiAyarla("orta", "kutu", true)
         addView(cerceve, LayoutParams(MATCH_PARENT, MATCH_PARENT, Gravity.CENTER))
         addView(altyazi, LayoutParams(MATCH_PARENT, MATCH_PARENT))
+    }
+
+    fun yaziyiAyarla(boy: String, stil: String, kontrolAcik: Boolean) {
+        val punto = when (boy) {
+            "kucuk" -> 17f
+            "buyuk" -> 24f
+            else -> 20f
+        }
+        val kenarli = stil == "kenar"
+        altyazi.setStyle(
+            CaptionStyleCompat(
+                android.graphics.Color.WHITE,
+                if (kenarli) android.graphics.Color.TRANSPARENT else 0xB8000000.toInt(),
+                android.graphics.Color.TRANSPARENT,
+                if (kenarli) CaptionStyleCompat.EDGE_TYPE_OUTLINE else CaptionStyleCompat.EDGE_TYPE_NONE,
+                android.graphics.Color.BLACK,
+                Typeface.DEFAULT_BOLD,
+            ),
+        )
+        altyazi.setFixedTextSize(TypedValue.COMPLEX_UNIT_SP, punto)
+        // Tuşlar açıkken yazı onların üstüne çıkar
+        altyazi.setBottomPaddingFraction(if (kontrolAcik) 0.29f else 0.11f)
     }
 
     fun boyutla(boyut: VideoSize) {

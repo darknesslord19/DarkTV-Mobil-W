@@ -1,5 +1,10 @@
 package com.nuvio.app.darktv.drama
 
+import kotlinx.coroutines.delay
+import androidx.compose.ui.draw.alpha
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -121,7 +126,19 @@ private fun BolumAkisi(motor: DramaMotoru, detay: DramaDetay, onKapat: () -> Uni
     var deneme by remember { mutableStateOf(0) }
     val sayfa = sayfalar.settledPage
     val bolum = bolumler[sayfa]
+    var kontrol by remember { mutableStateOf(true) }
+    var dokunma by remember { mutableStateOf(0) }
+    val oynuyor = durum is DramaOynatma.Oynuyor
+    // Hazırlanırken, hatada ve duraklatınca tuşlar ekranda kalır
+    val acik = kontrol || duraklat || !oynuyor
+    LaunchedEffect(kontrol, duraklat, oynuyor, dokunma) {
+        if (kontrol && !duraklat && oynuyor) {
+            delay(3_000)
+            kontrol = false
+        }
+    }
     fun git(hedef: Int) {
+        dokunma += 1
         if (hedef in bolumler.indices) kapsam.launch { sayfalar.animateScrollToPage(hedef) }
     }
     fun baslangic(b: DramaBolum): Long = onceki?.takeIf { it.bolum == b.no }?.konumMs ?: 0L
@@ -129,12 +146,24 @@ private fun BolumAkisi(motor: DramaMotoru, detay: DramaDetay, onKapat: () -> Uni
     LaunchedEffect(sayfa) {
         durum = DramaOynatma.Hazirlaniyor
         duraklat = false
+        kontrol = true
         DarkTvDrama.izlendi(dizi, bolum.no, baslangic(bolum), bolumler.size)
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
         VerticalPager(state = sayfalar, modifier = Modifier.fillMaxSize()) { indeks ->
-            Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+            // Dokununca tuşlar çıkar ya da gizlenir; kaydırma sonraki bölüme geçer
+            Box(
+                modifier = Modifier.fillMaxSize().background(Color.Black)
+                    .clickable(remember { MutableInteractionSource() }, null) {
+                        if (duraklat) {
+                            duraklat = false
+                            kontrol = false
+                        } else {
+                            kontrol = !acik
+                        }
+                    },
+            ) {
                 DramaAfisi(dizi, Modifier.fillMaxSize())
                 Box(modifier = Modifier.fillMaxSize().background(Color(0x73000000)))
                 if (indeks == sayfa) {
@@ -147,6 +176,7 @@ private fun BolumAkisi(motor: DramaMotoru, detay: DramaDetay, onKapat: () -> Uni
                             bolum = buBolum,
                             baslangicMs = baslangic(buBolum),
                             duraklat = duraklat,
+                            kontrolAcik = acik,
                             modifier = Modifier.fillMaxSize(),
                             onDurum = { yeni ->
                                 durum = yeni
@@ -172,21 +202,19 @@ private fun BolumAkisi(motor: DramaMotoru, detay: DramaDetay, onKapat: () -> Uni
                 }
             }
         }
-        // Dokununca duraklat / devam et
-        Box(
-            modifier = Modifier
-                .align(Alignment.Center)
-                .fillMaxWidth(0.7f)
-                .fillMaxHeight(0.45f)
-                .clickable(remember { MutableInteractionSource() }, null) { duraklat = !duraklat },
-        )
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(260.dp)
-                .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xD9000000)))),
-        )
+        AnimatedVisibility(
+            visible = acik,
+            modifier = Modifier.align(Alignment.BottomCenter),
+            enter = fadeIn(),
+            exit = fadeOut(),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(260.dp)
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xD9000000)))),
+            )
+        }
         Box(modifier = Modifier.align(Alignment.Center).padding(horizontal = 28.dp)) {
             when (val d = durum) {
                 DramaOynatma.Hazirlaniyor -> DurumHapi("Hazırlanıyor…", true)
@@ -197,53 +225,67 @@ private fun BolumAkisi(motor: DramaMotoru, detay: DramaDetay, onKapat: () -> Uni
                 else -> if (duraklat) DurumHapi("Duraklatıldı", false)
             }
         }
-        UstSatir("${bolum.no} / ${bolumler.size}", onKapat, Modifier.align(Alignment.TopCenter))
-        Row(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .windowInsetsPadding(WindowInsets.safeDrawing)
-                .padding(start = 16.dp, end = 12.dp, bottom = 18.dp),
-            verticalAlignment = Alignment.Bottom,
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                Text(dizi.ad, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(
-                    text = "${bolum.no}. Bölüm · ${if (dizi.dublaj) "Türkçe Dublaj" else "Altyazılı"}",
-                    modifier = Modifier.padding(top = 2.dp),
-                    color = Color(0xFFC4C4CB),
-                    fontSize = 13.sp,
-                )
-                Text(
-                    text = "Bölümler (${bolumler.size})",
-                    modifier = Modifier
-                        .padding(top = 11.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0x33FFFFFF))
-                        .clickable { bolumListesi = true }
-                        .padding(horizontal = 16.dp, vertical = 11.dp),
-                    color = Color.White,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 14.sp,
-                )
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
-                YanDugme(
-                    simge = if (favori) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                    etiket = "Favori",
-                    renk = if (favori) Color(0xFFFF4D6D) else Color.White,
-                ) { DarkTvDrama.favoriDegistir(dizi) }
-                YanDugme(
-                    simge = if (duraklat) Icons.Filled.PlayArrow else Icons.Filled.Pause,
-                    etiket = if (duraklat) "Oynat" else "Duraklat",
-                ) { duraklat = !duraklat }
-                YanDugme(Icons.Filled.KeyboardArrowUp, "Önceki bölüm") { git(sayfa - 1) }
-                YanDugme(Icons.Filled.KeyboardArrowDown, "Sonraki bölüm") { git(sayfa + 1) }
+        AnimatedVisibility(acik, Modifier.align(Alignment.TopCenter), fadeIn(), fadeOut()) {
+            UstSatir("${bolum.no} / ${bolumler.size}", onKapat, Modifier)
+        }
+        AnimatedVisibility(acik, Modifier.align(Alignment.BottomCenter), fadeIn(), fadeOut()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.safeDrawing)
+                    .padding(start = 16.dp, end = 12.dp, bottom = 18.dp),
+                verticalAlignment = Alignment.Bottom,
+            ) {
+                Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text(dizi.ad, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        text = "${bolum.no}. Bölüm · ${if (dizi.dublaj) "Türkçe Dublaj" else "Altyazılı"}",
+                        modifier = Modifier.padding(top = 2.dp),
+                        color = Color(0xFFC4C4CB),
+                        fontSize = 13.sp,
+                    )
+                    Text(
+                        text = "Bölümler (${bolumler.size})",
+                        modifier = Modifier
+                            .padding(top = 11.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0x33FFFFFF))
+                            .clickable { bolumListesi = true }
+                            .padding(horizontal = 16.dp, vertical = 11.dp),
+                        color = Color.White,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp,
+                    )
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
+                    YanDugme(
+                        simge = if (favori) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                        etiket = "Favori",
+                        renk = if (favori) Color(0xFFFF4D6D) else Color.White,
+                    ) {
+                        dokunma += 1
+                        DarkTvDrama.favoriDegistir(dizi)
+                    }
+                    YanDugme(
+                        simge = if (duraklat) Icons.Filled.PlayArrow else Icons.Filled.Pause,
+                        etiket = if (duraklat) "Oynat" else "Duraklat",
+                    ) {
+                        duraklat = !duraklat
+                        kontrol = true
+                    }
+                    YanDugme(Icons.Filled.KeyboardArrowUp, "Önceki bölüm") { git(sayfa - 1) }
+                    YanDugme(Icons.Filled.KeyboardArrowDown, "Sonraki bölüm") { git(sayfa + 1) }
+                }
             }
         }
         val oynayan = durum as? DramaOynatma.Oynuyor
         val oran = if (oynayan != null && oynayan.sureMs > 0) (oynayan.konumMs.toFloat() / oynayan.sureMs).coerceIn(0f, 1f) else 0f
-        Box(modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(3.dp).background(Color(0x33FFFFFF))) {
+        Box(
+            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                .height(if (acik) 3.dp else 2.dp)
+                .alpha(if (acik) 1f else 0.45f)
+                .background(Color(0x33FFFFFF)),
+        ) {
             Box(modifier = Modifier.fillMaxWidth(oran).fillMaxHeight().background(dramaGecisi))
         }
     }

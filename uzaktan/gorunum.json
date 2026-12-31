@@ -16,7 +16,9 @@
   "drama": {
     "acik": true,
     "bolumSayisi": true,
-    "otomatikGecis": true
+    "otomatikGecis": true,
+    "yaziBoyu": "orta",
+    "yaziStili": "kutu"
   },
   "muzik": {
     "acik": true,

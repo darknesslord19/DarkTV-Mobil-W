@@ -180,10 +180,11 @@ internal class DramaMotoruAndroid(context: Context) : DramaMotoru {
         bolum: DramaBolum,
         baslangicMs: Long,
         duraklat: Boolean,
+        kontrolAcik: Boolean,
         modifier: Modifier,
         onDurum: (DramaOynatma) -> Unit,
     ) {
-        DramaOynaticisi(this, dizi, bolum, baslangicMs, duraklat, modifier, onDurum)
+        DramaOynaticisi(this, dizi, bolum, baslangicMs, duraklat, kontrolAcik, modifier, onDurum)
     }
 
     private fun SearchResponse.dizi(kaynakId: String, dublajListesi: Boolean) = DramaDizi(

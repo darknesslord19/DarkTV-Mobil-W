@@ -68,6 +68,10 @@ internal data class DarkTvDramaAyari(
     val depo: String = "https://raw.githubusercontent.com/banadabi/arcanadrama-addons/main/repo.json",
     val bolumSayisi: Boolean = true,
     val otomatikGecis: Boolean = true,
+    /** Altyazı boyu: kucuk, orta, buyuk */
+    val yaziBoyu: String = "orta",
+    /** Altyazı görünümü: kutu (siyah zemin), kenar (kenarlıklı yazı) */
+    val yaziStili: String = "kutu",
 )
 
 /** Müzik alanı: canlı radyolar ve telefondaki şarkılar. */

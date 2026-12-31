@@ -59,6 +59,7 @@ internal interface DramaMotoru {
         bolum: DramaBolum,
         baslangicMs: Long,
         duraklat: Boolean,
+        kontrolAcik: Boolean,
         modifier: Modifier,
         onDurum: (DramaOynatma) -> Unit,
     )
