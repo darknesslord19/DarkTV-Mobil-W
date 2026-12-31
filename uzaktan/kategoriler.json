@@ -338,6 +338,15 @@
    ]
   },
   {
+   "id": "ekstra",
+   "ad": "Ekstra",
+   "tip": "ekstra",
+   "sira": [
+    "muzik",
+    "drama"
+   ]
+  },
+  {
    "id": "kmy6hw7s7",
    "ad": "DarkTV Filmler",
    "tip": "klasor",
@@ -415,15 +424,6 @@
      "filtre": "ara",
      "deger": "Zombi"
     }
-   ]
-  },
-  {
-   "id": "ekstra",
-   "ad": "Ekstra",
-   "tip": "ekstra",
-   "sira": [
-    "muzik",
-    "drama"
    ]
   },
   {
