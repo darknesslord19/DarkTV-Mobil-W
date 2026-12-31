@@ -293,15 +293,6 @@
    "sirala": "populer"
   },
   {
-   "id": "bilimkurgu",
-   "ad": "Bilim Kurgu",
-   "tip": "raf",
-   "tur": "film",
-   "filtre": "tur",
-   "deger": "878",
-   "sirala": "populer"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -559,6 +550,15 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "bilimkurgu",
+   "ad": "Bilim Kurgu",
+   "tip": "raf",
+   "tur": "film",
+   "filtre": "tur",
+   "deger": "878",
+   "sirala": "populer"
   },
   {
    "id": "kmya9xs6s",
