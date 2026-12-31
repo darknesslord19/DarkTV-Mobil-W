@@ -5,15 +5,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 internal class UpdatePreferences(versionName: String = AppVersionConfig.VERSION_NAME) {
-    private val storedChannel = UpdateChannel.fromStoredValue(AppUpdaterPlatform.getUpdateChannel())
-    private val _channel = MutableStateFlow(storedChannel ?: UpdateChannel.defaultForVersion(versionName))
+    // Dark Mobil tek kanaldan yayınlanır; "kararlı" seçimi güncellemeleri gizlemesin
+    private val _channel = MutableStateFlow(UpdateChannel.BETA)
     val channel = _channel.asStateFlow()
-
-    init {
-        if (storedChannel == null && AppUpdaterPlatform.isSupported) {
-            AppUpdaterPlatform.setUpdateChannel(_channel.value.storedValue)
-        }
-    }
 
     fun setChannel(channel: UpdateChannel) {
         if (_channel.value == channel) return

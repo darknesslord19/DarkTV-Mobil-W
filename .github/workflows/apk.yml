@@ -85,6 +85,6 @@ jobs:
           for a in arm64-v8a armeabi-v7a; do
             cp androidApp/build/outputs/apk/full/release/*"$a"*.apk "cikti/Dark-Mobil-$a.apk"
           done
-          { git log -1 --format=%s; echo; echo "$NOT"; } > "$RUNNER_TEMP/notlar.txt"
+          { NOTLAR="$(git log -1 --format=%b)"; [ -n "$NOTLAR" ] && echo "$NOTLAR" || git log -1 --format=%s; echo; echo "$NOT"; } > "$RUNNER_TEMP/notlar.txt"
           gh release create "$SURUM" cikti/*.apk --prerelease --target "$GITHUB_SHA" \
             --title "Dark Mobil $SURUM" --notes-file "$RUNNER_TEMP/notlar.txt"
