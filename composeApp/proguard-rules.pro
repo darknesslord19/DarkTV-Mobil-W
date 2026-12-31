@@ -83,3 +83,6 @@
 -dontwarn org.jsoup.helper.Re2jRegex
 -dontwarn java.beans.ConstructorProperties
 -dontwarn java.beans.Transient
+
+# Yalnızca Supabase'in kullanılmayan jeton doğrulaması bu sınıfları arar.
+-dontwarn dev.whyoleg.cryptography.**
