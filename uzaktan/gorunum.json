@@ -1,8 +1,8 @@
 {
   "etiket": {
     "yazi": "DarknesLord",
-    "renk1": "#3a3c43",
-    "renk2": "#141518",
+    "renk1": "#ef3340",
+    "renk2": "#8d0f1f",
     "yaziRengi": "#ffffff",
     "yer": "solserit",
     "duzen": "klasik",
@@ -12,5 +12,10 @@
     "otomatik": true,
     "ayarGoster": false,
     "onceTurkce": true
+  },
+  "drama": {
+    "acik": true,
+    "bolumSayisi": true,
+    "otomatikGecis": true
   }
 }
