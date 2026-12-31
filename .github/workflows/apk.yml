@@ -1,0 +1,75 @@
+name: Dark TV Mobil APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Ayarlar, sürüm ve imza
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          KS_B64: ${{ secrets.NUVIOS_KEYSTORE_B64 }}
+        run: |
+          SURUM="1.0.0-beta.$GITHUB_RUN_NUMBER"
+          echo "SURUM=$SURUM" >> "$GITHUB_ENV"
+          printf 'CURRENT_PROJECT_VERSION=%s\nMARKETING_VERSION=%s\n' "$((1000 + GITHUB_RUN_NUMBER))" "$SURUM" > iosApp/Configuration/Version.xcconfig
+          KS="$RUNNER_TEMP/imza.keystore"
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$KS"
+            echo "NOT=" >> "$GITHUB_ENV"
+          else
+            echo "::warning::NUVIOS_KEYSTORE_B64 yok; geçici imza kullanılıyor. Sonraki sürüm bunun üzerine kurulamaz."
+            keytool -genkeypair -keystore "$KS" -storetype PKCS12 -storepass android -keypass android -alias androiddebugkey \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Dark TV Mobil Deneme"
+            echo "NOT=Geçici imzalı deneme sürümü: sonraki sürüm için önce kaldırmak gerekir." >> "$GITHUB_ENV"
+          fi
+          [ -n "$TMDB_API_KEY" ] || echo "::warning::TMDB_API_KEY yok; film bilgileri uygulama ayarlarından girilen anahtarla gelir."
+          {
+            echo "NUVIO_SUPABASE_URL=https://example.invalid"
+            echo "NUVIO_SUPABASE_ANON_KEY=yok"
+            echo "TMDB_API_KEY=$TMDB_API_KEY"
+            echo "NUVIO_RELEASE_STORE_FILE=$KS"
+            echo "NUVIO_RELEASE_STORE_PASSWORD=android"
+            echo "NUVIO_RELEASE_KEY_ALIAS=androiddebugkey"
+            echo "NUVIO_RELEASE_KEY_PASSWORD=android"
+          } > local.properties
+
+      - name: APK derle
+        run: |
+          chmod +x gradlew
+          ./gradlew :androidApp:assembleFullRelease -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore \
+            -Pnuvio.app.versionName="$SURUM" --stacktrace
+
+      - name: Yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir cikti
+          for a in arm64-v8a armeabi-v7a; do
+            cp androidApp/build/outputs/apk/full/release/*"$a"*.apk "cikti/DarkTV-Mobil-$a.apk"
+          done
+          { git log -1 --format=%s; echo; echo "$NOT"; } > "$RUNNER_TEMP/notlar.txt"
+          gh release create "$SURUM" cikti/*.apk --prerelease --target "$GITHUB_SHA" \
+            --title "Dark TV Mobil $SURUM" --notes-file "$RUNNER_TEMP/notlar.txt"
