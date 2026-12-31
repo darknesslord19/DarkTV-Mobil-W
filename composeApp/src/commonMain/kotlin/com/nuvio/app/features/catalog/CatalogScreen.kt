@@ -1,5 +1,15 @@
 package com.nuvio.app.features.catalog
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.nuvio.app.darktv.DarkTvFiltre
+import com.nuvio.app.darktv.DarkTvFiltreSatiri
+import com.nuvio.app.darktv.suzulebilir
+import com.nuvio.app.darktv.DarkTvAfisBilgisi
+import com.nuvio.app.darktv.DarkTvAfisEtiketi
+import com.nuvio.app.darktv.darkTvAfisKosesi
+import com.nuvio.app.darktv.darkTvCerceve
+import com.nuvio.app.darktv.darkTvEtiket
+import com.nuvio.app.darktv.yilBul
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -82,6 +92,43 @@ fun CatalogScreen(
     onPosterClick: ((MetaPreview) -> Unit)? = null,
     onPosterLongClick: ((MetaPreview) -> Unit)? = null,
     modifier: Modifier = Modifier,
+) {
+    val kaynak = remember(target) { (target as? CatalogTarget.CollectionSource)?.kaynak()?.takeIf { it.suzulebilir } }
+    var sirala by rememberSaveable(target.toString()) { mutableStateOf<String?>(null) }
+    var yil by rememberSaveable(target.toString()) { mutableStateOf<String?>(null) }
+    val filtre = DarkTvFiltre(sirala, yil)
+    val filtreler: (@Composable () -> Unit)? = if (kaynak == null) {
+        null
+    } else {
+        {
+            DarkTvFiltreSatiri(kaynak = kaynak, filtre = filtre, modifier = Modifier.padding(top = 14.dp)) { yeni ->
+                sirala = yeni.sirala
+                yil = yeni.yil
+            }
+        }
+    }
+    CatalogScreenContent(
+        title = title,
+        subtitle = subtitle,
+        target = if (target is CatalogTarget.CollectionSource) target.copy(filtre = filtre) else target,
+        onBack = onBack,
+        onPosterClick = onPosterClick,
+        onPosterLongClick = onPosterLongClick,
+        modifier = modifier,
+        filtreler = filtreler,
+    )
+}
+
+@Composable
+private fun CatalogScreenContent(
+    title: String,
+    subtitle: String,
+    target: CatalogTarget,
+    onBack: () -> Unit,
+    onPosterClick: ((MetaPreview) -> Unit)?,
+    onPosterLongClick: ((MetaPreview) -> Unit)?,
+    modifier: Modifier,
+    filtreler: (@Composable () -> Unit)?,
 ) {
     val uiState by CatalogRepository.uiState.collectAsStateWithLifecycle()
     val homeCatalogSettingsUiState by HomeCatalogSettingsRepository.uiState.collectAsStateWithLifecycle()
@@ -239,6 +286,7 @@ fun CatalogScreen(
                 subtitle = subtitle,
                 modifier = Modifier.onSizeChanged { headerHeightPx = it.height },
                 onBack = onBack,
+                filtreler = filtreler,
             )
         }
     }
@@ -250,6 +298,7 @@ private fun CatalogHeader(
     subtitle: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    filtreler: (@Composable () -> Unit)? = null,
 ) {
     if (LocalUseNativeNavigation.current) {
         Box(
@@ -295,6 +344,7 @@ private fun CatalogHeader(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        filtreler?.invoke()
     }
 }
 
@@ -308,17 +358,21 @@ private fun CatalogPosterTile(
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
 ) {
+    val etiket = darkTvEtiket()
+    val duzen = if (item.posterShape == PosterShape.Poster) etiket.duzen else "klasik"
+    val kose = darkTvAfisKosesi(duzen, cornerRadiusDp.dp)
     Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.darkTvCerceve(duzen, item.name),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(item.posterShape.catalogAspectRatio())
-                .clip(RoundedCornerShape(cornerRadiusDp.dp))
+                .clip(kose)
                 .background(MaterialTheme.colorScheme.surface)
                 .nuvioCardDepth(
-                    shape = RoundedCornerShape(cornerRadiusDp.dp),
+                    shape = kose,
                     surface = NuvioCardDepthSurface.Posters,
                 )
                 .posterCardClickable(
@@ -350,31 +404,19 @@ private fun CatalogPosterTile(
                     contentScale = ContentScale.Crop,
                 )
             }
+            if (item.posterShape == PosterShape.Poster) DarkTvAfisEtiketi(etiket, yilBul(item.releaseInfo))
             NuvioPosterWatchedOverlay(
                 isWatched = isWatched,
                 isInLibrary = isInLibrary,
             )
         }
         if (!hideLabels) {
-            Text(
-                text = item.name,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = MaterialTheme.colorScheme.onBackground,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+            DarkTvAfisBilgisi(
+                ad = item.name,
+                detay = item.releaseInfo?.let { formatReleaseDateForDisplay(it) },
+                puan = item.imdbRating,
+                duzen = duzen,
             )
-            val detail = item.releaseInfo?.let { formatReleaseDateForDisplay(it) }
-            if (detail != null) {
-                Text(
-                    text = detail,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            } else {
-                Spacer(modifier = Modifier.height(8.dp))
-            }
         }
     }
 }
@@ -434,5 +476,6 @@ private fun catalogGridColumnsForWidth(screenWidth: Dp): Int =
         screenWidth >= 1200.dp -> 6
         screenWidth >= 1000.dp -> 5
         screenWidth >= 840.dp -> 4
-        else -> 3
+        screenWidth >= 520.dp -> 3
+        else -> 2
     }

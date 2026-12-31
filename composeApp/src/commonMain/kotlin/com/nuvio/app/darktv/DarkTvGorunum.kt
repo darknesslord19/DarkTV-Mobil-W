@@ -1,0 +1,40 @@
+package com.nuvio.app.darktv
+
+import com.nuvio.app.features.watchprogress.CurrentDateProvider
+import kotlinx.serialization.Serializable
+
+/** Panelin "Görünüm" sekmesi (gorunum.json). Eksik alanlar buradaki değerlerle tamamlanır. */
+@Serializable
+internal data class DarkTvGorunum(
+    val etiket: DarkTvEtiket = DarkTvEtiket(),
+    val oynatma: DarkTvOynatma = DarkTvOynatma(),
+)
+
+@Serializable
+internal data class DarkTvEtiket(
+    val yazi: String = "DarknesLord",
+    val renk1: String = "#f59a23",
+    val renk2: String = "#b0308f",
+    val yaziRengi: String = "#ffffff",
+    /** solserit, sagserit, solhap, saghap, solalt, altserit, altcam, capraz */
+    val yer: String = "solserit",
+    /** klasik, polaroid, cam */
+    val duzen: String = "klasik",
+    /** hepsi, yeni, yok */
+    val kapsam: String = "hepsi",
+) {
+    fun gorunur(yil: String?): Boolean = yazi.isNotBlank() && when (kapsam) {
+        "yok" -> false
+        "yeni" -> yil != null && yil >= CurrentDateProvider.todayIsoDate().take(4)
+        else -> true
+    }
+}
+
+@Serializable
+internal data class DarkTvOynatma(
+    /** Kaynağı uygulama seçsin mi. */
+    val otomatik: Boolean = true,
+    /** Kapalıyken uygulamada ayarı görünmez ve panelin değeri geçerlidir. */
+    val ayarGoster: Boolean = false,
+    val onceTurkce: Boolean = true,
+)

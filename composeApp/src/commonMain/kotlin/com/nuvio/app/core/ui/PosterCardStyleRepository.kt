@@ -8,9 +8,9 @@ import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
-internal const val DefaultPosterCardWidthDp = 126
-internal const val DefaultPosterCardHeightDp = 189
-internal const val DefaultPosterCardCornerRadiusDp = 12
+internal const val DefaultPosterCardWidthDp = 164
+internal const val DefaultPosterCardHeightDp = 246
+internal const val DefaultPosterCardCornerRadiusDp = 16
 
 @Serializable
 private data class StoredPosterCardStylePreferences(

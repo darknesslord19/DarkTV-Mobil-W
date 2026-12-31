@@ -1,5 +1,7 @@
 package com.nuvio.app.features.catalog
 
+import com.nuvio.app.darktv.suzulmus
+import com.nuvio.app.features.collection.CollectionSource
 import com.nuvio.app.core.poster.CustomPosterUrlRepository
 import com.nuvio.app.core.poster.withCustomPosterUrls
 import com.nuvio.app.features.collection.CollectionRepository
@@ -220,16 +222,20 @@ private fun CatalogPage.withUnreleasedFilter(hideUnreleasedContent: Boolean): Ca
     return if (filteredItems.size == items.size) this else copy(items = filteredItems)
 }
 
+internal fun CatalogTarget.CollectionSource.kaynak(): CollectionSource? {
+    CollectionRepository.initialize()
+    return CollectionRepository.getCollection(collectionId)
+        ?.folders
+        ?.firstOrNull { it.id == folderId }
+        ?.resolvedSources
+        ?.firstOrNull { it.catalogRouteKey() == sourceKey }
+}
+
 private suspend fun fetchCollectionSourcePage(
     target: CatalogTarget.CollectionSource,
     page: Int,
 ): CatalogPage {
-    CollectionRepository.initialize()
-    val source = CollectionRepository.getCollection(target.collectionId)
-        ?.folders
-        ?.firstOrNull { it.id == target.folderId }
-        ?.resolvedSources
-        ?.firstOrNull { it.catalogRouteKey() == target.sourceKey }
+    val source = target.kaynak()?.suzulmus(target.filtre)
         ?: error(getString(Res.string.catalog_load_failed))
 
     return when {

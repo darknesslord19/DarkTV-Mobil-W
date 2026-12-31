@@ -1,5 +1,6 @@
 package com.nuvio.app.features.catalog
 
+import com.nuvio.app.darktv.DarkTvFiltre
 import com.nuvio.app.features.library.LibrarySortOption
 import kotlinx.serialization.Serializable
 
@@ -38,6 +39,7 @@ sealed interface CatalogTarget {
         val sourceKey: String,
         override val contentType: String,
         override val supportsPagination: Boolean = false,
+        val filtre: DarkTvFiltre = DarkTvFiltre(),
     ) : CatalogTarget
 }
 

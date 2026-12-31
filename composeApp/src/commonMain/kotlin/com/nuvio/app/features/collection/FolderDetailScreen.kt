@@ -1,5 +1,7 @@
 package com.nuvio.app.features.collection
 
+import com.nuvio.app.darktv.DarkTvFiltreSatiri
+import com.nuvio.app.darktv.suzulebilir
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Arrangement
@@ -270,9 +272,18 @@ private fun TabbedGridContent(
             }
         }
 
+        val selectedTab = uiState.tabs.getOrNull(uiState.selectedTabIndex)
+        selectedTab?.source?.takeIf { it.suzulebilir }?.let { kaynak ->
+            DarkTvFiltreSatiri(
+                kaynak = kaynak,
+                filtre = uiState.filtre,
+                modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 6.dp),
+                onDegisti = FolderDetailRepository::filtrele,
+            )
+        }
+
         Spacer(modifier = Modifier.height(8.dp))
 
-        val selectedTab = uiState.tabs.getOrNull(uiState.selectedTabIndex)
         if (selectedTab == null) return
 
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -292,8 +303,8 @@ private fun TabbedGridContent(
                             end = 16.dp,
                             bottom = nuvioSafeBottomPadding(18.dp),
                         ),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(22.dp),
                     ) {
                         items(
                             items = selectedTab.items.withDuplicateSafeLazyKeys { item -> item.stableKey() },
@@ -305,7 +316,9 @@ private fun TabbedGridContent(
                                 imageUrl = item.poster,
                                 fallbackImageUrl = item.rawPosterUrl,
                                 shape = NuvioPosterShape.Poster,
+                                modifier = Modifier.fillMaxWidth(),
                                 detailLine = item.releaseInfo,
+                                rating = item.imdbRating,
                                 isWatched = WatchingState.isPosterWatched(
                                     watchedKeys = watchedKeys,
                                     item = item,
@@ -397,7 +410,8 @@ private fun folderDetailGridColumnsForWidth(screenWidth: Dp): Int =
         screenWidth >= 1200.dp -> 6
         screenWidth >= 1000.dp -> 5
         screenWidth >= 840.dp -> 4
-        else -> 3
+        screenWidth >= 520.dp -> 3
+        else -> 2
     }
 
 @Composable

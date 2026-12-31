@@ -1,0 +1,16 @@
+{
+  "etiket": {
+    "yazi": "DarknesLord",
+    "renk1": "#f59a23",
+    "renk2": "#b0308f",
+    "yaziRengi": "#ffffff",
+    "yer": "solserit",
+    "duzen": "klasik",
+    "kapsam": "hepsi"
+  },
+  "oynatma": {
+    "otomatik": true,
+    "ayarGoster": false,
+    "onceTurkce": true
+  }
+}

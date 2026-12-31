@@ -1,5 +1,8 @@
 package com.nuvio.app.darktv
 
+import androidx.compose.runtime.mutableStateMapOf
+import com.nuvio.app.features.player.PlayerSettingsRepository
+import com.nuvio.app.features.streams.StreamAutoPlayMode
 import co.touchlab.kermit.Logger
 import com.nuvio.app.features.addons.AddAddonResult
 import com.nuvio.app.features.addons.AddonRepository
@@ -78,6 +81,10 @@ internal object DarkTvPanel {
         val pluginler: Map<String, String> = emptyMap(),
         val kategoriler: String? = null,
         val kimlikler: Map<String, Int> = emptyMap(),
+        val gorseller: Map<String, String> = emptyMap(),
+        val gorunum: String? = null,
+        /** Uygulamaya en son işlenen otomatik kaynak seçimi. */
+        val islenenOtomatik: Boolean? = null,
     )
 
     private class Platform(val id: Int, val ad: String, val logo: String?, val bolge: String) {
@@ -90,12 +97,15 @@ internal object DarkTvPanel {
     private val _durum = MutableStateFlow(DarkTvPanelDurumu())
     val durum: StateFlow<DarkTvPanelDurumu> = _durum.asStateFlow()
 
-    private var kapaklar: Map<String, DarkTvKapak> = emptyMap()
+    private val _gorunum = MutableStateFlow(DarkTvGorunum())
+    val gorunum: StateFlow<DarkTvGorunum> = _gorunum.asStateFlow()
+
+    // Kutu kimliğine göre yüzler; ekrandaki kutular değişince kendiliğinden yenilenir
+    val kapaklar = mutableStateMapOf<String, DarkTvKapak>()
+    val platformlar = mutableStateMapOf<String, DarkTvPlatform>()
     private var kayit = Kayit()
     private var isim: Job? = null
     private var sonYenileme = 0L
-
-    fun kapak(klasorId: String): DarkTvKapak? = kapaklar[klasorId]
 
     /** Uygulama açılınca ve ana sayfaya dönülünce çağrılır; en fazla on dakikada bir yeniler. */
     fun baslat() {
@@ -104,6 +114,14 @@ internal object DarkTvPanel {
         isim = scope.launch {
             kayit = CollectionStorage.loadPanel()
                 ?.let { metin -> runCatching { json.decodeFromString<Kayit>(metin) }.getOrNull() } ?: Kayit()
+            guvenli("kayıtlı görünüm") { kayit.gorunum?.let(::gorunumuUygula) }
+            val gorunumIsi = launch {
+                guvenli("görünüm") {
+                    val yeni = indir("$KOK/gorunum.json")
+                    gorunumuUygula(yeni)
+                    kaydet { it.copy(gorunum = yeni) }
+                }
+            }
             val eklentiIsi = launch { guvenli("eklentiler") { eklentileriUygula() } }
             guvenli("kategoriler") {
                 val onceki = kayit.kategoriler
@@ -116,6 +134,7 @@ internal object DarkTvPanel {
                 sonYenileme = WatchProgressClock.nowEpochMs()
             }
             eklentiIsi.join()
+            gorunumIsi.join()
         }
     }
 
@@ -147,6 +166,27 @@ internal object DarkTvPanel {
             }
         }
         throw hata ?: IllegalStateException("Liste alınamadı")
+    }
+
+    // --- Görünüm ve oynatma
+
+    private fun gorunumuUygula(metin: String) {
+        val yeni = json.decodeFromString<DarkTvGorunum>(metin)
+        _gorunum.value = yeni
+        // Ayar uygulamada görünüyorsa kullanıcının seçimi, panelde değişene kadar korunur
+        val otomatik = yeni.oynatma.otomatik
+        if (!yeni.oynatma.ayarGoster || kayit.islenenOtomatik != otomatik) {
+            PlayerSettingsRepository.setStreamAutoPlayMode(
+                if (otomatik) StreamAutoPlayMode.FIRST_STREAM else StreamAutoPlayMode.MANUAL,
+            )
+            if (otomatik) {
+                PlayerSettingsRepository.setAutoSwitchPlaybackEngineOnError(false)
+                PlayerSettingsRepository.setStreamAutoPlayFallbackMaxSources(6)
+                PlayerSettingsRepository.setStreamAutoPlayTimeoutSeconds(6)
+            }
+            PlayerSettingsRepository.setStreamAutoPlayFallbackOnFailure(otomatik)
+            if (kayit.islenenOtomatik != otomatik) kaydet { it.copy(islenenOtomatik = otomatik) }
+        }
     }
 
     // --- Eklentiler: listeden eklenenler listeden çıkınca silinir, elle eklenenlere dokunulmaz
@@ -205,14 +245,19 @@ internal object DarkTvPanel {
             "${k.yazi("tur")}|${k.yazi("id")}" to
                 DarkTvKatalogAyari(k.yazi("ad").ifBlank { null }, k.mantik("gizli"), sira)
         }.toMap()
-        val platformlar = platformListesi()
+        val tmdbPlatformlari = platformListesi()
 
         val yeniKapaklar = mutableMapOf<String, DarkTvKapak>()
+        val yeniPlatformlar = mutableMapOf<String, DarkTvPlatform>()
         val kutulu = satirlar.filter { it.yazi("tip") == "klasor" }.mapNotNull { satir ->
             val kutular = satir.nesneler("klasorler").mapNotNull { k ->
-                val kutu = klasor(satir.yazi("id"), k, platformlar) ?: return@mapNotNull null
-                if (kutu.coverImageUrl == null) {
+                val kutu = klasor(satir.yazi("id"), k, tmdbPlatformlari) ?: return@mapNotNull null
+                val platform = DarkTvPlatformlar.bul(k.yazi("gorsel"), KOK)
+                if (platform != null) {
+                    yeniPlatformlar[kutu.id] = platform
+                } else if (kutu.coverImageUrl == null) {
                     yeniKapaklar[kutu.id] = DarkTvKapaklar.bul(k.yazi("ad"), k.yazi("ton"), k.yazi("ikon"))
+                        .copy(gorsel = kayit.gorseller[gorselAnahtari(kutu)])
                 }
                 kutu
             }
@@ -224,7 +269,7 @@ internal object DarkTvPanel {
             )
         }.associateBy { it.id }
         val rafKaynaklari = satirlar.filter { it.yazi("tip") != "klasor" }.mapNotNull { satir ->
-            rafKaynagi(satir, platformlar)?.let { satir.yazi("id") to it }
+            rafKaynagi(satir, tmdbPlatformlari)?.let { satir.yazi("id") to it }
         }.toMap()
         // Raflardaki "Tümü" sayfası bu gizli koleksiyondan açılır
         val listeler = Collection(
@@ -237,7 +282,10 @@ internal object DarkTvPanel {
                 }
             },
         )
-        kapaklar = yeniKapaklar
+        kapaklar.keys.filterNot { it in yeniKapaklar }.forEach { kapaklar.remove(it) }
+        kapaklar.putAll(yeniKapaklar)
+        platformlar.keys.filterNot { it in yeniPlatformlar }.forEach { platformlar.remove(it) }
+        platformlar.putAll(yeniPlatformlar)
         CollectionRepository.initialize()
         val mevcut = CollectionRepository.collections.value
         val sonuc = kutulu.values + listeler + mevcut.filterNot { it.id.startsWith(ON_EK) }
@@ -263,6 +311,7 @@ internal object DarkTvPanel {
 
         val sinir = Semaphore(4)
         coroutineScope {
+            launch { guvenli("kategori görselleri") { gorselleriBul(kutulu.values.flatMap { it.folders }) } }
             satirlar.filter { it.yazi("id") in rafKaynaklari }.chunked(4).forEach { grup ->
                 grup.map { satir ->
                     async {
@@ -276,6 +325,35 @@ internal object DarkTvPanel {
                 yayinla()
             }
         }
+    }
+
+    private fun gorselAnahtari(kutu: CollectionFolder): String =
+        "${kutu.id}|${kutu.sources.firstOrNull()?.catalogRouteKey()}"
+
+    /** Kategori kutularına kendi listelerinden birer film görseli seçer; aynı film iki kutuda görünmez. */
+    private suspend fun gorselleriBul(kutular: List<CollectionFolder>) {
+        val eksik = kutular.filter { kapaklar[it.id]?.gorsel == null && it.id in kapaklar }
+        if (eksik.isEmpty()) return
+        val kullanilan = kapaklar.values.mapNotNull { it.gorsel }.toMutableSet()
+        val bulunan = mutableMapOf<String, String>()
+        eksik.chunked(4).forEach { grup ->
+            coroutineScope {
+                grup.map { kutu ->
+                    async {
+                        kutu to runCatching {
+                            kutu.sources.firstOrNull()?.let { TmdbCollectionSourceResolver.resolve(it) }?.items.orEmpty()
+                                .mapNotNull { it.banner?.replace("/w1280/", "/w780/") }
+                        }.getOrDefault(emptyList())
+                    }
+                }.awaitAll()
+            }.forEach { (kutu, adresler) ->
+                val adres = adresler.firstOrNull(kullanilan::add) ?: adresler.firstOrNull() ?: return@forEach
+                bulunan[gorselAnahtari(kutu)] = adres
+                kapaklar[kutu.id]?.let { kapaklar[kutu.id] = it.copy(gorsel = adres) }
+            }
+        }
+        val gecerli = kutular.map(::gorselAnahtari).toSet()
+        kaydet { it.copy(gorseller = it.gorseller.filterKeys { k -> k in gecerli } + bulunan) }
     }
 
     private suspend fun raf(satir: JsonObject, kaynak: CollectionSource): HomeCatalogSection? {
@@ -335,6 +413,8 @@ internal object DarkTvPanel {
         if (kaynaklar.isEmpty()) return null
         val kapak = when {
             gorsel.startsWith("http") -> gorsel
+            // Bu ikisinin görsel dosyası bozuk
+            gorsel == "gain" || gorsel == "puhu" -> null
             gorsel.isNotBlank() -> "$KOK/platformlar/$gorsel-cover.webp"
             filtre == "platform" -> platformlar.firstOrNull { it.esit(deger) }?.logo
             else -> null

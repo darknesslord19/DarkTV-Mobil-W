@@ -1,5 +1,8 @@
 package com.nuvio.app.features.collection
 
+import com.nuvio.app.darktv.DarkTvFiltre
+import com.nuvio.app.darktv.suzulebilir
+import com.nuvio.app.darktv.suzulmus
 import co.touchlab.kermit.Logger
 import com.nuvio.app.features.addons.AddonRepository
 import com.nuvio.app.features.catalog.CATALOG_PAGE_SIZE
@@ -67,6 +70,7 @@ data class FolderDetailUiState(
     val selectedTabIndex: Int = 0,
     val isLoading: Boolean = true,
     val showAllTab: Boolean = true,
+    val filtre: DarkTvFiltre = DarkTvFiltre(),
 ) {
     val selectedTab: FolderTab?
         get() = tabs.getOrNull(selectedTabIndex)
@@ -260,6 +264,14 @@ object FolderDetailRepository {
         }
     }
 
+    fun filtrele(filtre: DarkTvFiltre) {
+        if (_uiState.value.filtre == filtre) return
+        _uiState.update { it.copy(filtre = filtre) }
+        _uiState.value.tabs.forEachIndexed { index, tab ->
+            if (tab.source?.suzulebilir == true) loadTabPage(index, reset = true)
+        }
+    }
+
     fun selectTab(index: Int) {
         _uiState.value = _uiState.value.copy(selectedTabIndex = index)
     }
@@ -338,7 +350,7 @@ object FolderDetailRepository {
                 val source = currentTab.source
                 when {
                     source?.isTmdb == true -> TmdbCollectionSourceResolver.resolve(
-                        source = source,
+                        source = source.suzulmus(_uiState.value.filtre),
                         page = if (reset) 1 else requestedSkip,
                     )
 

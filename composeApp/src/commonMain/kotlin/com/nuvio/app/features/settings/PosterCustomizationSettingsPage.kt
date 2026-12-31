@@ -739,6 +739,7 @@ private fun PosterCardStyleControls(
         PresetOption(stringResource(Res.string.settings_poster_width_balanced), 126),
         PresetOption(stringResource(Res.string.settings_poster_width_comfort), 134),
         PresetOption(stringResource(Res.string.settings_poster_width_large), 140),
+        PresetOption("Dark Mobil", 164),
     )
     val radiusOptions = listOf(
         PresetOption(stringResource(Res.string.settings_poster_radius_sharp), 0),

@@ -1,7 +1,32 @@
 package com.nuvio.app.darktv
 
 /** Panelde seçilen (ya da ada göre kendiliğinden bulunan) renk ve simge. TV uygulamasındaki KapakCizer ile aynıdır. */
-internal data class DarkTvKapak(val renk1: Long, val renk2: Long, val simge: String)
+internal data class DarkTvKapak(
+    val renk1: Long,
+    val renk2: Long,
+    val simge: String,
+    /** Kategorinin yüzeyindeki film görseli. */
+    val gorsel: String? = null,
+)
+
+/** Platform kutusu: zemin rengi ve saydam logo; logosu yoksa adı yazılır. */
+internal data class DarkTvPlatform(val renk: Long, val logo: String?)
+
+internal object DarkTvPlatformlar {
+    // Dosya adı: renk, logosu var mı (uzaktan/platformlar/logo)
+    private val bilinen = mapOf(
+        "netflix" to (0xFFE50914L to true), "disney" to (0xFF2B56D9L to true), "prime" to (0xFF0F9BC4L to true),
+        "appletv" to (0xFF8D929CL to true), "hbomax" to (0xFF6A3FE0L to true), "hulu" to (0xFF1CE783L to true),
+        "mubi" to (0xFF2F55E8L to true), "paramount" to (0xFF0F6BFFL to true), "peacock" to (0xFFB9A13AL to true),
+        "tabii" to (0xFF12C97AL to true), "exxen" to (0xFFE8B90AL to true), "tod" to (0xFF8A45E6L to true),
+        "tvplus" to (0xFFC9383DL to true), "blutv" to (0xFF2A8FE8L to true),
+        "gain" to (0xFFD23A4BL to false), "puhu" to (0xFFF28A1FL to false),
+    )
+
+    fun bul(gorsel: String, kok: String): DarkTvPlatform? = bilinen[gorsel]?.let { (renk, logolu) ->
+        DarkTvPlatform(renk, if (logolu) "$kok/platformlar/logo/$gorsel.webp" else null)
+    }
+}
 
 internal object DarkTvKapaklar {
     private val tonlar = linkedMapOf(

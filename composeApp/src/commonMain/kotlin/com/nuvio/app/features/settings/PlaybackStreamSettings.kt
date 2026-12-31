@@ -1,5 +1,6 @@
 package com.nuvio.app.features.settings
 
+import com.nuvio.app.darktv.DarkTvPanel
 import com.nuvio.app.core.ui.Slider
 import com.nuvio.app.core.build.AppFeaturePolicy
 import androidx.compose.foundation.layout.Arrangement
@@ -68,6 +69,7 @@ internal fun PlaybackStreamSettings(
         PluginsUiState(pluginsEnabled = false)
     }
     val hapticFeedback = LocalHapticFeedback.current
+    val gorunum by DarkTvPanel.gorunum.collectAsStateWithLifecycle()
     Column(verticalArrangement = Arrangement.spacedBy(if (isTablet) 18.dp else 12.dp)) {
         SettingsSection(
             title = stringResource(Res.string.settings_playback_section_stream_selection),
@@ -93,7 +95,8 @@ internal fun PlaybackStreamSettings(
             }
         }
 
-        SettingsSection(
+        // Bu bölüm yalnızca panelde açılırsa görünür
+        if (gorunum.oynatma.ayarGoster) SettingsSection(
             title = stringResource(Res.string.settings_playback_section_stream_auto_play),
             isTablet = isTablet,
         ) {

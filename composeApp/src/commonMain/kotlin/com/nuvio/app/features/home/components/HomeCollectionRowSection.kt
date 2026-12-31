@@ -1,5 +1,12 @@
 package com.nuvio.app.features.home.components
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -31,7 +38,7 @@ import com.nuvio.app.core.ui.landscapePosterWidth
 import com.nuvio.app.core.ui.nuvioCardDepth
 import com.nuvio.app.core.ui.posterCardClickable
 import com.nuvio.app.core.ui.rememberPosterCardStyleUiState
-import com.nuvio.app.darktv.DarkTvKutuKapagi
+import com.nuvio.app.darktv.DarkTvKutu
 import com.nuvio.app.darktv.DarkTvPanel
 import com.nuvio.app.features.collection.Collection
 import com.nuvio.app.features.collection.CollectionFolder
@@ -76,8 +83,43 @@ private fun HomeCollectionRowSectionContent(
     animateGifs: Boolean,
     onFolderClick: ((collectionId: String, folderId: String) -> Unit)?,
 ) {
+    var acik by rememberSaveable(collection.id) { mutableStateOf(false) }
+    val panelSatiri = collection.id.startsWith(DarkTvPanel.ON_EK)
+    if (panelSatiri && acik) {
+        // "Tümü": yana kaydırmak yerine bütün kutular alt alta
+        Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            NuvioShelfSection(
+                title = collection.title,
+                entries = emptyList<CollectionFolder>(),
+                headerHorizontalPadding = sectionPadding,
+                viewAllLabel = "Kapat",
+                onViewAllClick = { acik = false },
+            ) {}
+            collection.folders.chunked(2).forEach { ikili ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = sectionPadding),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    ikili.forEach { folder ->
+                        Box(modifier = Modifier.weight(1f)) {
+                            CollectionFolderCard(
+                                folder = folder,
+                                modifier = Modifier.fillMaxWidth(),
+                                animateGifs = animateGifs,
+                                onClick = onFolderClick?.let { { it(collection.id, folder.id) } },
+                            )
+                        }
+                    }
+                    if (ikili.size == 1) Spacer(modifier = Modifier.weight(1f))
+                }
+            }
+        }
+        return
+    }
     NuvioShelfSection(
         title = collection.title,
+        itemSpacing = if (panelSatiri) 12.dp else 10.dp,
+        onViewAllClick = if (panelSatiri && collection.folders.size > 2) ({ acik = true }) else null,
         entries = collection.folders,
         modifier = modifier,
         headerHorizontalPadding = sectionPadding,
@@ -99,6 +141,19 @@ private fun CollectionFolderCard(
     animateGifs: Boolean = true,
     onClick: (() -> Unit)? = null,
 ) {
+    val panelKapagi = DarkTvPanel.kapaklar[folder.id]
+    val panelPlatformu = DarkTvPanel.platformlar[folder.id]
+    if (panelKapagi != null || panelPlatformu != null) {
+        DarkTvKutu(
+            ad = folder.title,
+            platform = panelPlatformu,
+            kapak = panelKapagi,
+            modifier = modifier.width(if (panelPlatformu != null) 208.dp else 236.dp),
+            onClick = onClick,
+        )
+        return
+    }
+
     val posterCardStyle = rememberPosterCardStyleUiState()
     val isLandscapeMode = posterCardStyle.catalogLandscapeModeEnabled
     val shape = if (isLandscapeMode) PosterShape.Landscape else folder.posterShape
@@ -126,7 +181,6 @@ private fun CollectionFolderCard(
     ) {
         val shapeCorner = RoundedCornerShape(posterCardStyle.cornerRadiusDp.dp)
         val imageUrl = collectionFolderCardImageUrl(folder)
-        val panelKapagi = DarkTvPanel.kapak(folder.id)
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -159,7 +213,6 @@ private fun CollectionFolderCard(
                                 LocalScreenActive.current,
                         )
                     }
-                    panelKapagi != null -> DarkTvKutuKapagi(panelKapagi, folder.title)
                     !folder.coverEmoji.isNullOrBlank() -> {
                         Text(
                             text = folder.coverEmoji,

@@ -159,6 +159,21 @@ dialog.alttan[open]{animation:cek .3s cubic-bezier(.2,.9,.3,1)}
 #toplu .dugmeler{grid-template-columns:repeat(3,1fr)}
 #bildirim{display:flex;gap:14px;align-items:center;z-index:7}#bildirim button{background:none;border:0;padding:0;color:var(--acik);white-space:nowrap}
 #bildirim.temada{border-left-color:var(--vurgu)}
+/* Görünüm sekmesi */
+.sekmeler{grid-template-columns:repeat(4,1fr)}.sekmeler button{font-size:12px}
+.gr h2{margin:0 0 12px}.gr h3{font-size:14px;margin:20px 0 10px;color:var(--soluk);font-weight:600}
+.onz{display:flex;justify-content:center;gap:16px}.mini{width:126px;color:var(--yazi)}.mini .gor{display:block;position:relative;aspect-ratio:.68;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#4d6fa8,#1c2540 60%,#0b0e18)}.mini:nth-child(2) .gor{background:linear-gradient(160deg,#eee6da,#c9a98f 55%,#7a4c44)}
+.mini b{display:block;margin:8px 0 6px;font-size:14px;font-weight:600}.mini i{font-style:normal;font-size:11.5px;background:#1c1d24;border:1px solid #2d2f39;border-radius:99px;padding:2px 7px;margin-right:4px;white-space:nowrap}
+.rozet{position:absolute;background:linear-gradient(90deg,var(--b1),var(--b2));color:var(--by);font-size:11.5px;line-height:1.4;font-weight:750;padding:5px 11px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+[data-yer=solserit] .rozet{left:0;top:12px;border-radius:0 9px 9px 0}[data-yer=sagserit] .rozet{right:0;top:12px;border-radius:9px 0 0 9px}[data-yer=solhap] .rozet{left:8px;top:8px;border-radius:99px;max-width:calc(100% - 16px)}[data-yer=saghap] .rozet{right:8px;top:8px;border-radius:99px;max-width:calc(100% - 16px)}[data-yer=solalt] .rozet{left:0;bottom:12px;border-radius:0 9px 9px 0}[data-yer=altserit] .rozet{left:0;right:0;bottom:0;text-align:center}[data-yer=altcam] .rozet{left:8px;right:8px;bottom:8px;text-align:center;border-radius:11px;opacity:.85}[data-yer=capraz] .rozet{left:-40px;top:22px;width:145px;max-width:none;text-align:center;font-size:10px;padding:4px 0;transform:rotate(-45deg)}
+[data-duzen=polaroid] .mini{background:#f3eee3;color:#1d1c1a;padding:7px 7px 10px;rotate:-1.6deg;text-align:center}[data-duzen=polaroid] .mini:nth-child(2){rotate:1.4deg}[data-duzen=polaroid] .gor{border-radius:0}[data-duzen=polaroid] .mini i{background:#ddd5c5;border:0}[data-duzen=cam] .mini{background:linear-gradient(160deg,#ffffff24,#ffffff0d);border:1px solid #ffffff30;border-radius:22px;padding:7px 7px 10px}
+.renkler{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 4px}.renkler button{background:none;border:0;padding:4px 0;font-size:11px;font-weight:500;color:var(--soluk);min-height:66px}.renkler span{display:block;width:42px;height:42px;border-radius:50%;margin:0 auto 6px;box-shadow:0 0 0 3px var(--kart),0 0 0 4px var(--kenar)}.renkler [aria-pressed=true]{color:var(--yazi);font-weight:700}.renkler [aria-pressed=true] span{box-shadow:0 0 0 3px var(--kart),0 0 0 6px var(--yazi)}
+.yerler{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.yerler button,.uclu button{background:var(--dug);border:1.5px solid transparent;border-radius:14px;padding:9px 3px;font-size:11px;font-weight:500;color:var(--soluk);line-height:1.25}.yerler [aria-pressed=true],.uclu [aria-pressed=true]{border-color:var(--yazi);color:var(--yazi);font-weight:700}
+.yerler span{display:block;position:relative;width:38px;height:52px;border-radius:7px;background:linear-gradient(#59607a,#30364a);margin:0 auto 6px;overflow:hidden}.yerler em{position:absolute;height:8px;width:24px;background:linear-gradient(90deg,var(--b1),var(--b2))}.yerler [data-k=solserit] em{left:0;top:7px;border-radius:0 4px 4px 0}.yerler [data-k=sagserit] em{right:0;top:7px;border-radius:4px 0 0 4px}.yerler [data-k=solhap] em{left:4px;top:5px;border-radius:9px}.yerler [data-k=saghap] em{right:4px;top:5px;border-radius:9px}.yerler [data-k=solalt] em{left:0;bottom:7px;border-radius:0 4px 4px 0}.yerler [data-k=altserit] em{left:0;bottom:0;width:100%}.yerler [data-k=altcam] em{left:4px;bottom:4px;width:30px;border-radius:4px}.yerler [data-k=capraz] em{left:-18px;top:7px;width:56px;transform:rotate(-45deg)}
+.uclu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.uclu button{font-size:13.5px;min-height:46px}
+.gr .anahtar{margin:0;padding:14px 0;border-top:1px solid var(--kenar)}.gr h2+.anahtar{border:0;padding-top:0}.gr .anahtar small{white-space:normal}
+#kaydet-cubuk{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;width:calc(100% - 24px);max-width:680px;display:flex;gap:8px;background:var(--dug);border:1px solid rgb(var(--v)/.47);border-radius:20px;padding:10px;box-shadow:0 14px 40px #000c}#kaydet-cubuk button{padding:13px}#kaydet-cubuk .ana{flex:1}
+body.degisti #bildirim{bottom:96px}
 </style>
 </head>
 <body>
@@ -211,6 +226,7 @@ temaUygula();
     <button data-sekme="addons" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h2a2 2 0 1 1 0 4h-2v5h-5v-2a2 2 0 1 0-4 0v2H5v-5h2a2 2 0 1 0 0-4H5V6h5z"/></svg><span class="yazi">Eklentiler</span><span class="sayi" id="s-addons">0</span></button>
     <button data-sekme="plugins" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span class="yazi">Plugin</span><span class="sayi" id="s-plugins">0</span></button>
     <button data-sekme="kategoriler" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="yazi">Kategoriler</span><span class="sayi" id="s-kategoriler">0</span></button>
+    <button data-sekme="gorunum" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2-1 1.6-2-.6-1.5.3-3 2-3H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg><span class="yazi">Görünüm</span></button>
   </nav>
   <div id="adresler">
   <form id="ekle" class="kart">
@@ -252,10 +268,29 @@ temaUygula();
     <h2 style="margin:22px 4px 10px">Eklenti katalogları <button type="button" id="kat-getir" style="float:right;font-size:13px;padding:6px 12px">Yenile</button></h2>
     <div id="eklist" class="kl"></div>
   </div>
+  <div id="gorunum" hidden>
+    <div class="kart gr">
+      <h2>Afiş etiketi</h2>
+      <div class="onz" id="g-onizleme"><div class="mini"><span class="gor"><span class="rozet"></span></span><b>Örnek film</b><i>2026</i><i>★ 8.4</i></div><div class="mini"><span class="gor"><span class="rozet"></span></span><b>Örnek dizi</b><i>2024</i><i>★ 7.1</i></div></div>
+      <h3><label for="g-yazi" style="margin:0">Yazı</label></h3>
+      <input id="g-yazi" maxlength="16" autocomplete="off">
+      <h3 id="g-renk"></h3><div class="renkler" id="g-renkler"></div>
+      <h3>Etiketin yeri</h3><div class="yerler" id="g-yer"></div>
+      <h3>Afiş düzeni</h3><div class="uclu" id="g-duzen"></div>
+      <h3>Hangi afişlerde?</h3><div class="uclu" id="g-kapsam"></div>
+    </div>
+    <div class="kart gr">
+      <h2>Otomatik kaynak seçimi</h2>
+      <label class="anahtar"><span class="yz"><b>Otomatik seçim</b><small id="g-oto-alt"></small></span><input type="checkbox" role="switch" id="g-otomatik"></label>
+      <label class="anahtar"><span class="yz"><b>Önce Türkçe</b><small>Türkçe dublaj, sonra altyazılı kaynaklar önce denenir</small></span><input type="checkbox" role="switch" id="g-onceTurkce"></label>
+      <label class="anahtar"><span class="yz"><b>Uygulama ayarlarında göster</b><small id="g-goster-alt"></small></span><input type="checkbox" role="switch" id="g-ayarGoster"></label>
+    </div>
+  </div>
   <p class="soluk" style="text-align:center;font-size:13px">Değişiklikler, telefonda uygulama kapatılıp açılınca uygulanır (birkaç dakika sürebilir).</p>
 </section>
 </main>
 
+<div id="kaydet-cubuk" hidden><button type="button" id="g-vazgec">Vazgeç</button><button type="button" id="g-kaydet" class="ana">Kaydet</button></div>
 <div id="toplu" hidden>
   <div class="ust"><b id="toplu-sayi"></b><button type="button" id="toplu-birak">Seçimi temizle</button></div>
   <div class="dugmeler"><button type="button" data-tasi="ust">⤒ En üste</button><button type="button" data-tasi="yukari">↑ Yukarı</button><button type="button" data-tasi="asagi">↓ Aşağı</button><button type="button" data-tasi="alt">⤓ En alta</button><button type="button" id="toplu-gizle">Gizle</button><button type="button" id="toplu-sil" class="tehlike">Sil</button></div>
@@ -324,10 +359,10 @@ async function degistir(tur,islem,mesaj){
 }
 // Eklenti, plugin ve kategorilerin tamamını tarihli tek dosya olarak telefona indirir; depodaki yedeğe dokunmaz.
 $("yedekal").onclick=()=>calistir(async()=>{
-  const [l,k]=await Promise.all([oku(),katOku()]);
+  const [l,k,g]=await Promise.all([oku(),katOku(),gorOku()]);
   const t=new Date(), iki=n=>String(n).padStart(2,"0");
   const ad="darkmobil-yedek-"+t.getFullYear()+"-"+iki(t.getMonth()+1)+"-"+iki(t.getDate())+"_"+iki(t.getHours())+"-"+iki(t.getMinutes())+".json";
-  const url=URL.createObjectURL(new Blob([JSON.stringify({addons:l.veri.addons,plugins:l.veri.plugins,kategoriler:k.veri},null,2)],{type:"application/json"}));
+  const url=URL.createObjectURL(new Blob([JSON.stringify({addons:l.veri.addons,plugins:l.veri.plugins,kategoriler:k.veri,gorunum:g.veri},null,2)],{type:"application/json"}));
   const a=document.createElement("a"); a.href=url; a.download=ad; document.body.append(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
   bildir("Yedek indiriliyor: "+ad,"tamam");
@@ -618,8 +653,9 @@ function el(ad,sinif,metin){const e=document.createElement(ad); if(sinif)e.class
 function ciz(){
   for(const t of ["addons","plugins"]) $("s-"+t).textContent=liste[t].length;
   document.querySelectorAll("[data-sekme]").forEach(b=>b.setAttribute("aria-selected",b.dataset.sekme===sekme));
-  $("adresler").hidden=$("ekle").hidden=sekme==="kategoriler"; $("kategoriler").hidden=sekme!=="kategoriler";
-  topluCiz();
+  $("adresler").hidden=$("ekle").hidden=!BASLIK[sekme]; $("kategoriler").hidden=sekme!=="kategoriler"; $("gorunum").hidden=sekme!=="gorunum";
+  topluCiz(); gorCubuk();
+  if(sekme==="gorunum") return gorCiz();
   if(sekme==="kategoriler"){katCiz(); if(!bulunan) kataloglariBul(); return}
   [$("baslik").textContent,$("adres").placeholder]=BASLIK[sekme];
   const q=$("ara").value.toLowerCase();
@@ -638,9 +674,51 @@ function ciz(){
   if(satirlar[0].className==="bos") satirlar[0].style.justifyContent="center";
   $("liste").replaceChildren(...satirlar);
 }
+// --- Görünüm: seçimler önce burada denenir, Kaydet'e basınca tek seferde gönderilir
+const GKAPI=API.replace("eklentiler.json","gorunum.json");
+const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true}};
+const RENKLER=[["Alev","#f59a23","#b0308f"],["Okyanus","#06a3cc","#035388"],["Kırmızı","#ef3340","#8d0f1f"],["Bordo","#8c1c3a","#47091c"],["Turuncu","#ff7a1a","#c63d00"],["Altın","#f7d774","#c9942a","#241a00"],["Limon","#e6f24a","#a8cf1f","#1b2300"],["Yeşil","#22b45e","#0b6b36"],["Zümrüt","#10b99a","#045e57"],["Turkuaz","#3fe0dc","#17a2b5","#002a30"],["Buz","#dff4ff","#9fcdf0","#0a2436"],["Mavi","#2f7bff","#1741b8"],["Gece","#2c3f8f","#111a45"],["Mor","#9b4dff","#5316b3"],["Leylak","#dcc2ff","#b08bf2","#24103f"],["Pembe","#ff5fa8","#c81d72"],["Neon","#ff2bd6","#6a1bff"],["Gümüş","#eceef2","#a9afbb","#17191e"],["Kömür","#3a3c43","#141518"],["Bakır","#d98a5b","#8a4522"]];
+const GSECIM={yer:[["solserit","Sol üst şerit"],["sagserit","Sağ üst şerit"],["solhap","Sol üst hap"],["saghap","Sağ üst hap"],["solalt","Sol alt şerit"],["altserit","Alt boydan"],["altcam","Alt cam"],["capraz","Çapraz köşe"]],duzen:[["klasik","Klasik"],["polaroid","Polaroid"],["cam","Cam"]],kapsam:[["hepsi","Hepsinde"],["yeni","Yenilerde"],["yok","Kapalı"]]};
+const gkopya=v=>({...v,etiket:{...GVARSAYILAN.etiket,...(v.etiket||{})},oynatma:{...GVARSAYILAN.oynatma,...(v.oynatma||{})}});
+let gorKayitli=gkopya({}), gor=gkopya({});
+const gorDegisti=()=>JSON.stringify(gor)!==JSON.stringify(gorKayitli);
+async function gorOku(){
+  const d=await istek(GKAPI+"?ref="+DAL);
+  return {veri:gkopya(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.content.replace(/\n/g,"")),c=>c.charCodeAt(0))))),sha:d.sha};
+}
+function gorCubuk(){const a=sekme==="gorunum"&&gorDegisti(); $("kaydet-cubuk").hidden=!a; document.body.classList.toggle("degisti",a)}
+function gorCiz(){
+  const e=gor.etiket, o=gor.oynatma, k=$("gorunum").style, r=RENKLER.findIndex(c=>c[1]===e.renk1&&c[2]===e.renk2);
+  k.setProperty("--b1",e.renk1); k.setProperty("--b2",e.renk2); k.setProperty("--by",e.yaziRengi);
+  const z=$("g-onizleme"); z.dataset.yer=e.yer; z.dataset.duzen=e.duzen;
+  z.querySelectorAll(".rozet").forEach((x,i)=>{x.textContent=e.yazi; x.hidden=!e.yazi||e.kapsam==="yok"||(e.kapsam==="yeni"&&i===1)});
+  if($("g-yazi").value.trim()!==e.yazi) $("g-yazi").value=e.yazi;
+  $("g-renk").textContent="Renk"+(r<0?"":" · "+RENKLER[r][0]);
+  if(!$("g-renkler").children.length) $("g-renkler").append(...RENKLER.map(c=>{const b=el("button"), s=el("span"); b.type="button"; s.style.background="linear-gradient(90deg,"+c[1]+","+c[2]+")"; b.append(s,c[0]); b.onclick=()=>{Object.assign(gor.etiket,{renk1:c[1],renk2:c[2],yaziRengi:c[3]||"#ffffff"}); gorCiz()}; return b}));
+  [...$("g-renkler").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===r));
+  for(const [alan,l] of Object.entries(GSECIM)){
+    const kap=$("g-"+alan);
+    if(!kap.children.length) kap.append(...l.map(([v,ad])=>{const b=el("button"); b.type="button"; b.dataset.k=v; if(alan==="yer"){const s=el("span"); s.append(el("em")); b.append(s)} b.append(ad); b.onclick=()=>{gor.etiket[alan]=v; gorCiz()}; return b}));
+    [...kap.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===e[alan]));
+  }
+  for(const a of ["otomatik","onceTurkce","ayarGoster"]) $("g-"+a).checked=o[a];
+  $("g-oto-alt").textContent=o.otomatik?"Açık: Oynat'a basınca kaynağı uygulama bulur":"Kapalı: kaynak listesi çıkar, izleyen seçer";
+  $("g-goster-alt").textContent=o.ayarGoster?"Görünüyor: izleyen kendi telefonunda değiştirebilir":"Gizli: sadece bu panel karar verir";
+  gorCubuk();
+}
+$("g-yazi").oninput=e=>{gor.etiket.yazi=e.target.value.trim(); gorCiz()};
+for(const a of ["otomatik","onceTurkce","ayarGoster"]) $("g-"+a).onchange=e=>{gor.oynatma[a]=e.target.checked; gorCiz()};
+$("g-vazgec").onclick=()=>{gor=gkopya(gorKayitli); $("g-yazi").value=gor.etiket.yazi; gorCiz()};
+$("g-kaydet").onclick=()=>calistir(async()=>{
+  const {veri,sha}=await gorOku(), yeni={...veri,etiket:gor.etiket,oynatma:gor.oynatma};
+  const bayt=new TextEncoder().encode(JSON.stringify(yeni,null,2)+"\n"); let ikili=""; bayt.forEach(b=>ikili+=String.fromCharCode(b));
+  await istek(GKAPI,{method:"PUT",body:JSON.stringify({message:"Panel: görünüm güncellendi",branch:DAL,sha,content:btoa(ikili)})});
+  gorKayitli=gkopya(yeni); gor=gkopya(yeni); gorCiz(); bildir("Kaydedildi","tamam");
+});
+addEventListener("beforeunload",e=>{if(gorDegisti()) e.preventDefault()});
 function baglan(){
   calistir(async()=>{
-    liste=(await oku()).veri; kat=(await katOku()).veri; $("s-kategoriler").textContent=tumSatirlar(kat).length;
+    liste=(await oku()).veri; kat=(await katOku()).veri; gorKayitli=(await gorOku()).veri; gor=gkopya(gorKayitli); $("s-kategoriler").textContent=tumSatirlar(kat).length;
     if($("hatirla").checked) depo.yaz(token); else depo.sil();
     $("token").value=""; $("giris").hidden=true; $("panel").hidden=false; $("cikis").hidden=false; ciz();
   });

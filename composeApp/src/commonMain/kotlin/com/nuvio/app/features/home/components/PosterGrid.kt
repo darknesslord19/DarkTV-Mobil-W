@@ -1,5 +1,11 @@
 package com.nuvio.app.features.home.components
 
+import com.nuvio.app.darktv.DarkTvAfisBilgisi
+import com.nuvio.app.darktv.DarkTvAfisEtiketi
+import com.nuvio.app.darktv.darkTvAfisKosesi
+import com.nuvio.app.darktv.darkTvCerceve
+import com.nuvio.app.darktv.darkTvEtiket
+import com.nuvio.app.darktv.yilBul
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -43,7 +49,8 @@ internal fun posterGridColumnCountForWidth(screenWidth: Dp): Int =
         screenWidth >= 1200.dp -> 6
         screenWidth >= 1000.dp -> 5
         screenWidth >= 840.dp -> 4
-        else -> 3
+        screenWidth >= 520.dp -> 3
+        else -> 2
     }
 
 @Composable
@@ -116,18 +123,21 @@ private fun PosterGridTile(
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
 ) {
+    val etiket = darkTvEtiket()
+    val duzen = if (item.posterShape == PosterShape.Poster) etiket.duzen else "klasik"
+    val kose = darkTvAfisKosesi(duzen, cornerRadiusDp.dp)
     Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = modifier.darkTvCerceve(duzen, item.name),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(item.posterShape.posterGridAspectRatio())
-                .clip(RoundedCornerShape(cornerRadiusDp.dp))
+                .clip(kose)
                 .background(MaterialTheme.colorScheme.surface)
                 .nuvioCardDepth(
-                    shape = RoundedCornerShape(cornerRadiusDp.dp),
+                    shape = kose,
                     surface = NuvioCardDepthSurface.Posters,
                 )
                 .posterCardClickable(
@@ -159,31 +169,19 @@ private fun PosterGridTile(
                     contentScale = ContentScale.Crop,
                 )
             }
+            if (item.posterShape == PosterShape.Poster) DarkTvAfisEtiketi(etiket, yilBul(item.releaseInfo))
             NuvioPosterWatchedOverlay(
                 isWatched = isWatched,
                 isInLibrary = LocalLibraryMembershipLookup.current.contains(item.id, item.type),
             )
         }
         if (!hideLabels) {
-            Text(
-                text = item.name,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = MaterialTheme.colorScheme.onBackground,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+            DarkTvAfisBilgisi(
+                ad = item.name,
+                detay = item.releaseInfo?.let { formatReleaseDateForDisplay(it) },
+                puan = item.imdbRating,
+                duzen = duzen,
             )
-            val detail = item.releaseInfo?.let { formatReleaseDateForDisplay(it) }
-            if (detail != null) {
-                Text(
-                    text = detail,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            } else {
-                Spacer(modifier = Modifier.height(8.dp))
-            }
         }
     }
 }

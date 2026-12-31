@@ -1,5 +1,7 @@
 package com.nuvio.app.features.streams
 
+import com.nuvio.app.darktv.DarkTvPanel
+import com.nuvio.app.darktv.DarkTvTurkce
 import com.nuvio.app.core.build.AppFeaturePolicy
 import com.nuvio.app.features.usenet.UsenetPlayback
 import com.nuvio.app.features.usenet.UsenetRepository
@@ -187,6 +189,9 @@ object StreamAutoPlaySelector {
             matchingStreams
                 .filter { it.isAutoPlayable(debridEnabled, activeResolverProviderId) }
                 .filterNot { it == preferredStream }
+                .let { hazir ->
+                    if (DarkTvPanel.gorunum.value.oynatma.onceTurkce) hazir.sortedByDescending(DarkTvTurkce::puan) else hazir
+                }
                 .forEach(::add)
         }
         val selected = readyStreams.firstOrNull()

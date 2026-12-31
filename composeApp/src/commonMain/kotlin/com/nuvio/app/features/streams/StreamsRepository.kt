@@ -1,5 +1,7 @@
 package com.nuvio.app.features.streams
 
+import com.nuvio.app.darktv.DarkTvPanel
+import com.nuvio.app.darktv.DarkTvTurkce
 import co.touchlab.kermit.Logger
 import com.nuvio.app.core.build.AppFeaturePolicy
 import com.nuvio.app.features.addons.AddonRepository
@@ -376,6 +378,10 @@ object StreamsRepository {
                 val earlyEvaluation = when {
                     timeoutElapsed -> evaluateAutoPlay()
                     persistedBingeGroup != null -> evaluateAutoPlay(bingeGroupOnly = true)
+                    // Türkçe dublajlı iki kaynak bulunduysa diğer eklentiler beklenmez
+                    DarkTvPanel.gorunum.value.oynatma.onceTurkce -> evaluateAutoPlay().takeIf { sonuc ->
+                        sonuc.readyStreams.count { DarkTvTurkce.puan(it) == DarkTvTurkce.DUBLAJ } >= 2
+                    }
                     else -> null
                 }
                 if (earlyEvaluation?.stream != null) {

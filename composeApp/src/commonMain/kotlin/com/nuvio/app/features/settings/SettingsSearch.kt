@@ -1,5 +1,6 @@
 package com.nuvio.app.features.settings
 
+import com.nuvio.app.darktv.DarkTvPanel
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
@@ -653,7 +654,7 @@ internal fun settingsSearchEntries(
         pageLabel = playbackPage,
         section = playbackStreamAutoPlay,
         page = SettingsPage.PlaybackStreamSelection,
-        rows = buildList {
+        rows = if (!DarkTvPanel.gorunum.value.oynatma.ayarGoster) emptyList() else buildList {
             add(PlaybackSearchRow("stream-mode", stringResource(Res.string.settings_playback_stream_selection_mode)))
             add(PlaybackSearchRow("regex-pattern", stringResource(Res.string.settings_playback_regex_pattern)))
             add(PlaybackSearchRow("stream-timeout", stringResource(Res.string.settings_playback_stream_timeout), stringResource(Res.string.settings_playback_stream_timeout_description)))

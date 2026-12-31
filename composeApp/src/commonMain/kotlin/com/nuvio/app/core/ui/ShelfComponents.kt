@@ -1,5 +1,11 @@
 package com.nuvio.app.core.ui
 
+import com.nuvio.app.darktv.DarkTvAfisBilgisi
+import com.nuvio.app.darktv.DarkTvAfisEtiketi
+import com.nuvio.app.darktv.darkTvAfisKosesi
+import com.nuvio.app.darktv.darkTvCerceve
+import com.nuvio.app.darktv.darkTvEtiket
+import com.nuvio.app.darktv.yilBul
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -67,6 +73,7 @@ fun <T> NuvioShelfSection(
     rowModifier: Modifier = Modifier,
     itemSpacing: Dp = 10.dp,
     onViewAllClick: (() -> Unit)? = null,
+    viewAllLabel: String = "Tümü",
     viewAllPillSize: NuvioViewAllPillSize = NuvioViewAllPillSize.Default,
     key: ((T) -> Any)? = null,
     animatePlacement: Boolean = false,
@@ -86,9 +93,11 @@ fun <T> NuvioShelfSection(
                 title = title,
                 modifier = Modifier.padding(horizontal = headerHorizontalPadding),
                 onViewAllClick = onViewAllClick,
+                viewAllLabel = viewAllLabel,
                 viewAllPillSize = viewAllPillSize,
             )
         }
+        if (entries.isEmpty()) return@Column
         LazyRow(
             modifier = rowModifier.nuvioHorizontalScrollBleed(LocalVerticalBarPadding.current),
             state = state,
@@ -127,6 +136,7 @@ fun NuvioPosterCard(
     fallbackImageUrl: String? = null,
     shape: NuvioPosterShape = NuvioPosterShape.Poster,
     detailLine: String? = null,
+    rating: String? = null,
     showTitleBelow: Boolean = true,
     bottomLeftLogoUrl: String? = null,
     bottomLeftText: String? = null,
@@ -138,7 +148,10 @@ fun NuvioPosterCard(
     val posterCardStyle = rememberPosterCardStyleUiState()
     val tokens = MaterialTheme.nuvio
     val cardWidth = shape.cardWidth(basePosterWidthDp = posterCardStyle.widthDp)
-    val cardShape = RoundedCornerShape(posterCardStyle.cornerRadiusDp.dp)
+    val etiket = darkTvEtiket()
+    val dikey = shape == NuvioPosterShape.Poster
+    val duzen = if (dikey) etiket.duzen else "klasik"
+    val cardShape = darkTvAfisKosesi(duzen, posterCardStyle.cornerRadiusDp.dp)
     val catalogLogoOverlaySize = catalogLogoOverlaySize(
         basePosterWidthDp = posterCardStyle.widthDp,
         shape = shape,
@@ -146,7 +159,7 @@ fun NuvioPosterCard(
     val shouldShowTitleBelow = showTitleBelow && !posterCardStyle.hideLabelsEnabled
 
     Column(
-        modifier = modifier.width(cardWidth),
+        modifier = modifier.width(cardWidth).darkTvCerceve(duzen, title),
         verticalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s6),
     ) {
         Box(
@@ -244,9 +257,12 @@ fun NuvioPosterCard(
                 }
             }
 
+            if (dikey) DarkTvAfisEtiketi(etiket, yilBul(detailLine))
             NuvioPosterWatchedOverlay(isWatched = isWatched, isInLibrary = isInLibrary)
         }
-        if (shouldShowTitleBelow) {
+        if (shouldShowTitleBelow && dikey) {
+            DarkTvAfisBilgisi(ad = title, detay = detailLine, puan = rating, duzen = duzen)
+        } else if (shouldShowTitleBelow) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium,
@@ -276,6 +292,7 @@ private fun NuvioShelfSectionHeader(
     title: String,
     modifier: Modifier = Modifier,
     onViewAllClick: (() -> Unit)? = null,
+    viewAllLabel: String = "Tümü",
     viewAllPillSize: NuvioViewAllPillSize = NuvioViewAllPillSize.Default,
 ) {
     val tokens = MaterialTheme.nuvio
@@ -304,6 +321,7 @@ private fun NuvioShelfSectionHeader(
             }
             NuvioViewAllPill(
                 onClick = onViewAllClick,
+                label = viewAllLabel,
                 size = viewAllPillSize,
                 modifier = viewAllPlaceholderModifier,
             )
@@ -314,29 +332,34 @@ private fun NuvioShelfSectionHeader(
 @Composable
 private fun NuvioViewAllPill(
     onClick: (() -> Unit)?,
+    label: String,
     size: NuvioViewAllPillSize,
     modifier: Modifier = Modifier,
 ) {
     val tokens = MaterialTheme.nuvio
-    val actionSize = if (size == NuvioViewAllPillSize.Compact) NuvioTokens.Space.s32 else NuvioTokens.Space.s40
-    val iconSize = if (size == NuvioViewAllPillSize.Compact) NuvioTokens.Icon.sm else tokens.icons.md
+    val height = if (size == NuvioViewAllPillSize.Compact) NuvioTokens.Space.s32 else NuvioTokens.Space.s40
     val viewAllText = stringResource(Res.string.home_view_all)
 
-    Box(
+    Row(
         modifier = modifier
-            .size(actionSize)
-            .background(
-                color = tokens.colors.surface,
-                shape = RoundedCornerShape(NuvioTokens.Radius.xl),
-            )
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
-        contentAlignment = Alignment.Center,
+            .height(height)
+            .clip(RoundedCornerShape(50))
+            .background(tokens.colors.surface)
+            .then(if (onClick != null) Modifier.clickable(onClickLabel = viewAllText, onClick = onClick) else Modifier)
+            .padding(start = 14.dp, end = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = tokens.colors.textPrimary,
+            maxLines = 1,
+        )
         Icon(
             imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-            contentDescription = viewAllText,
+            contentDescription = null,
             tint = tokens.colors.textMuted,
-            modifier = Modifier.size(iconSize),
+            modifier = Modifier.size(NuvioTokens.Icon.sm),
         )
     }
 }
