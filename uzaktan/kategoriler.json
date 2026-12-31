@@ -311,15 +311,6 @@
    "sirala": "populer"
   },
   {
-   "id": "korku",
-   "ad": "Korku",
-   "tip": "raf",
-   "tur": "film",
-   "filtre": "tur",
-   "deger": "27",
-   "sirala": "populer"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -577,6 +568,15 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "korku",
+   "ad": "Korku",
+   "tip": "raf",
+   "tur": "film",
+   "filtre": "tur",
+   "deger": "27",
+   "sirala": "populer"
   },
   {
    "id": "komedi",
