@@ -159,6 +159,15 @@
    ]
   },
   {
+   "id": "ekstra",
+   "ad": "Ekstra",
+   "tip": "ekstra",
+   "sira": [
+    "muzik",
+    "drama"
+   ]
+  },
+  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -238,15 +247,6 @@
      "deger": "99",
      "dizideger": "99"
     }
-   ]
-  },
-  {
-   "id": "ekstra",
-   "ad": "Ekstra",
-   "tip": "ekstra",
-   "sira": [
-    "muzik",
-    "drama"
    ]
   },
   {
