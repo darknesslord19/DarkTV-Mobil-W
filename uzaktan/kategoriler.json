@@ -329,15 +329,6 @@
    "sirala": "populer"
   },
   {
-   "id": "dram",
-   "ad": "Dram",
-   "tip": "raf",
-   "tur": "film",
-   "filtre": "tur",
-   "deger": "18",
-   "sirala": "populer"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -595,6 +586,15 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "dram",
+   "ad": "Dram",
+   "tip": "raf",
+   "tur": "film",
+   "filtre": "tur",
+   "deger": "18",
+   "sirala": "populer"
   }
  ],
  "ayarlarGizli": true,
