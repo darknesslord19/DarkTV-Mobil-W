@@ -17,5 +17,14 @@
     "acik": true,
     "bolumSayisi": true,
     "otomatikGecis": true
+  },
+  "muzik": {
+    "acik": true,
+    "radyo": true,
+    "telefon": true,
+    "sozler": true,
+    "gizli": [
+      "damarturkfm"
+    ]
   }
 }
