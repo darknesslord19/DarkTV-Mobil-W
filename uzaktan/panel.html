@@ -160,7 +160,7 @@ dialog.alttan[open]{animation:cek .3s cubic-bezier(.2,.9,.3,1)}
 #bildirim{display:flex;gap:14px;align-items:center;z-index:7}#bildirim button{background:none;border:0;padding:0;color:var(--acik);white-space:nowrap}
 #bildirim.temada{border-left-color:var(--vurgu)}
 /* Görünüm sekmesi */
-.sekmeler{grid-template-columns:repeat(4,1fr)}.sekmeler button{font-size:12px}
+.sekmeler{grid-template-columns:repeat(5,1fr);gap:4px;padding:6px}.sekmeler button{font-size:11px;padding:12px 1px 10px;min-width:0}
 .gr h2{margin:0 0 12px}.gr h3{font-size:14px;margin:20px 0 10px;color:var(--soluk);font-weight:600}
 .onz{display:flex;justify-content:center;gap:16px}.mini{width:126px;color:var(--yazi)}.mini .gor{display:block;position:relative;aspect-ratio:.68;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#4d6fa8,#1c2540 60%,#0b0e18)}.mini:nth-child(2) .gor{background:linear-gradient(160deg,#eee6da,#c9a98f 55%,#7a4c44)}
 .mini b{display:block;margin:8px 0 6px;font-size:14px;font-weight:600}.mini i{font-style:normal;font-size:11.5px;background:#1c1d24;border:1px solid #2d2f39;border-radius:99px;padding:2px 7px;margin-right:4px;white-space:nowrap}
@@ -173,7 +173,11 @@ dialog.alttan[open]{animation:cek .3s cubic-bezier(.2,.9,.3,1)}
 .uclu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.uclu button{font-size:13.5px;min-height:46px}
 .gr .anahtar{margin:0;padding:14px 0;border-top:1px solid var(--kenar)}.gr h2+.anahtar{border:0;padding-top:0}.gr .anahtar small{white-space:normal}
 #kaydet-cubuk{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;width:calc(100% - 24px);max-width:680px;display:flex;gap:8px;background:var(--dug);border:1px solid rgb(var(--v)/.47);border-radius:20px;padding:10px;box-shadow:0 14px 40px #000c}#kaydet-cubuk button{padding:13px}#kaydet-cubuk .ana{flex:1}
-body.degisti #bildirim{bottom:96px}
+body.degisti #bildirim{bottom:96px}body.degisti main{padding-bottom:96px}
+/* Müzik sekmesi */
+.rtoplu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.rtoplu button{border-radius:14px;padding:12px 6px;font-size:14px}
+#radyolar .kr{padding-left:12px;gap:12px;min-height:62px}#radyolar .kr+.kr::before{left:64px}#radyolar .kr.gizli .yz,#radyolar .kr.gizli .ks{opacity:.42}
+#radyolar .ks{font-weight:750;font-size:14px;overflow:hidden}#radyolar .kr .kck{width:52px}#rdaha{margin-top:12px}#rsayi{margin:0 4px 10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -227,6 +231,7 @@ temaUygula();
     <button data-sekme="plugins" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span class="yazi">Plugin</span><span class="sayi" id="s-plugins">0</span></button>
     <button data-sekme="kategoriler" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="yazi">Kategoriler</span><span class="sayi" id="s-kategoriler">0</span></button>
     <button data-sekme="gorunum" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2-1 1.6-2-.6-1.5.3-3 2-3H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg><span class="yazi">Görünüm</span></button>
+    <button data-sekme="muzik" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><span class="yazi">Müzik</span></button>
   </nav>
   <div id="adresler">
   <form id="ekle" class="kart">
@@ -291,6 +296,22 @@ temaUygula();
       <label class="anahtar"><span class="yz"><b>Bölüm sayısını göster</b><small>Afişin üstünde "50 Bölüm" yazar</small></span><input type="checkbox" role="switch" id="g-d-bolumSayisi"></label>
       <label class="anahtar"><span class="yz"><b>Sonraki bölüme geç</b><small>Bölüm bitince kendi devam eder</small></span><input type="checkbox" role="switch" id="g-d-otomatikGecis"></label>
     </div>
+  </div>
+  <div id="muzik" hidden>
+    <div class="kart gr">
+      <h2>Müzik alanı</h2>
+      <label class="anahtar"><span class="yz"><b>Müzik alanı</b><small>Ana sayfada Müzik kutusu görünür</small></span><input type="checkbox" role="switch" id="g-m-acik"></label>
+      <label class="anahtar"><span class="yz"><b>Canlı radyolar</b><small>Radyo sekmesi ve radyo rafları</small></span><input type="checkbox" role="switch" id="g-m-radyo"></label>
+      <label class="anahtar"><span class="yz"><b>Telefondaki şarkılar</b><small>Telefonum sekmesi</small></span><input type="checkbox" role="switch" id="g-m-telefon"></label>
+      <label class="anahtar"><span class="yz"><b>Şarkı sözleri</b><small>Oynatıcıda Sözler düğmesi</small></span><input type="checkbox" role="switch" id="g-m-sozler"></label>
+    </div>
+    <div class="bolum"><h2>Radyolar</h2><button type="button" id="ryenile">Yenile</button></div>
+    <input id="rara" type="search" placeholder="Radyo ara" aria-label="Radyo ara">
+    <div class="suz" id="rsuz"></div>
+    <p class="soluk" id="rsayi"></p>
+    <div class="rtoplu"><button type="button" id="rgizle">Listedekileri gizle</button><button type="button" id="rgoster">Listedekileri göster</button></div>
+    <div id="radyolar" class="kl"></div>
+    <button type="button" id="rdaha" class="genis" hidden>Daha fazla göster</button>
   </div>
   <p class="soluk" style="text-align:center;font-size:13px">Değişiklikler, telefonda uygulama kapatılıp açılınca uygulanır (birkaç dakika sürebilir).</p>
 </section>
@@ -659,9 +680,10 @@ function el(ad,sinif,metin){const e=document.createElement(ad); if(sinif)e.class
 function ciz(){
   for(const t of ["addons","plugins"]) $("s-"+t).textContent=liste[t].length;
   document.querySelectorAll("[data-sekme]").forEach(b=>b.setAttribute("aria-selected",b.dataset.sekme===sekme));
-  $("adresler").hidden=$("ekle").hidden=!BASLIK[sekme]; $("kategoriler").hidden=sekme!=="kategoriler"; $("gorunum").hidden=sekme!=="gorunum";
+  $("adresler").hidden=$("ekle").hidden=!BASLIK[sekme]; $("kategoriler").hidden=sekme!=="kategoriler"; $("gorunum").hidden=sekme!=="gorunum"; $("muzik").hidden=sekme!=="muzik";
   topluCiz(); gorCubuk();
   if(sekme==="gorunum") return gorCiz();
+  if(sekme==="muzik"){gorCiz(); radyoCiz(); if(!radyolar.length) radyoGetir(); return}
   if(sekme==="kategoriler"){katCiz(); if(!bulunan) kataloglariBul(); return}
   [$("baslik").textContent,$("adres").placeholder]=BASLIK[sekme];
   const q=$("ara").value.toLowerCase();
@@ -682,18 +704,18 @@ function ciz(){
 }
 // --- Görünüm: seçimler önce burada denenir, Kaydet'e basınca tek seferde gönderilir
 const GKAPI=API.replace("eklentiler.json","gorunum.json");
-const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true},drama:{acik:true,bolumSayisi:true,otomatikGecis:true}};
+const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true},drama:{acik:true,bolumSayisi:true,otomatikGecis:true},muzik:{acik:true,radyo:true,telefon:true,sozler:true,gizli:[]}};
 const RENKLER=[["Alev","#f59a23","#b0308f"],["Okyanus","#06a3cc","#035388"],["Kırmızı","#ef3340","#8d0f1f"],["Bordo","#8c1c3a","#47091c"],["Turuncu","#ff7a1a","#c63d00"],["Altın","#f7d774","#c9942a","#241a00"],["Limon","#e6f24a","#a8cf1f","#1b2300"],["Yeşil","#22b45e","#0b6b36"],["Zümrüt","#10b99a","#045e57"],["Turkuaz","#3fe0dc","#17a2b5","#002a30"],["Buz","#dff4ff","#9fcdf0","#0a2436"],["Mavi","#2f7bff","#1741b8"],["Gece","#2c3f8f","#111a45"],["Mor","#9b4dff","#5316b3"],["Leylak","#dcc2ff","#b08bf2","#24103f"],["Pembe","#ff5fa8","#c81d72"],["Neon","#ff2bd6","#6a1bff"],["Gümüş","#eceef2","#a9afbb","#17191e"],["Kömür","#3a3c43","#141518"],["Bakır","#d98a5b","#8a4522"]];
 const GSECIM={yer:[["solserit","Sol üst şerit"],["sagserit","Sağ üst şerit"],["solhap","Sol üst hap"],["saghap","Sağ üst hap"],["solalt","Sol alt şerit"],["altserit","Alt boydan"],["altcam","Alt cam"],["capraz","Çapraz köşe"]],duzen:[["klasik","Klasik"],["polaroid","Polaroid"],["cam","Cam"]],kapsam:[["hepsi","Hepsinde"],["yeni","Yenilerde"],["yok","Kapalı"]]};
-const gkopya=v=>({...v,etiket:{...GVARSAYILAN.etiket,...(v.etiket||{})},oynatma:{...GVARSAYILAN.oynatma,...(v.oynatma||{})},drama:{...GVARSAYILAN.drama,...(v.drama||{})}});
-const DRAMA=["acik","bolumSayisi","otomatikGecis"];
+const gkopya=v=>({...v,etiket:{...GVARSAYILAN.etiket,...(v.etiket||{})},oynatma:{...GVARSAYILAN.oynatma,...(v.oynatma||{})},drama:{...GVARSAYILAN.drama,...(v.drama||{})},muzik:{...GVARSAYILAN.muzik,...(v.muzik||{}),gizli:[...new Set((v.muzik||{}).gizli||[])].sort()}});
+const DRAMA=["acik","bolumSayisi","otomatikGecis"], MUZIK=["acik","radyo","telefon","sozler"];
 let gorKayitli=gkopya({}), gor=gkopya({});
 const gorDegisti=()=>JSON.stringify(gor)!==JSON.stringify(gorKayitli);
 async function gorOku(){
   const d=await istek(GKAPI+"?ref="+DAL);
   return {veri:gkopya(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.content.replace(/\n/g,"")),c=>c.charCodeAt(0))))),sha:d.sha};
 }
-function gorCubuk(){const a=sekme==="gorunum"&&gorDegisti(); $("kaydet-cubuk").hidden=!a; document.body.classList.toggle("degisti",a)}
+function gorCubuk(){const a=(sekme==="gorunum"||sekme==="muzik")&&gorDegisti(); $("kaydet-cubuk").hidden=!a; document.body.classList.toggle("degisti",a)}
 function gorCiz(){
   const e=gor.etiket, o=gor.oynatma, k=$("gorunum").style, r=RENKLER.findIndex(c=>c[1]===e.renk1&&c[2]===e.renk2);
   k.setProperty("--b1",e.renk1); k.setProperty("--b2",e.renk2); k.setProperty("--by",e.yaziRengi);
@@ -710,6 +732,7 @@ function gorCiz(){
   }
   for(const a of ["otomatik","onceTurkce","ayarGoster"]) $("g-"+a).checked=o[a];
   for(const a of DRAMA) $("g-d-"+a).checked=gor.drama[a];
+  for(const a of MUZIK) $("g-m-"+a).checked=gor.muzik[a];
   $("g-oto-alt").textContent=o.otomatik?"Açık: Oynat'a basınca kaynağı uygulama bulur":"Kapalı: kaynak listesi çıkar, izleyen seçer";
   $("g-goster-alt").textContent=o.ayarGoster?"Görünüyor: izleyen kendi telefonunda değiştirebilir":"Gizli: sadece bu panel karar verir";
   gorCubuk();
@@ -717,12 +740,71 @@ function gorCiz(){
 $("g-yazi").oninput=e=>{gor.etiket.yazi=e.target.value.trim(); gorCiz()};
 for(const a of ["otomatik","onceTurkce","ayarGoster"]) $("g-"+a).onchange=e=>{gor.oynatma[a]=e.target.checked; gorCiz()};
 for(const a of DRAMA) $("g-d-"+a).onchange=e=>{gor.drama[a]=e.target.checked; gorCiz()};
-$("g-vazgec").onclick=()=>{gor=gkopya(gorKayitli); $("g-yazi").value=gor.etiket.yazi; gorCiz()};
+for(const a of MUZIK) $("g-m-"+a).onchange=e=>{gor.muzik[a]=e.target.checked; gorCiz()};
+$("g-vazgec").onclick=()=>{gor=gkopya(gorKayitli); $("g-yazi").value=gor.etiket.yazi; gorCiz(); radyoCiz()};
+// --- Radyolar: uygulamanın kullandığı açık rehberin listesi; gizlenenler adından üretilen anahtarla saklanır
+let radyolar=[], rsuz="Hepsi", radet=60, rhata=false, rbekle=false;
+const HARF={"İ":"i","I":"i","ı":"i","î":"i","Î":"i","ş":"s","Ş":"s","ğ":"g","Ğ":"g","ü":"u","Ü":"u","û":"u","Û":"u","ö":"o","Ö":"o","ç":"c","Ç":"c","â":"a","Â":"a"};
+// Uygulamadaki radyoAnahtari ile aynı kural (DarkTvMuzik.kt); ikisi birlikte değişmelidir
+const radyoAnahtari=ad=>[...ad].map(h=>HARF[h]||(/[A-Z]/.test(h)?h.toLowerCase():/[a-z0-9]/.test(h)?h:"")).join("");
+async function radyoGetir(){
+  if(rbekle) return; rbekle=true; rhata=false; radyoCiz();
+  let bulunan=[];
+  for(const s of ["de1","de2","fi1","all"]){
+    try{
+      const l=[];
+      for(let o=0;o<4000;o+=500){
+        const y=await fetch("https://"+s+".api.radio-browser.info/json/stations/search?countrycode=TR&hidebroken=true&order=clickcount&reverse=true&limit=500&offset="+o);
+        if(!y.ok) throw 0; const g=await y.json(); l.push(...g); if(g.length<500) break;
+      }
+      if(l.length){bulunan=l; break}
+    }catch(e){}
+  }
+  const var_=new Set(), yeni=[];
+  for(const i of bulunan){
+    const ad=(i.name||"").replace(/\s+/g," ").trim().slice(0,60), k=radyoAnahtari(i.name||"")||i.stationuuid;
+    if(!ad||!/^http/.test((i.url_resolved||i.url||"").trim())||var_.has(k)) continue;
+    var_.add(k); yeni.push({k,ad,alt:[i.state,(i.tags||"").split(",").slice(0,2).join(", ")].filter(Boolean).join(" · ")});
+  }
+  rbekle=false; if(yeni.length) radyolar=yeni; else rhata=true; radyoCiz();
+}
+function radyoListesi(){
+  const g=new Set(gor.muzik.gizli), q=radyoAnahtari($("rara").value);
+  // Rehberden düşmüş ama gizli kalmış radyolar da görünsün ki geri açılabilsin
+  const bilinen=new Set(radyolar.map(r=>r.k)), hepsi=radyolar.concat(radyolar.length?gor.muzik.gizli.filter(k=>!bilinen.has(k)).map(k=>({k,ad:k,alt:"Şu an rehberde yok"})):[]);
+  return hepsi.filter(r=>(rsuz==="Hepsi"||(rsuz==="Gizli")===g.has(r.k))&&(!q||(r.k+radyoAnahtari(r.alt)).includes(q)));
+}
+function radyoAyarla(anahtarlar,gizle){
+  const g=new Set(gor.muzik.gizli); anahtarlar.forEach(k=>gizle?g.add(k):g.delete(k));
+  gor.muzik.gizli=[...g].sort(); gorCubuk(); radyoCiz();
+}
+const GOZ={acik:"M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7-10-7-10-7M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6",kapali:"M4 4l16 16M10 5.200A10 10 0 0 1 12 5c6.500 0 10 7 10 7a17 17 0 0 1-3 3.800M6.500 6.500A17 17 0 0 0 2 12s3.500 7 10 7a10 10 0 0 0 5-1.300"};
+function radyoCiz(){
+  const g=new Set(gor.muzik.gizli), l=radyoListesi(), kap=$("radyolar");
+  $("rsuz").replaceChildren(...["Hepsi","Görünen","Gizli"].map(a=>{const b=el("button"); b.type="button"; b.textContent=a; b.setAttribute("aria-pressed",a===rsuz); b.onclick=()=>{rsuz=a; radet=60; radyoCiz()}; return b}));
+  $("rsayi").textContent=radyolar.length?l.length+" radyo listeleniyor · "+gor.muzik.gizli.length+" gizli":"";
+  $("rgizle").disabled=$("rgoster").disabled=!l.length;
+  if(!l.length){
+    const p=el("div"); p.className="bosluk"; p.textContent=rbekle?"Radyolar yükleniyor…":rhata?"Radyo listesi alınamadı. Yenile'ye basıp tekrar dene.":"Burada radyo yok."; kap.replaceChildren(p);
+  } else kap.replaceChildren(...l.slice(0,radet).map(r=>{
+    const d=el("div"), h=el("span"), y=el("span"), b=el("b"), s=el("small"), t=el("button"), gizli=g.has(r.k);
+    d.className="kr"+(gizli?" gizli":""); h.className="ks"; h.textContent=r.ad.slice(0,2).toUpperCase(); y.className="yz"; b.textContent=r.ad; s.textContent=gizli?"Gizli":r.alt||"Canlı radyo"; y.append(b,s);
+    t.type="button"; t.className="kck goz"; t.setAttribute("aria-label",r.ad+(gizli?" göster":" gizle"));
+    t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+GOZ[gizli?"kapali":"acik"]+'"/></svg>'; t.onclick=()=>radyoAyarla([r.k],!gizli);
+    d.append(h,y,t); return d;
+  }));
+  $("rdaha").hidden=l.length<=radet;
+}
+$("rara").oninput=()=>{radet=60; radyoCiz()};
+$("ryenile").onclick=()=>radyoGetir();
+$("rdaha").onclick=()=>{radet+=100; radyoCiz()};
+$("rgizle").onclick=()=>radyoAyarla(radyoListesi().map(r=>r.k),true);
+$("rgoster").onclick=()=>radyoAyarla(radyoListesi().map(r=>r.k),false);
 $("g-kaydet").onclick=()=>calistir(async()=>{
-  const {veri,sha}=await gorOku(), yeni={...veri,etiket:gor.etiket,oynatma:gor.oynatma,drama:gor.drama};
+  const {veri,sha}=await gorOku(), yeni={...veri,etiket:gor.etiket,oynatma:gor.oynatma,drama:gor.drama,muzik:gor.muzik};
   const bayt=new TextEncoder().encode(JSON.stringify(yeni,null,2)+"\n"); let ikili=""; bayt.forEach(b=>ikili+=String.fromCharCode(b));
   await istek(GKAPI,{method:"PUT",body:JSON.stringify({message:"Panel: görünüm güncellendi",branch:DAL,sha,content:btoa(ikili)})});
-  gorKayitli=gkopya(yeni); gor=gkopya(yeni); gorCiz(); bildir("Kaydedildi","tamam");
+  gorKayitli=gkopya(yeni); gor=gkopya(yeni); gorCiz(); radyoCiz(); bildir("Kaydedildi","tamam");
 });
 addEventListener("beforeunload",e=>{if(gorDegisti()) e.preventDefault()});
 function baglan(){
