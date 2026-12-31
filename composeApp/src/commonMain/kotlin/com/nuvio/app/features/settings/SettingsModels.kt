@@ -1,5 +1,6 @@
 package com.nuvio.app.features.settings
 
+import com.nuvio.app.darktv.DarkTvPanel
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.automirrored.filled.ViewList
@@ -321,3 +322,9 @@ internal val SettingsPage.icon: ImageVector
         SettingsPage.PlaybackBuffer -> Icons.Default.NetworkCheck
         SettingsPage.PlaybackP2p -> Icons.Default.Hub
     }
+
+/** Panelden "içerik ayarları" kapatılınca bu sayfa ve altındakiler uygulamada açılmaz. */
+internal fun SettingsPage.paneldeGizli(): Boolean =
+    !DarkTvPanel.gorunum.value.uygulama.icerikAyarlari &&
+        generateSequence(this) { it.parentPage }
+            .any { it == SettingsPage.ContentDiscovery || it == SettingsPage.Layout }

@@ -1,5 +1,5 @@
 <resources>
-    <string name="about_supporters_contributors_subtitle">Anerkennung und Projekt-Credits öffnen</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">Zurück</string>
     <string name="action_cancel">Abbrechen</string>
     <string name="action_close">Schließen</string>
@@ -272,7 +272,7 @@
     <string name="collections_pinned">Angeheftet</string>
     <string name="collections_tab_all">Alle</string>
     <string name="collections_your_collections">Deine Sammlungen</string>
-    <string name="compose_about_made_with">Mit ❤️ erstellt von Tapframe und Freunden</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">Version %1$s (%2$s)</string>
     <string name="compose_action_off">Aus</string>
     <string name="compose_action_on">Ein</string>
@@ -378,7 +378,7 @@
     <string name="compose_settings_page_plugins">Plugins</string>
     <string name="compose_settings_page_poster_customization">Poster-Anpassung</string>
     <string name="compose_settings_page_root">Einstellungen</string>
-    <string name="compose_settings_page_supporters_contributors">Unterstützer &amp; Mitwirkende</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">TMDB-Anreicherung</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_root_about_section">ÜBER</string>

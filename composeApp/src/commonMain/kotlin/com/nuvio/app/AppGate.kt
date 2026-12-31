@@ -1,5 +1,6 @@
 package com.nuvio.app
 
+import com.nuvio.app.darktv.DarkTvPanel
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.MutableTransitionState
@@ -117,6 +118,7 @@ internal fun AppGate(
         if (!ownsAppRuntime) return@LaunchedEffect
         NetworkStatusRepository.ensureStarted()
         MemberAccessRepository.ensureStarted()
+        DarkTvPanel.kayitliGorunumuYukle()
         ProfileRepository.loadCachedProfiles()
         AvatarRepository.fetchAvatars()
     }
@@ -327,6 +329,17 @@ internal fun AppGate(
         }
 
         if (handleRememberedStartup(profiles, syncOnEnter)) return
+
+        // Panelden "profil alanı" kapalıysa sormadan girilir; PIN'li profil yine PIN ister
+        if (!DarkTvPanel.gorunum.value.uygulama.profilAlani) {
+            val profil = profiles.firstOrNull { it.profileIndex == ProfileRepository.activeProfileId }
+                ?: profiles.first()
+            if (!profil.pinEnabled) {
+                selectProfile(profil, syncOnEnter)
+                gateScreen = AppGateScreen.Main.name
+                return
+            }
+        }
 
         autoSkipProfileSelection = true
         if (profiles.size == 1) {

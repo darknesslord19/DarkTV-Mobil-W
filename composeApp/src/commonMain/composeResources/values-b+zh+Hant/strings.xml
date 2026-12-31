@@ -9,7 +9,7 @@
     <string name="profile_background_normal">一般</string>
     <string name="profile_background_custom">自訂</string>
     <string name="about_licenses_attributions_subtitle">資料來源、致謝與平台授權</string>
-    <string name="about_supporters_contributors_subtitle">公開致謝與專案貢獻者</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">返回</string>
     <string name="action_cancel">取消</string>
     <string name="action_close">關閉</string>
@@ -337,7 +337,7 @@
     <string name="collections_pinned">已釘選</string>
     <string name="collections_tab_all">全部</string>
     <string name="collections_your_collections">你的收藏</string>
-    <string name="compose_about_made_with">由 Tapframe 與朋友們用 ❤️ 製作</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">版本 %1$s (%2$s)</string>
     <string name="compose_action_off">關閉</string>
     <string name="compose_action_on">開啟</string>
@@ -527,7 +527,7 @@
     <string name="compose_settings_page_root">設定</string>
     <string name="compose_settings_page_streams">串流</string>
     <string name="settings_appearance_section_streams">串流</string>
-    <string name="compose_settings_page_supporters_contributors">支持者與貢獻者</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">TMDB 資料增強</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">追蹤</string>

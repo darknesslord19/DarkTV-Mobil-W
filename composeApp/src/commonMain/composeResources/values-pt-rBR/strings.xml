@@ -9,7 +9,7 @@
     <string name="profile_background_normal">Normal</string>
     <string name="profile_background_custom">Personalizado</string>
     <string name="about_licenses_attributions_subtitle">Fontes de dados, agradecimentos e licenças da plataforma</string>
-    <string name="about_supporters_contributors_subtitle">Reconhecimento público e créditos do projeto</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">Voltar</string>
     <string name="action_cancel">Cancelar</string>
     <string name="action_close">Fechar</string>
@@ -334,7 +334,7 @@
     <string name="collections_pinned">Fixado</string>
     <string name="collections_tab_all">Todos</string>
     <string name="collections_your_collections">Suas coleções</string>
-    <string name="compose_about_made_with">Feito com ❤️ por Tapframe e amigos</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">Versão %1$s (%2$s)</string>
     <string name="compose_action_off">Desativado</string>
     <string name="compose_action_on">Ativado</string>
@@ -525,7 +525,7 @@
     <string name="compose_settings_page_root">Configurações</string>
     <string name="compose_settings_page_streams">Streams</string>
     <string name="settings_appearance_section_streams">STREAMS</string>
-    <string name="compose_settings_page_supporters_contributors">Apoiadores e contribuidores</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">Enriquecimento do TMDB</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">Rastreamento</string>

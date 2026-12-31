@@ -1,6 +1,6 @@
 <resources>
     <string name="about_licenses_attributions_subtitle">Datakilder, anerkjennelser og plattformlisenser</string>
-    <string name="about_supporters_contributors_subtitle">Åpen anerkjennelse og bidragsytere</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">Tilbake</string>
     <string name="action_cancel">Avbryt</string>
     <string name="action_clear">Tøm</string>
@@ -491,7 +491,7 @@
     <string name="community_tab_supporters">Støttespillere</string>
     <string name="community_total_commits">%1$d totale commits</string>
     <string name="community_view_supporter_membership">Vis Supporter-medlemskap</string>
-    <string name="compose_about_made_with">Laget med ❤️ av Tapframe og venner</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">Versjon %1$s (%2$s)</string>
     <string name="compose_action_off">Av</string>
     <string name="compose_action_on">På</string>
@@ -636,7 +636,7 @@
     <string name="compose_settings_page_privacy_policy">Personvernerklæring</string>
     <string name="compose_settings_page_root">Innstillinger</string>
     <string name="compose_settings_page_streams">Strømmer</string>
-    <string name="compose_settings_page_supporters_contributors">Støttespillere &amp; bidragsytere</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">TMDB-berikelse</string>
     <string name="compose_settings_page_tracking">Sporing</string>
     <string name="compose_settings_page_trakt">Trakt</string>

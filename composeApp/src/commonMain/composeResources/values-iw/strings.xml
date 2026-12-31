@@ -14,7 +14,7 @@ Therefore, duplicate the values-he directory as values-iw. Keep both directories
     <string name="profile_background_normal">רגיל</string>
     <string name="profile_background_custom">מותאם אישית</string>
     <string name="about_licenses_attributions_subtitle">מקורות נתונים, הוקרות ורישיונות פלטפורמה</string>
-    <string name="about_supporters_contributors_subtitle">הוקרה פתוחה וקרדיטים של הפרויקט</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">חזרה</string>
     <string name="action_cancel">ביטול</string>
     <string name="action_close">סגירה</string>
@@ -342,7 +342,7 @@ Therefore, duplicate the values-he directory as values-iw. Keep both directories
     <string name="collections_pinned">מוצמד</string>
     <string name="collections_tab_all">הכול</string>
     <string name="collections_your_collections">האוספים שלך</string>
-    <string name="compose_about_made_with">נוצר באהבה ❤️ על ידי Tapframe וחברים</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">גרסה %1$s (%2$s)</string>
     <string name="compose_action_off">כבוי</string>
     <string name="compose_action_on">פועל</string>
@@ -531,7 +531,7 @@ Therefore, duplicate the values-he directory as values-iw. Keep both directories
     <string name="compose_settings_page_root">הגדרות</string>
     <string name="compose_settings_page_streams">מקורות</string>
     <string name="settings_appearance_section_streams">מקורות</string>
-    <string name="compose_settings_page_supporters_contributors">תומכים ותורמים</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">העשרת TMDB</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">מעקב</string>

@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.nuvio.app.core.build.AppVersionConfig
+import com.nuvio.app.darktv.DarkTvGelistiriciKarti
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.about_licenses_attributions_subtitle
 import nuvio.composeapp.generated.resources.about_supporters_contributors_subtitle
@@ -41,6 +42,7 @@ internal fun LazyListScope.aboutSettingsContent(
     onTestUpdateBannerClick: (() -> Unit)?,
     showSupportersContributorsPage: Boolean,
 ) {
+    item { DarkTvGelistiriciKarti() }
     item {
         val uriHandler = LocalUriHandler.current
         SettingsSection(

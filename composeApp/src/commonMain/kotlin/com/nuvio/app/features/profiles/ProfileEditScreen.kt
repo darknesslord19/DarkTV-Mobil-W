@@ -34,6 +34,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.foundation.layout.padding
+import com.nuvio.app.darktv.DarkTvAvatarSecici
+import com.nuvio.app.darktv.DarkTvAvatarlar
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -99,8 +106,8 @@ fun ProfileEditScreen(
         if (canChooseBackground) ProfileBackgroundRepository.preloadLandscapeImages()
     }
     LaunchedEffect(isNew, avatars, selectedAvatarId, avatarUrl) {
-        if (isNew && avatarUrl.isBlank() && selectedAvatarId == null && avatars.isNotEmpty()) {
-            selectedAvatarId = avatars.first().id
+        if (isNew && avatarUrl.isBlank() && selectedAvatarId == null) {
+            avatarUrl = DarkTvAvatarlar.liste.first().adres
         }
     }
 
@@ -110,9 +117,9 @@ fun ProfileEditScreen(
         selectedAvatarId?.let { id -> avatars.find { it.id == id } }
     }
     val visibleAvatarItem = if (customAvatarUrl == null) selectedAvatarItem else null
-    val previewAccent = remember(visibleAvatarItem, fallbackColorHex) {
-        parseHexColor(visibleAvatarItem?.bgColor ?: fallbackColorHex)
-    }
+    val bizimAvatar = DarkTvAvatarlar.bul(customAvatarUrl)
+    val avatarRengi = bizimAvatar?.renk ?: visibleAvatarItem?.bgColor ?: fallbackColorHex
+    val previewAccent = remember(avatarRengi) { parseHexColor(avatarRengi) }
 
     NuvioScreen(modifier = modifier) {
         stickyHeader {
@@ -155,7 +162,7 @@ fun ProfileEditScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     NuvioInputField(
-                        value = avatarUrl,
+                        value = if (DarkTvAvatarlar.bizim(avatarUrl)) "" else avatarUrl,
                         onValueChange = { value ->
                             avatarUrl = value
                             if (value.isNotBlank()) {
@@ -213,23 +220,11 @@ fun ProfileEditScreen(
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
-                    Text(
-                        text = selectedAvatarItem?.displayName
-                            ?: if (avatars.isEmpty()) {
-                                stringResource(Res.string.profile_loading_avatars)
-                            } else {
-                                stringResource(Res.string.profile_select_avatar)
-                            },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-
-                    AvatarPicker(
-                        avatars = avatars,
-                        selectedAvatarId = selectedAvatarId.takeIf { customAvatarUrl == null },
-                        onAvatarSelected = { avatar ->
-                            avatarUrl = ""
-                            selectedAvatarId = avatar.id
+                    DarkTvAvatarSecici(
+                        secili = customAvatarUrl,
+                        onSec = { avatar ->
+                            selectedAvatarId = null
+                            avatarUrl = avatar.adres
                         },
                     )
                 }
@@ -294,7 +289,7 @@ fun ProfileEditScreen(
                     createError = null
                     scope.launch {
                         val result = try {
-                            val avatarColorHex = visibleAvatarItem?.bgColor ?: fallbackColorHex
+                            val avatarColorHex = avatarRengi
                             if (isNew) {
                                 ProfileRepository.createProfile(
                                     name = name,
@@ -412,7 +407,20 @@ private fun ProfileIdentityCard(
     accentColor: Color,
     hasAvatarChoices: Boolean,
 ) {
-    NuvioSurfaceCard {
+    Box(
+        Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(24.dp))
+            .background(
+                Brush.linearGradient(
+                    listOf(accentColor.copy(alpha = 0.95f), lerp(accentColor, Color.Black, 0.55f)),
+                ),
+            )
+            .drawBehind {
+                drawCircle(Color.White.copy(alpha = 0.09f), 70.dp.toPx(), Offset(size.width * 0.9f, 20.dp.toPx()))
+                drawCircle(Color.White.copy(alpha = 0.07f), 36.dp.toPx(), Offset(size.width * 0.1f, size.height))
+            }
+            .padding(16.dp),
+    ) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -459,7 +467,7 @@ private fun ProfileIdentityCard(
                         Text(
                             text = name.take(1).uppercase(),
                             style = MaterialTheme.typography.displayLarge,
-                            color = accentColor,
+                            color = Color.White,
                             fontWeight = FontWeight.Bold,
                         )
                     } else {
@@ -482,7 +490,7 @@ private fun ProfileIdentityCard(
                             else stringResource(Res.string.profile_unnamed)
                         },
                         style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = Color.White,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
@@ -500,10 +508,14 @@ private fun ProfileIdentityCard(
                             },
                         ).joinToString("  |  "),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = Color.White.copy(alpha = 0.8f),
                     )
                     Text(
                         text = when {
+                            DarkTvAvatarlar.bul(customAvatarUrl) != null -> stringResource(
+                                Res.string.profile_avatar_selected,
+                                DarkTvAvatarlar.bul(customAvatarUrl)!!.ad,
+                            )
                             customAvatarUrl != null -> stringResource(Res.string.profile_custom_avatar_selected)
                             selectedAvatar != null -> stringResource(
                                 Res.string.profile_avatar_selected,
@@ -513,7 +525,7 @@ private fun ProfileIdentityCard(
                             else -> stringResource(Res.string.profile_avatar_options_pending)
                         },
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = Color.White.copy(alpha = 0.8f),
                     )
                 }
             }

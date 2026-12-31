@@ -130,7 +130,8 @@ dialog.kirmizi #onay-tamam{background:#e5404f!important;color:#fff!important}
 .kr button,.simge2{background:none;border:0}.kr .ac{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 4px 10px 12px;border-radius:0;font-weight:400}
 .kr button:active{transform:none;background:rgb(var(--v)/.1)}
 .ks{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--vurgu);background:rgb(var(--v)/.16)}
-[data-tema="0"] .ks.klasor{color:#8db4ff;background:#1b2a48}[data-tema="0"] .ks.raf{color:#7fdcb8;background:#163329}[data-tema="0"] .ks.ayar{color:#c9a6ff;background:#2b2043}
+[data-tema="0"] .ks.klasor{color:#8db4ff;background:#1b2a48}[data-tema="0"] .ks.raf{color:#7fdcb8;background:#163329}
+.ks.ekstra{color:#ff9ec4;background:#3a1a2b}[data-tema="0"] .ks.ayar{color:#c9a6ff;background:#2b2043}
 .ks svg,.kck svg,.isler svg,.kutu svg,.kay svg,.kapa svg,.daire svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .yz{min-width:0;flex:1}.yz b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.yz small{display:block;color:var(--soluk);font-size:13px}
 .kr .kck{width:44px;height:60px;padding:0;display:grid;place-items:center;color:var(--soluk);flex:none;border-radius:0}.kr .tut{touch-action:none;cursor:grab}
@@ -285,6 +286,17 @@ temaUygula();
       <h3>Hangi afişlerde?</h3><div class="uclu" id="g-kapsam"></div>
     </div>
     <div class="kart gr">
+      <h2>Ana sayfa</h2>
+      <h3>Tanıtım afişi hareketi</h3><div class="uclu" id="g-afisHareketi"></div>
+      <h3>Top 10 numaraları</h3><div class="uclu" id="g-top10"></div>
+    </div>
+    <div class="kart gr">
+      <h2>Uygulama</h2>
+      <label class="anahtar"><span class="yz"><b>İçerik ayarlarını göster</b><small>Kapalıysa eklenti ve ana sayfa düzeni ayarları uygulamada görünmez</small></span><input type="checkbox" role="switch" id="g-u-icerikAyarlari"></label>
+      <label class="anahtar"><span class="yz"><b>Profil alanı</b><small>Kapalıysa "Kim izliyor?" sorulmadan açılır (PIN'li profil yine PIN ister)</small></span><input type="checkbox" role="switch" id="g-u-profilAlani"></label>
+      <label class="anahtar"><span class="yz"><b>Profil ekle düğmesi</b><small>"Kim izliyor?" ekranında + Profil ekle görünür</small></span><input type="checkbox" role="switch" id="g-u-profilEkle"></label>
+    </div>
+    <div class="kart gr">
       <h2>Otomatik kaynak seçimi</h2>
       <label class="anahtar"><span class="yz"><b>Otomatik seçim</b><small id="g-oto-alt"></small></span><input type="checkbox" role="switch" id="g-otomatik"></label>
       <label class="anahtar"><span class="yz"><b>Önce Türkçe</b><small>Türkçe dublaj, sonra altyazılı kaynaklar önce denenir</small></span><input type="checkbox" role="switch" id="g-onceTurkce"></label>
@@ -423,6 +435,8 @@ async function katDegistir(islem,mesaj,geri){
 function tumSatirlar(veri){
   const l=veri.satirlar.map(satir=>({satir,gizli:false}));
   [...(veri.gizliSatirlar||[])].sort((a,b)=>a.yer-b.yer).forEach(g=>l.splice(Math.min(g.yer,l.length),0,{satir:g.satir,gizli:true}));
+  // Eski listede Ekstra yoksa uygulamadaki varsayılan yerinde (ilk kutusuz satırdan önce) gösterilir
+  if(!l.some(x=>x.satir.id==="ekstra")){const i=l.findIndex(x=>x.satir.tip!=="klasor"); l.splice(i<0?l.length:i,0,{satir:{id:"ekstra",ad:"Ekstra",tip:"ekstra",sira:["muzik","drama"]},gizli:false})}
   return l;
 }
 function satirDegistir(islem,mesaj,geri=true){
@@ -473,7 +487,7 @@ const SUZGEC={hepsi:["Tümü",()=>true],klasor:["Kutulu",x=>x.satir.tip==="klaso
 // Kategorilerin ve eklenti kataloglarının ortak satırı
 function satirYap({grup,id,ad,alt,tip,gizli,ac,goz,surukle}){
   const r=el("div","kr"+(gizli?" gizli":"")+(secim&&secili[grup].has(id)?" secildi":"")), a=el("button","ac"), sm=el("span","ks "+tip), y=el("span","yz");
-  r.dataset.id=id; a.type="button"; sm.append(cizim(tip==="klasor"?YOL.klasor:tip==="top10"?SIMGELER.trophy:SIMGELER[tip==="raf"?"clapperboard":"tv"])); y.append(el("b","",ad),el("small","",alt+(gizli?" · Gizli":"")));
+  r.dataset.id=id; a.type="button"; sm.append(cizim(tip==="klasor"?YOL.klasor:tip==="ekstra"?SIMGELER.sparkles:tip==="top10"?SIMGELER.trophy:SIMGELER[tip==="raf"?"clapperboard":"tv"])); y.append(el("b","",ad),el("small","",alt+(gizli?" · Gizli":"")));
   if(secim){const o=el("span","daire"); o.append(cizim(YOL.tamam)); a.append(o); a.setAttribute("aria-pressed",secili[grup].has(id))}
   a.append(sm,y); r.append(a);
   a.onclick=()=>{if(!secim) return ac(); secili[grup].has(id)?secili[grup].delete(id):secili[grup].add(id); r.classList.toggle("secildi"); a.setAttribute("aria-pressed",secili[grup].has(id)); topluCiz()};
@@ -519,8 +533,8 @@ function katCiz(){
   $("ayarlar-acik").checked=!kat.ayarlarGizli; $("ayar-alt").textContent=kat.ayarlarGizli?"Uygulamanın yan menüsünde gizli":"Uygulamanın yan menüsünde görünüyor";
   $("ayar-kart").hidden=secim||!tam; $("ksecim").textContent=secim?"Bitti":"Seç"; $("yeni-ac").hidden=secim;
   $("ksuz").replaceChildren(...Object.entries(SUZGEC).map(([k,[ad,f]])=>{const b=el("button","",ad+" ("+hepsi.filter(f).length+")"); b.type="button"; b.setAttribute("aria-pressed",suzgec===k); b.onclick=()=>{suzgec=k; katCiz()}; return b}));
-  const l=hepsi.filter(x=>SUZGEC[suzgec][1](x)&&x.satir.ad.toLocaleLowerCase("tr").includes(q)).map(({satir:s,gizli})=>satirYap({grup:"kat",id:s.id,ad:s.ad,tip:s.tip==="klasor"||s.tip==="top10"?s.tip:"raf",gizli,
-    alt:s.tip==="klasor"?s.klasorler.length+" kutu":(s.tip==="top10"?"Top 10":"Raf")+" · "+(s.tur==="dizi"?"Dizi":"Film"),
+  const l=hepsi.filter(x=>SUZGEC[suzgec][1](x)&&x.satir.ad.toLocaleLowerCase("tr").includes(q)).map(({satir:s,gizli})=>satirYap({grup:"kat",id:s.id,ad:s.ad,tip:["klasor","top10","ekstra"].includes(s.tip)?s.tip:"raf",gizli,
+    alt:s.tip==="ekstra"?"Müzik ve Drama":s.tip==="klasor"?s.klasorler.length+" kutu":(s.tip==="top10"?"Top 10":"Raf")+" · "+(s.tur==="dizi"?"Dizi":"Film"),
     ac:()=>kategoriDuzenle(s.id),goz:()=>calistir(()=>gizle([s.id],!gizli)),
     surukle:tam&&(sira=>satirDegistir(x=>siraya(x,sira,z=>z.satir.id),"Sıra kaydedildi"))}));
   $("kliste").replaceChildren(...(l.length?l:[el("p","bosluk",q?"Aramayla eşleşen yok":suzgec==="gizli"?"Gizli kategori yok":"Burada kategori yok")]));
@@ -547,16 +561,20 @@ function kategoriDuzenle(id){
   tazele=()=>kategoriDuzenle(id);
   const x=tumSatirlar(kat).find(z=>z.satir.id===id); if(!x){tazele=null; return $("duzen").close()}
   const s=x.satir, bul=l=>l.find(z=>z.satir.id===id), ic=[el("div","et","Ad"),adAlani(s.ad,ad=>calistir(()=>satirDegistir(l=>{const o=bul(l); if(o)o.satir.ad=ad},"Ad değişti")))];
-  if(s.tip!=="top10"){
+  if(s.tip==="ekstra"){
+    ic.length=0;
+    const ADLAR={muzik:"Müzik",drama:"Drama"}, sira=[...new Set([...(s.sira||[]),"muzik","drama"])].filter(z=>ADLAR[z]);
+    ic.push(el("div","et","Kutu sırası: "+sira.map(z=>ADLAR[z]).join(", ")),islerYap(["Kutuların yerini değiştir",YOL.alt,()=>calistir(()=>satirDegistir(l=>{const o=bul(l); if(o)o.satir.sira=[...sira].reverse()},"Sıra değişti"))]),el("div","et","Satırın ana sayfadaki yeri. Kutuları açıp kapatmak Görünüm ve Müzik sekmelerinde."));
+  } else if(s.tip!=="top10"){
     const k=el("div","kutular");
     (s.klasorler||[]).forEach(o=>{const b=kutuYap(o); b.onclick=()=>kutuDuzenle(id,o.id); k.append(b)});
     k.append(simgeDugme("kutu bosk","Kutu ekle",YOL.arti,()=>hedefSec(s),"Kutu ekle"));
     ic.push(el("div","et",s.tip==="klasor"?"İçindeki kutular (düzenlemek için dokun)":"Kutu eklersen bu raf kutulu satıra dönüşür"),k);
   }
   const oyna=yon=>calistir(async()=>{await satirDegistir(l=>kaydir(l,l.findIndex(z=>z.satir.id===id),yon),"Taşındı"); bildir((tumSatirlar(kat).findIndex(z=>z.satir.id===id)+1)+". sırada","tamam")});
-  ic.push(islerYap(["Yukarı",YOL.ust,()=>oyna(-1)],["Aşağı",YOL.alt,()=>oyna(1)],[x.gizli?"Göster":"Gizle",x.gizli?YOL.goz:YOL.kapali,()=>calistir(()=>gizle([id],!x.gizli))],["Sil",YOL.sil,async()=>{
+  ic.push(islerYap(["Yukarı",YOL.ust,()=>oyna(-1)],["Aşağı",YOL.alt,()=>oyna(1)],[x.gizli?"Göster":"Gizle",x.gizli?YOL.goz:YOL.kapali,()=>calistir(()=>gizle([id],!x.gizli))],...(s.tip==="ekstra"?[]:[["Sil",YOL.sil,async()=>{
     if(await sor({baslik:"Silinsin mi?",metin:'"'+s.ad+'" kategorisi kaldırılacak.',tamam:"Sil",tur:"sil"})) calistir(()=>satirDegistir(l=>{const i=l.findIndex(z=>z.satir.id===id); if(i>=0)l.splice(i,1)},"Silindi"));
-  },"tehlike"]));
+  },"tehlike"]])));
   duzenAc("Kategoriyi düzenle",null,...ic);
 }
 function katalogDuzenle(k){
@@ -601,7 +619,7 @@ $("toplu-gizle").onclick=async()=>{
 $("toplu-sil").onclick=async()=>{
   const n=secili.kat.size, idler=[...secili.kat];
   if(!await sor({baslik:n+" kategori silinsin mi?",metin:"Seçtiğin kategoriler listeden kaldırılacak."+(secili.ek.size?" Eklenti katalogları silinmez.":""),tamam:"Sil",tur:"sil"})) return;
-  await calistir(()=>satirDegistir(l=>{for(let i=l.length-1;i>=0;i--) if(idler.includes(l[i].satir.id)) l.splice(i,1)},n+" kategori silindi")); secimBitir();
+  await calistir(()=>satirDegistir(l=>{for(let i=l.length-1;i>=0;i--) if(idler.includes(l[i].satir.id)&&l[i].satir.id!=="ekstra") l.splice(i,1)},n+" kategori silindi")); secimBitir();
 };
 $("toplu-birak").onclick=()=>{secili.kat.clear(); secili.ek.clear(); katCiz(); ekCiz(); topluCiz()};
 $("ksecim").onclick=()=>{if(secim) return secimBitir(); secim=true; katCiz(); ekCiz(); topluCiz()};
@@ -704,10 +722,12 @@ function ciz(){
 }
 // --- Görünüm: seçimler önce burada denenir, Kaydet'e basınca tek seferde gönderilir
 const GKAPI=API.replace("eklentiler.json","gorunum.json");
-const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true},drama:{acik:true,bolumSayisi:true,otomatikGecis:true},muzik:{acik:true,radyo:true,telefon:true,sozler:true,gizli:[]}};
+const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true},drama:{acik:true,bolumSayisi:true,otomatikGecis:true},muzik:{acik:true,radyo:true,telefon:true,sozler:true,gizli:[]},ana:{afisHareketi:"yumusak",top10:"dev"},uygulama:{icerikAyarlari:true,profilAlani:true,profilEkle:true}};
 const RENKLER=[["Alev","#f59a23","#b0308f"],["Okyanus","#06a3cc","#035388"],["Kırmızı","#ef3340","#8d0f1f"],["Bordo","#8c1c3a","#47091c"],["Turuncu","#ff7a1a","#c63d00"],["Altın","#f7d774","#c9942a","#241a00"],["Limon","#e6f24a","#a8cf1f","#1b2300"],["Yeşil","#22b45e","#0b6b36"],["Zümrüt","#10b99a","#045e57"],["Turkuaz","#3fe0dc","#17a2b5","#002a30"],["Buz","#dff4ff","#9fcdf0","#0a2436"],["Mavi","#2f7bff","#1741b8"],["Gece","#2c3f8f","#111a45"],["Mor","#9b4dff","#5316b3"],["Leylak","#dcc2ff","#b08bf2","#24103f"],["Pembe","#ff5fa8","#c81d72"],["Neon","#ff2bd6","#6a1bff"],["Gümüş","#eceef2","#a9afbb","#17191e"],["Kömür","#3a3c43","#141518"],["Bakır","#d98a5b","#8a4522"]];
 const GSECIM={yer:[["solserit","Sol üst şerit"],["sagserit","Sağ üst şerit"],["solhap","Sol üst hap"],["saghap","Sağ üst hap"],["solalt","Sol alt şerit"],["altserit","Alt boydan"],["altcam","Alt cam"],["capraz","Çapraz köşe"]],duzen:[["klasik","Klasik"],["polaroid","Polaroid"],["cam","Cam"]],kapsam:[["hepsi","Hepsinde"],["yeni","Yenilerde"],["yok","Kapalı"]]};
-const gkopya=v=>({...v,etiket:{...GVARSAYILAN.etiket,...(v.etiket||{})},oynatma:{...GVARSAYILAN.oynatma,...(v.oynatma||{})},drama:{...GVARSAYILAN.drama,...(v.drama||{})},muzik:{...GVARSAYILAN.muzik,...(v.muzik||{}),gizli:[...new Set((v.muzik||{}).gizli||[])].sort()}});
+const gkopya=v=>({...v,ana:{...GVARSAYILAN.ana,...(v.ana||{})},uygulama:{...GVARSAYILAN.uygulama,...(v.uygulama||{})},etiket:{...GVARSAYILAN.etiket,...(v.etiket||{})},oynatma:{...GVARSAYILAN.oynatma,...(v.oynatma||{})},drama:{...GVARSAYILAN.drama,...(v.drama||{})},muzik:{...GVARSAYILAN.muzik,...(v.muzik||{}),gizli:[...new Set((v.muzik||{}).gizli||[])].sort()}});
+const ANASECIM={afisHareketi:[["yumusak","Yumuşak"],["belirgin","Belirgin"],["kapali","Kapalı"]],top10:[["dev","Dev rakam"],["kose","Köşe bayrağı"],["altin","Altın madalya"]]};
+const UYGULAMA=["icerikAyarlari","profilAlani","profilEkle"];
 const DRAMA=["acik","bolumSayisi","otomatikGecis"], MUZIK=["acik","radyo","telefon","sozler"];
 let gorKayitli=gkopya({}), gor=gkopya({});
 const gorDegisti=()=>JSON.stringify(gor)!==JSON.stringify(gorKayitli);
@@ -730,6 +750,12 @@ function gorCiz(){
     if(!kap.children.length) kap.append(...l.map(([v,ad])=>{const b=el("button"); b.type="button"; b.dataset.k=v; if(alan==="yer"){const s=el("span"); s.append(el("em")); b.append(s)} b.append(ad); b.onclick=()=>{gor.etiket[alan]=v; gorCiz()}; return b}));
     [...kap.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===e[alan]));
   }
+  for(const [alan,l] of Object.entries(ANASECIM)){
+    const kap=$("g-"+alan);
+    if(!kap.children.length) kap.append(...l.map(([v,ad])=>{const b=el("button","",ad); b.type="button"; b.dataset.k=v; b.onclick=()=>{gor.ana[alan]=v; gorCiz()}; return b}));
+    [...kap.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===gor.ana[alan]));
+  }
+  for(const a of UYGULAMA) $("g-u-"+a).checked=gor.uygulama[a];
   for(const a of ["otomatik","onceTurkce","ayarGoster"]) $("g-"+a).checked=o[a];
   for(const a of DRAMA) $("g-d-"+a).checked=gor.drama[a];
   for(const a of MUZIK) $("g-m-"+a).checked=gor.muzik[a];
@@ -739,6 +765,7 @@ function gorCiz(){
 }
 $("g-yazi").oninput=e=>{gor.etiket.yazi=e.target.value.trim(); gorCiz()};
 for(const a of ["otomatik","onceTurkce","ayarGoster"]) $("g-"+a).onchange=e=>{gor.oynatma[a]=e.target.checked; gorCiz()};
+for(const a of UYGULAMA) $("g-u-"+a).onchange=e=>{gor.uygulama[a]=e.target.checked; gorCiz()};
 for(const a of DRAMA) $("g-d-"+a).onchange=e=>{gor.drama[a]=e.target.checked; gorCiz()};
 for(const a of MUZIK) $("g-m-"+a).onchange=e=>{gor.muzik[a]=e.target.checked; gorCiz()};
 $("g-vazgec").onclick=()=>{gor=gkopya(gorKayitli); $("g-yazi").value=gor.etiket.yazi; gorCiz(); radyoCiz()};
@@ -801,7 +828,7 @@ $("rdaha").onclick=()=>{radet+=100; radyoCiz()};
 $("rgizle").onclick=()=>radyoAyarla(radyoListesi().map(r=>r.k),true);
 $("rgoster").onclick=()=>radyoAyarla(radyoListesi().map(r=>r.k),false);
 $("g-kaydet").onclick=()=>calistir(async()=>{
-  const {veri,sha}=await gorOku(), yeni={...veri,etiket:gor.etiket,oynatma:gor.oynatma,drama:gor.drama,muzik:gor.muzik};
+  const {veri,sha}=await gorOku(), yeni={...veri,etiket:gor.etiket,oynatma:gor.oynatma,drama:gor.drama,muzik:gor.muzik,ana:gor.ana,uygulama:gor.uygulama};
   const bayt=new TextEncoder().encode(JSON.stringify(yeni,null,2)+"\n"); let ikili=""; bayt.forEach(b=>ikili+=String.fromCharCode(b));
   await istek(GKAPI,{method:"PUT",body:JSON.stringify({message:"Panel: görünüm güncellendi",branch:DAL,sha,content:btoa(ikili)})});
   gorKayitli=gkopya(yeni); gor=gkopya(yeni); gorCiz(); radyoCiz(); bildir("Kaydedildi","tamam");

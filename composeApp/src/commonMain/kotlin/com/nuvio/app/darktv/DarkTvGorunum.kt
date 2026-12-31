@@ -10,6 +10,26 @@ internal data class DarkTvGorunum(
     val oynatma: DarkTvOynatma = DarkTvOynatma(),
     val drama: DarkTvDramaAyari = DarkTvDramaAyari(),
     val muzik: DarkTvMuzikAyari = DarkTvMuzikAyari(),
+    val ana: DarkTvAnaAyari = DarkTvAnaAyari(),
+    val uygulama: DarkTvUygulamaAyari = DarkTvUygulamaAyari(),
+)
+
+@Serializable
+internal data class DarkTvAnaAyari(
+    /** yumusak, belirgin, kapali */
+    val afisHareketi: String = "yumusak",
+    /** dev, kose, altin */
+    val top10: String = "dev",
+)
+
+@Serializable
+internal data class DarkTvUygulamaAyari(
+    /** İçerik ve keşif sayfaları (eklenti, plugin, koleksiyon, düzen) görünsün mü. */
+    val icerikAyarlari: Boolean = true,
+    /** Kapalıyken uygulama profil sormadan ana ekrana girer. */
+    val profilAlani: Boolean = true,
+    /** "Kim izliyor?" ekranında Profil ekle dairesi. */
+    val profilEkle: Boolean = true,
 )
 
 @Serializable

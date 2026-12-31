@@ -9,7 +9,7 @@
     <string name="profile_background_normal">Mặc định</string>
     <string name="profile_background_custom">Tuỳ chỉnh</string>
     <string name="about_licenses_attributions_subtitle">Nguồn dữ liệu, lời cảm ơn và giấy phép nền tảng</string>
-    <string name="about_supporters_contributors_subtitle">Mở danh sách ghi nhận và đóng góp cho dự án</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">Quay lại</string>
     <string name="action_cancel">Huỷ</string>
     <string name="action_close">Đóng</string>
@@ -337,7 +337,7 @@
     <string name="collections_pinned">Đã ghim</string>
     <string name="collections_tab_all">Tất cả</string>
     <string name="collections_your_collections">Bộ sưu tập của bạn</string>
-    <string name="compose_about_made_with">Được tạo bằng ❤️ bởi Tapframe và bạn bè</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">Phiên bản %1$s (%2$s)</string>
     <string name="compose_action_off">Tắt</string>
     <string name="compose_action_on">Bật</string>
@@ -528,7 +528,7 @@
     <string name="compose_settings_page_root">Cài đặt</string>
     <string name="compose_settings_page_streams">Luồng</string>
     <string name="settings_appearance_section_streams">NGUỒN PHÁT</string>
-    <string name="compose_settings_page_supporters_contributors">Người tài trợ &amp; Người đóng góp</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">Bổ sung dữ liệu TMDB</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">Theo dõi</string>

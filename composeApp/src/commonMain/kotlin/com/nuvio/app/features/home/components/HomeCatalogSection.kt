@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import com.nuvio.app.core.ui.NuvioShelfSection
+import com.nuvio.app.darktv.DarkTvNumarali
 import com.nuvio.app.core.ui.NuvioViewAllPillSize
 import com.nuvio.app.core.ui.rememberPosterCardStyleUiState
 import com.nuvio.app.features.home.HomeCatalogSection
@@ -25,6 +26,7 @@ fun HomeCatalogRowSection(
     onViewAllClick: (() -> Unit)? = null,
     onPosterClick: ((MetaPreview) -> Unit)? = null,
     onPosterLongClick: ((MetaPreview) -> Unit)? = null,
+    numarali: Boolean = false,
 ) {
     if (sectionPadding != null) {
         HomeCatalogRowSectionContent(
@@ -37,6 +39,7 @@ fun HomeCatalogRowSection(
             onViewAllClick = onViewAllClick,
             onPosterClick = onPosterClick,
             onPosterLongClick = onPosterLongClick,
+            numarali = numarali,
         )
     } else {
         BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
@@ -50,6 +53,7 @@ fun HomeCatalogRowSection(
                 onViewAllClick = onViewAllClick,
                 onPosterClick = onPosterClick,
                 onPosterLongClick = onPosterLongClick,
+                numarali = numarali,
             )
         }
     }
@@ -66,6 +70,7 @@ private fun HomeCatalogRowSectionContent(
     onViewAllClick: (() -> Unit)?,
     onPosterClick: ((MetaPreview) -> Unit)?,
     onPosterLongClick: ((MetaPreview) -> Unit)?,
+    numarali: Boolean,
 ) {
     val posterCardStyle = rememberPosterCardStyleUiState()
 
@@ -79,16 +84,27 @@ private fun HomeCatalogRowSectionContent(
         viewAllPillSize = NuvioViewAllPillSize.Compact,
         key = { item -> item.stableKey() },
     ) { item ->
-        HomePosterCard(
-            item = item,
-            useLandscapeBackdropMode = posterCardStyle.catalogLandscapeModeEnabled,
-            isWatched = WatchingState.isPosterWatched(
-                watchedKeys = watchedKeys,
+        val afis: @Composable () -> Unit = {
+            HomePosterCard(
                 item = item,
-                fullyWatchedSeriesKeys = fullyWatchedSeriesKeys,
-            ),
-            onClick = onPosterClick?.let { { it(item) } },
-            onLongClick = onPosterLongClick?.let { { it(item) } },
-        )
+                useLandscapeBackdropMode = posterCardStyle.catalogLandscapeModeEnabled,
+                isWatched = WatchingState.isPosterWatched(
+                    watchedKeys = watchedKeys,
+                    item = item,
+                    fullyWatchedSeriesKeys = fullyWatchedSeriesKeys,
+                ),
+                onClick = onPosterClick?.let { { it(item) } },
+                onLongClick = onPosterLongClick?.let { { it(item) } },
+            )
+        }
+        if (numarali) {
+            DarkTvNumarali(
+                no = entries.indexOf(item) + 1,
+                yatay = posterCardStyle.catalogLandscapeModeEnabled,
+                afis = afis,
+            )
+        } else {
+            afis()
+        }
     }
 }

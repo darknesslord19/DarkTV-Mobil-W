@@ -1,5 +1,6 @@
 package com.nuvio.app.features.profiles
 
+import com.nuvio.app.darktv.DarkTvPanel
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -167,7 +168,9 @@ fun ProfileSelectionScreen(
             Spacer(modifier = Modifier.height(if (isTabletLayout) 28.dp else 48.dp))
 
             val profiles = profileState.profiles
-            val items = profiles.size + if (isEditMode && profiles.size < MAX_PROFILES) 1 else 0
+            val panelGorunumu by DarkTvPanel.gorunum.collectAsStateWithLifecycle()
+            val ekleGorunsun = isEditMode || panelGorunumu.uygulama.profilEkle
+            val items = profiles.size + if (ekleGorunsun && profiles.size < MAX_PROFILES) 1 else 0
 
             if (isTabletLayout) {
                 Box(

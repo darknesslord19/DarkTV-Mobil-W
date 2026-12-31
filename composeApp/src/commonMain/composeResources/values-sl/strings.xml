@@ -9,7 +9,7 @@
     <string name="profile_background_normal">Običajno</string>
     <string name="profile_background_custom">Po meri</string>
     <string name="about_licenses_attributions_subtitle">Viri podatkov, zahvale in licence platforme</string>
-    <string name="about_supporters_contributors_subtitle">Javne zahvale in zasluge pri projektu</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">Nazaj</string>
     <string name="action_cancel">Prekliči</string>
     <string name="action_close">Zapri</string>
@@ -337,7 +337,7 @@
     <string name="collections_pinned">Pripeto</string>
     <string name="collections_tab_all">Vse</string>
     <string name="collections_your_collections">Vaše zbirke</string>
-    <string name="compose_about_made_with">Ustvarjeno z ❤️ (Tapframe in prijatelji)</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">Različica %1$s (%2$s)</string>
     <string name="compose_action_off">Izklopljeno</string>
     <string name="compose_action_on">Vklopljeno</string>
@@ -528,7 +528,7 @@
     <string name="compose_settings_page_root">Nastavitve</string>
     <string name="compose_settings_page_streams">Viri (Streami)</string>
     <string name="settings_appearance_section_streams">VIRI</string>
-    <string name="compose_settings_page_supporters_contributors">Podporniki in soustvarjalci</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">Obogatitev s TMDB</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">Sledenje</string>

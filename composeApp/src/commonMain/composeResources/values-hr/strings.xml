@@ -9,7 +9,7 @@
     <string name="profile_background_normal">Standardno</string>
     <string name="profile_background_custom">Prilagođeno</string>
     <string name="about_licenses_attributions_subtitle">Izvori podataka, zahvale i licence platforme</string>
-    <string name="about_supporters_contributors_subtitle">Javno priznanje i zasluge projekta</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">Natrag</string>
     <string name="action_cancel">Odustani</string>
     <string name="action_close">Zatvori</string>
@@ -334,7 +334,7 @@
     <string name="collections_pinned">Prikvačeno</string>
     <string name="collections_tab_all">Sve</string>
     <string name="collections_your_collections">Vaše zbirke</string>
-    <string name="compose_about_made_with">Napravljeno s ❤️ od strane Tapframe i prijatelja</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">Verzija %1$s (%2$s)</string>
     <string name="compose_action_off">Isključeno</string>
     <string name="compose_action_on">Uključeno</string>
@@ -515,7 +515,7 @@
     <string name="compose_settings_page_root">Postavke</string>
     <string name="compose_settings_page_streams">Streamovi</string>
     <string name="settings_appearance_section_streams">STREAMOVI</string>
-    <string name="compose_settings_page_supporters_contributors">Podupiratelji i suradnici</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">TMDB obogaćivanje</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">Praćenje</string>

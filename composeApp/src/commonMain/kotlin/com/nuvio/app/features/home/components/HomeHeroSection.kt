@@ -54,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.nuvio.app.darktv.darkTvAfisBuyumesi
 import com.nuvio.app.core.ui.focusedAlignment
 import com.nuvio.app.core.ui.rememberBackdropFocusState
 import com.nuvio.app.core.ui.revealAlpha
@@ -198,6 +199,9 @@ fun HomeHeroSection(
             ?.let(items::get)
             ?: items[currentPage % items.size]
 
+        // Panelden seçilen yavaş büyüyüp küçülme
+        val buyume = darkTvAfisBuyumesi()
+
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -244,8 +248,8 @@ fun HomeHeroSection(
                                         alpha = layer.visibility * backdropFocus.revealAlpha
                                         translationX = -layer.offset * heroWidthPx * HERO_BACKGROUND_PARALLAX
                                         translationY = heroBackgroundScrollTranslationY(offset)
-                                        scaleX = HERO_BACKGROUND_SCALE * scrollScale
-                                        scaleY = HERO_BACKGROUND_SCALE * scrollScale
+                                        scaleX = HERO_BACKGROUND_SCALE * scrollScale * buyume.value
+                                        scaleY = HERO_BACKGROUND_SCALE * scrollScale * buyume.value
                                     },
                                 alignment = backdropFocus.focusedAlignment(
                                     if (layout.isTablet) Alignment.TopCenter else Alignment.Center,

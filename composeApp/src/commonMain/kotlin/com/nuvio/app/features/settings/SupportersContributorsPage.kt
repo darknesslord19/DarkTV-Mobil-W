@@ -1,5 +1,6 @@
 package com.nuvio.app.features.settings
 
+import com.nuvio.app.darktv.DarkTvBizKimiz
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -284,7 +285,7 @@ internal fun LazyListScope.supportersContributorsContent(
     isTablet: Boolean,
 ) {
     item {
-        SupportersContributorsBody(isTablet = isTablet)
+        DarkTvBizKimiz()
     }
 }
 

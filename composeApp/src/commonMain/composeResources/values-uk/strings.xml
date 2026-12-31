@@ -9,7 +9,7 @@
     <string name="profile_background_normal">Звичайний</string>
     <string name="profile_background_custom">Власний</string>
     <string name="about_licenses_attributions_subtitle">Джерела даних, подяки та ліцензії платформи</string>
-    <string name="about_supporters_contributors_subtitle">Подяки та учасники проєкту</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">Назад</string>
     <string name="action_cancel">Скасувати</string>
     <string name="action_close">Закрити</string>
@@ -334,7 +334,7 @@
     <string name="collections_pinned">Закріплено</string>
     <string name="collections_tab_all">Усі</string>
     <string name="collections_your_collections">Ваші колекції</string>
-    <string name="compose_about_made_with">Створено з ❤️ Tapframe та друзями</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">Версія %1$s (%2$s)</string>
     <string name="compose_action_off">Вимк.</string>
     <string name="compose_action_on">Увімк.</string>
@@ -523,7 +523,7 @@
     <string name="compose_settings_page_root">Налаштування</string>
     <string name="compose_settings_page_streams">Потоки</string>
     <string name="settings_appearance_section_streams">ПОТОКИ</string>
-    <string name="compose_settings_page_supporters_contributors">Спонсори та учасники</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">Збагачення TMDB</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">Відстеження</string>

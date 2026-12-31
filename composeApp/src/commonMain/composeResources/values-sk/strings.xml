@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="about_licenses_attributions_subtitle">Zdroje dát, poďakovania a Android licencie</string>
-    <string name="about_supporters_contributors_subtitle">Verejné uznanie a kredity projektu</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">Späť</string>
     <string name="action_cancel">Zrušiť</string>
     <string name="action_close">Zavrieť</string>
@@ -299,7 +299,7 @@
     <string name="collections_pinned">Pripnuté</string>
     <string name="collections_tab_all">Všetky</string>
     <string name="collections_your_collections">VAŠE KOLEKCIE</string>
-    <string name="compose_about_made_with">Vytvorené s ❤️ od Tapframe a priateľov</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">Verzia %1$s (%2$s)</string>
     <string name="compose_action_off">Vypnuté</string>
     <string name="compose_action_on">Zapnuté</string>
@@ -422,7 +422,7 @@
     <string name="compose_settings_page_root">Nastavenia</string>
     <string name="compose_settings_page_streams">Streamy</string>
     <string name="settings_appearance_section_streams">STREAMY</string>
-    <string name="compose_settings_page_supporters_contributors">Podporovatelia a prispievatelia</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">Obohatenie TMDB</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_root_about_section">O APLIKÁCII</string>

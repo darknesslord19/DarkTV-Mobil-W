@@ -1,6 +1,6 @@
 <resources>
     <string name="about_licenses_attributions_subtitle">Zdroje dat, poděkování a licence platformy</string>
-    <string name="about_supporters_contributors_subtitle">Otevřené uznání a kredity projektu</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">Zpět</string>
     <string name="action_cancel">Zrušit</string>
     <string name="action_close">Zavřít</string>
@@ -306,7 +306,7 @@
     <string name="collections_pinned">Připnuté</string>
     <string name="collections_tab_all">Vše</string>
     <string name="collections_your_collections">Vaše sbírky</string>
-    <string name="compose_about_made_with">Vytvořeno s ❤️ od Tapframe a přátel</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">Verze %1$s (%2$s)</string>
     <string name="compose_action_off">Vyp</string>
     <string name="compose_action_on">Zap</string>
@@ -431,7 +431,7 @@
     <string name="compose_settings_page_root">Nastavení</string>
     <string name="compose_settings_page_streams">Streamy</string>
     <string name="settings_appearance_section_streams">STREAMY</string>
-    <string name="compose_settings_page_supporters_contributors">Podporovatelé a přispěvatelé</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">Obohacení TMDB</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_root_about_section">O APLIKACI</string>

@@ -1,6 +1,6 @@
 <resources>
     <string name="about_licenses_attributions_subtitle">Veri kaynakları, teşekkürler ve platform lisansları</string>
-    <string name="about_supporters_contributors_subtitle">Açık teşekkürler ve proje katkıları</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord ve DarkTV</string>
     <string name="action_back">Geri</string>
     <string name="action_cancel">Vazgeç</string>
     <string name="action_close">Kapat</string>
@@ -327,7 +327,7 @@
     <string name="collections_pinned">Sabitlendi</string>
     <string name="collections_tab_all">Tümü</string>
     <string name="collections_your_collections">Koleksiyonların</string>
-    <string name="compose_about_made_with">Tapframe ve arkadaşları tarafından ❤️ ile yapıldı</string>
+    <string name="compose_about_made_with">Darknes Lord tarafından yapıldı</string>
     <string name="compose_about_version_format">Sürüm %1$s (%2$s)</string>
     <string name="compose_action_off">Kapalı</string>
     <string name="compose_action_on">Açık</string>
@@ -456,7 +456,7 @@
     <string name="compose_settings_page_root">Ayarlar</string>
     <string name="compose_settings_page_streams">Yayınlar</string>
     <string name="settings_appearance_section_streams">YAYINLAR</string>
-    <string name="compose_settings_page_supporters_contributors">Destekçiler &amp; Katkıda Bulunanlar</string>
+    <string name="compose_settings_page_supporters_contributors">Biz Kimiz</string>
     <string name="compose_settings_page_tmdb_enrichment">TMDB zenginleştirme</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">Takip</string>
@@ -512,7 +512,7 @@
     <string name="settings_licenses_attributions_section_data">VERİ &amp; SERVİSLER</string>
     <string name="settings_licenses_attributions_section_playback">OYNATMA LİSANSI</string>
     <string name="settings_licenses_attributions_nuvio_title">Nuvio Mobil</string>
-    <string name="settings_licenses_attributions_nuvio_body">Kaynak kodları ve lisans koşulları proje deposunda bulunabilir.</string>
+    <string name="settings_licenses_attributions_nuvio_body">Dark Mobil, Tapframe ve katkıda bulunanların açık kaynaklı Nuvio projesine dayanır. Kaynak kodu: github.com/darknesslord19/DarkTV-Mobil-W</string>
     <string name="settings_licenses_attributions_nuvio_license">GNU Genel Kamu Lisansı v3.0 kapsamında lisanslanmıştır.</string>
     <string name="settings_licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="settings_licenses_attributions_tmdb_body">Nuvio; film ve TV meta verileri, görseller, fragmanlar, ekip bilgileri, yapım detayları, koleksiyonlar ve öneriler için TMDB API'sini kullanır. Bu ürün TMDB API'sini kullanmaktadır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.</string>

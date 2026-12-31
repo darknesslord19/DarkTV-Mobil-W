@@ -418,6 +418,15 @@
    ]
   },
   {
+   "id": "ekstra",
+   "ad": "Ekstra",
+   "tip": "ekstra",
+   "sira": [
+    "muzik",
+    "drama"
+   ]
+  },
+  {
    "id": "top-netflix-film",
    "ad": "Netflix Top 10 Film",
    "tip": "top10",

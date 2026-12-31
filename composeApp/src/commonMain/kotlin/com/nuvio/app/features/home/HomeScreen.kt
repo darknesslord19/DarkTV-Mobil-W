@@ -157,15 +157,28 @@ fun HomeScreen(
     }
     val panelDurumu by DarkTvPanel.durum.collectAsStateWithLifecycle()
     val panelGorunumu by DarkTvPanel.gorunum.collectAsStateWithLifecycle()
-    val panelSatirlari = remember(panelDurumu.satirlar, panelGorunumu.drama.acik, panelGorunumu.muzik.acik) {
+    val panelSatirlari = remember(panelDurumu, panelGorunumu.drama.acik, panelGorunumu.muzik.acik) {
         val satirlar = panelDurumu.satirlar
-        val ekstra = DarkTvEkstra.satir(panelGorunumu.drama.acik, panelGorunumu.muzik.acik)
-        if (ekstra == null || satirlar.isEmpty()) {
-            satirlar
+        val yerTutucu = satirlar.firstOrNull { it.ekstraSira != null }
+        val ekstra = if (panelDurumu.ekstraGizli) {
+            null
         } else {
-            // "Ekstra" satırı en üstteki platform kutularının hemen altında durur
-            val yer = satirlar.indexOfFirst { it.kutular == null }.let { if (it < 0) satirlar.size else it }
-            satirlar.take(yer) + DarkTvSatir("ekstra", kutular = ekstra) + satirlar.drop(yer)
+            DarkTvEkstra.satir(
+                panelGorunumu.drama.acik,
+                panelGorunumu.muzik.acik,
+                yerTutucu?.ekstraSira.orEmpty(),
+            )
+        }
+        when {
+            // Panelde sırası verilmişse tam orada durur
+            yerTutucu != null -> satirlar.mapNotNull { satir ->
+                if (satir.ekstraSira == null) satir else ekstra?.let { DarkTvSatir("ekstra", kutular = it) }
+            }
+            ekstra == null || satirlar.isEmpty() -> satirlar
+            else -> {
+                val yer = satirlar.indexOfFirst { it.kutular == null }.let { if (it < 0) satirlar.size else it }
+                satirlar.take(yer) + DarkTvSatir("ekstra", kutular = ekstra) + satirlar.drop(yer)
+            }
         }
     }
     ScreenActivityEffect(Unit) { active -> if (active) DarkTvPanel.baslat() }
@@ -1325,6 +1338,7 @@ fun HomeScreen(
                             satir.raf?.let { raf ->
                                 HomeCatalogRowSection(
                                     section = raf,
+                                    numarali = satir.top10,
                                     entries = raf.items.take(HOME_CATALOG_PREVIEW_LIMIT),
                                     modifier = Modifier.padding(bottom = 12.dp),
                                     sectionPadding = homeSectionPadding,

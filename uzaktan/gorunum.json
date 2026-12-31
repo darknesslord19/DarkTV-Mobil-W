@@ -24,5 +24,14 @@
     "telefon": true,
     "sozler": true,
     "gizli": []
+  },
+  "ana": {
+    "afisHareketi": "yumusak",
+    "top10": "dev"
+  },
+  "uygulama": {
+    "icerikAyarlari": true,
+    "profilAlani": true,
+    "profilEkle": true
   }
 }

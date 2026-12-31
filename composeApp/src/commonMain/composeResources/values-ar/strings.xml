@@ -10,7 +10,7 @@
     <string name="profile_background_normal">عادية</string>
     <string name="profile_background_custom">مخصصة</string>
     <string name="about_licenses_attributions_subtitle">مصادر البيانات والإقرارات وتراخيص المنصة</string>
-    <string name="about_supporters_contributors_subtitle">تقدير مفتوح وشكر للمساهمين في المشروع</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">رجوع</string>
     <string name="action_cancel">إلغاء</string>
     <string name="action_close">إغلاق</string>
@@ -335,7 +335,7 @@
     <string name="collections_pinned">مثبّتة</string>
     <string name="collections_tab_all">الكل</string>
     <string name="collections_your_collections">مجموعاتك</string>
-    <string name="compose_about_made_with">صنع بكل ❤️ بواسطة Tapframe والأصدقاء</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">الإصدار %1$s (%2$s)</string>
     <string name="compose_action_off">معطل</string>
     <string name="compose_action_on">مفعل</string>
@@ -520,7 +520,7 @@
     <string name="compose_settings_page_root">الإعدادات</string>
     <string name="compose_settings_page_streams">مصادر البث</string>
     <string name="settings_appearance_section_streams">مصادر البث</string>
-    <string name="compose_settings_page_supporters_contributors">الداعمون والمساهمون</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">إثراء بيانات TMDB</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">التتبع</string>

@@ -52,6 +52,9 @@ internal data class DarkTvSatir(
     val id: String,
     val kutular: Collection? = null,
     val raf: HomeCatalogSection? = null,
+    val top10: Boolean = false,
+    /** "Ekstra" satırındaki kutuların paneldeki sırası; yalnız o satırda dolu olur. */
+    val ekstraSira: List<String>? = null,
 )
 
 /** Panelden, eklentilerin kendi kataloğu için yapılan ayar. */
@@ -60,6 +63,7 @@ internal data class DarkTvKatalogAyari(val ad: String?, val gizli: Boolean, val 
 internal data class DarkTvPanelDurumu(
     val satirlar: List<DarkTvSatir> = emptyList(),
     val kataloglar: Map<String, DarkTvKatalogAyari> = emptyMap(),
+    val ekstraGizli: Boolean = false,
 ) {
     fun katalog(tur: String, id: String): DarkTvKatalogAyari? = kataloglar["$tur|$id"]
 }
@@ -108,6 +112,15 @@ internal object DarkTvPanel {
     private var sonYenileme = 0L
 
     /** Uygulama açılınca ve ana sayfaya dönülünce çağrılır; en fazla on dakikada bir yeniler. */
+    /** Açılışta, daha ağ yanıtı gelmeden son kayıtlı görünümü yükler. */
+    fun kayitliGorunumuYukle() {
+        runCatching {
+            CollectionStorage.loadPanel()
+                ?.let { json.decodeFromString<Kayit>(it).gorunum }
+                ?.let { _gorunum.value = json.decodeFromString<DarkTvGorunum>(it) }
+        }
+    }
+
     fun baslat() {
         val simdi = WatchProgressClock.nowEpochMs()
         if (isim?.isActive == true || (sonYenileme > 0 && simdi - sonYenileme < YENILEME_ARASI_MS)) return
@@ -246,6 +259,8 @@ internal object DarkTvPanel {
                 DarkTvKatalogAyari(k.yazi("ad").ifBlank { null }, k.mantik("gizli"), sira)
         }.toMap()
         val tmdbPlatformlari = platformListesi()
+        val ekstraGizli = liste.nesneler("gizliSatirlar")
+            .any { (it["satir"] as? JsonObject)?.yazi("id") == "ekstra" }
 
         val yeniKapaklar = mutableMapOf<String, DarkTvKapak>()
         val yeniPlatformlar = mutableMapOf<String, DarkTvPlatform>()
@@ -299,12 +314,14 @@ internal object DarkTvPanel {
                     val id = satir.yazi("id")
                     val koleksiyon = kutulu["$ON_EK$id"]
                     when {
+                        id == "ekstra" -> DarkTvSatir(id, ekstraSira = satir.yazilar("sira"))
                         koleksiyon != null -> DarkTvSatir(id, kutular = koleksiyon)
-                        id in rafKaynaklari -> raflar[id]?.let { DarkTvSatir(id, raf = it.copy(title = satir.yazi("ad"))) }
+                        id in rafKaynaklari -> raflar[id]?.let { DarkTvSatir(id, raf = it.copy(title = satir.yazi("ad")), top10 = satir.yazi("tip") == "top10") }
                         else -> null
                     }
                 },
                 kataloglar = kataloglar,
+                ekstraGizli = ekstraGizli,
             )
         }
         yayinla()
@@ -536,6 +553,9 @@ internal object DarkTvPanel {
             null
         }
     }
+
+    private fun JsonObject.yazilar(ad: String): List<String> =
+        (this[ad] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }.orEmpty()
 
     private fun JsonObject.yazi(ad: String): String = (this[ad] as? JsonPrimitive)?.contentOrNull.orEmpty()
     private fun JsonObject.mantik(ad: String): Boolean = (this[ad] as? JsonPrimitive)?.booleanOrNull == true

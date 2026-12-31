@@ -9,7 +9,7 @@
     <string name="profile_background_normal">عام</string>
     <string name="profile_background_custom">حسبِ ضرورت</string>
     <string name="about_licenses_attributions_subtitle">ڈیٹا ذرائع، اعترافات اور پلیٹ فارم لائسنس</string>
-    <string name="about_supporters_contributors_subtitle">پروجیکٹ کے معاونین اور Contributors</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">واپس</string>
     <string name="action_cancel">منسوخ کریں</string>
     <string name="action_close">بند کریں</string>
@@ -334,7 +334,7 @@
     <string name="collections_pinned">Pin شدہ</string>
     <string name="collections_tab_all">تمام</string>
     <string name="collections_your_collections">آپ کے کلیکشنز</string>
-    <string name="compose_about_made_with">Tapframe اور دوستوں نے ❤️ کے ساتھ بنایا</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">ورژن %1$s (%2$s)</string>
     <string name="compose_action_off">بند</string>
     <string name="compose_action_on">چالو</string>
@@ -515,7 +515,7 @@
     <string name="compose_settings_page_root">ترتیبات</string>
     <string name="compose_settings_page_streams">اسٹریمز</string>
     <string name="settings_appearance_section_streams">اسٹریمز</string>
-    <string name="compose_settings_page_supporters_contributors">حامی اور معاونین</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">TMDB سے اضافی معلومات</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">ٹریکنگ</string>

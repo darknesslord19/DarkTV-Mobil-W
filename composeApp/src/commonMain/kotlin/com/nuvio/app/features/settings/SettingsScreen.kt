@@ -114,7 +114,7 @@ private fun watchPartyRow(onClick: () -> Unit): (() -> Unit)? {
 }
 
 private fun SettingsPage.isEnabledByPolicy(): Boolean =
-    when (this) {
+    !paneldeGizli() && when (this) {
         SettingsPage.SupportersContributors -> AppFeaturePolicy.supportersContributorsPageEnabled
         SettingsPage.PlaybackP2p -> P2pSettingsRepository.isVisible
         SettingsPage.Usenet, SettingsPage.UsenetSorting, SettingsPage.UsenetFilters, SettingsPage.UsenetSortPriority,

@@ -18,13 +18,17 @@ internal object DarkTvEkstra {
 
     fun yuz(kutu: String): DarkTvPlatform? = yuzler[kutu]
 
-    fun satir(dramaAcik: Boolean, muzikAcik: Boolean): Collection? {
+    fun satir(dramaAcik: Boolean, muzikAcik: Boolean, sira: List<String> = emptyList()): Collection? {
         val kutular = buildList {
             if (muzikAcik && DarkTvMuzik.motor != null) add(kutu(MUZIK, "Müzik ve Radyo"))
             if (dramaAcik && DarkTvDrama.motor != null) add(kutu(DRAMA, "Drama Dizileri"))
         }
         if (kutular.isEmpty()) return null
-        return Collection(id = KOLEKSIYON, title = "Ekstra", showAllTab = false, folders = kutular)
+        val sirali = kutular.sortedBy { k ->
+            val ad = if (k.id == MUZIK) "muzik" else "drama"
+            sira.indexOf(ad).let { if (it < 0) sira.size else it }
+        }
+        return Collection(id = KOLEKSIYON, title = "Ekstra", showAllTab = false, folders = sirali)
     }
 
     private fun kutu(id: String, ad: String) = CollectionFolder(id = id, title = ad, tileShape = "landscape", hideTitle = true)

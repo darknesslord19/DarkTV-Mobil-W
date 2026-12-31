@@ -9,7 +9,7 @@
     <string name="profile_background_normal">Normaal</string>
     <string name="profile_background_custom">Aangepast</string>
     <string name="about_licenses_attributions_subtitle">Databronnen, dankbetuigingen en platformlicenties</string>
-    <string name="about_supporters_contributors_subtitle">Open erkenning en projectcredits</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">Terug</string>
     <string name="action_cancel">Annuleren</string>
     <string name="action_close">Sluiten</string>
@@ -334,7 +334,7 @@
     <string name="collections_pinned">Vastgezet</string>
     <string name="collections_tab_all">Alles</string>
     <string name="collections_your_collections">Jouw collecties</string>
-    <string name="compose_about_made_with">Gemaakt met ❤️ door Tapframe en vrienden</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">Versie %1$s (%2$s)</string>
     <string name="compose_action_off">Uit</string>
     <string name="compose_action_on">Aan</string>
@@ -523,7 +523,7 @@
     <string name="compose_settings_page_root">Instellingen</string>
     <string name="compose_settings_page_streams">Streams</string>
     <string name="settings_appearance_section_streams">STREAMS</string>
-    <string name="compose_settings_page_supporters_contributors">Ondersteuners en bijdragers</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">TMDB-verrijking</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">Tracking</string>

@@ -1005,7 +1005,13 @@ internal fun settingsSearchEntries(
         )
     }
 
-    return entries
+    return entries.filterNot { giris ->
+        when (val hedef = giris.target) {
+            is SettingsSearchTarget.Page -> hedef.page.paneldeGizli()
+            SettingsSearchTarget.Collections -> SettingsPage.ContentDiscovery.paneldeGizli()
+            else -> false
+        }
+    }
 }
 
 private data class PlaybackSearchRow(

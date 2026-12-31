@@ -9,7 +9,7 @@
     <string name="profile_background_normal">普通</string>
     <string name="profile_background_custom">自定义</string>
     <string name="about_licenses_attributions_subtitle">数据来源、致谢与 Android 许可</string>
-    <string name="about_supporters_contributors_subtitle">支持项目并查看社区致谢</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">返回</string>
     <string name="action_cancel">取消</string>
     <string name="action_close">关闭</string>
@@ -334,7 +334,7 @@
     <string name="collections_pinned">已置顶</string>
     <string name="collections_tab_all">全部</string>
     <string name="collections_your_collections">你的合集</string>
-    <string name="compose_about_made_with">由 Tapframe 和朋友们用 ❤️ 制作</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">版本 %1$s（%2$s）</string>
     <string name="compose_action_off">关</string>
     <string name="compose_action_on">开</string>
@@ -519,7 +519,7 @@
     <string name="compose_settings_page_root">设置</string>
     <string name="compose_settings_page_streams">播放源</string>
     <string name="settings_appearance_section_streams">播放源</string>
-    <string name="compose_settings_page_supporters_contributors">赞助者与贡献者</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">TMDB 增强</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">同步追踪</string>

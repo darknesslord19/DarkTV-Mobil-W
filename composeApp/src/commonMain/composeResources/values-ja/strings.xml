@@ -9,7 +9,7 @@
     <string name="profile_background_normal">通常</string>
     <string name="profile_background_custom">カスタム</string>
     <string name="about_licenses_attributions_subtitle">データソース、謝辞、ライセンス情報</string>
-    <string name="about_supporters_contributors_subtitle">サポーター・コントリビューターのクレジット</string>
+    <string name="about_supporters_contributors_subtitle">Darknes Lord and DarkTV</string>
     <string name="action_back">戻る</string>
     <string name="action_cancel">キャンセル</string>
     <string name="action_close">閉じる</string>
@@ -334,7 +334,7 @@
     <string name="collections_pinned">ピン留め</string>
     <string name="collections_tab_all">すべて</string>
     <string name="collections_your_collections">マイコレクション</string>
-    <string name="compose_about_made_with">❤️ Tapframe とフレンズが制作</string>
+    <string name="compose_about_made_with">Made by Darknes Lord</string>
     <string name="compose_about_version_format">バージョン %1$s (%2$s)</string>
     <string name="compose_action_off">オフ</string>
     <string name="compose_action_on">オン</string>
@@ -523,7 +523,7 @@
     <string name="compose_settings_page_root">設定</string>
     <string name="compose_settings_page_streams">ストリーム</string>
     <string name="settings_appearance_section_streams">ストリーム</string>
-    <string name="compose_settings_page_supporters_contributors">サポーターとコントリビューター</string>
+    <string name="compose_settings_page_supporters_contributors">About us</string>
     <string name="compose_settings_page_tmdb_enrichment">TMDB補完</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_page_tracking">トラッキング</string>
