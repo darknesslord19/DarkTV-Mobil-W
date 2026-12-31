@@ -191,14 +191,6 @@
    "deger": "119"
   },
   {
-   "id": "top-disney-film",
-   "ad": "Disney+ Top 10 Film",
-   "tip": "top10",
-   "tur": "film",
-   "filtre": "platform",
-   "deger": "337"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -456,6 +448,14 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "top-disney-film",
+   "ad": "Disney+ Top 10 Film",
+   "tip": "top10",
+   "tur": "film",
+   "filtre": "platform",
+   "deger": "337"
   },
   {
    "id": "top-disney-dizi",
