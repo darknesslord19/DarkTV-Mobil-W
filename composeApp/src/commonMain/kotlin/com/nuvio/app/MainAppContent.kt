@@ -1443,7 +1443,7 @@ internal fun MainAppContent(
                         liquidGlassNativeTabBarSupported = liquidGlassNativeTabBarSupported,
                         liquidGlassNativeTabBarEnabled = liquidGlassNativeTabBarEnabled,
                         onCalendarClick = { navController.navigate(CalendarRoute(calendarTitle)) },
-                        onMuzikClick = { navController.navigate(MuzikRoute("Müzik")) },
+                        onMuzikClick = { navController.navigate(MuzikRoute("Radyo")) },
                         requests = remember(
                             homeScrollToTopRequests,
                             searchScrollToTopRequests,
@@ -1588,7 +1588,7 @@ internal fun MainAppContent(
                                 onWatchPartySettingsClick = { navController.navigate(PartyRoute(title = watchPartyTitle)) },
                                 onFolderClick = { collectionId, folderId ->
                                     if (folderId == DarkTvEkstra.MUZIK) {
-                                        navController.navigate(MuzikRoute("Müzik"))
+                                        navController.navigate(MuzikRoute("Radyo"))
                                     } else if (folderId == DarkTvEkstra.DRAMA) {
                                         navController.navigate(DramaRoute("Drama Dizileri"))
                                     } else {

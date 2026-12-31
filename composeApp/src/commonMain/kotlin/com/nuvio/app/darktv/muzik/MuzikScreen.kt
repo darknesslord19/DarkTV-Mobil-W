@@ -110,7 +110,7 @@ internal fun MuzikScreen(onBack: () -> Unit) {
                     contentColor = MaterialTheme.colorScheme.onSurface,
                     iconSize = 24.dp,
                 )
-                Text("Müzik", color = MaterialTheme.colorScheme.onBackground, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                Text("Radyo", color = MaterialTheme.colorScheme.onBackground, fontSize = 26.sp, fontWeight = FontWeight.Bold)
             }
             AramaKutusu(sorgu) { sorgu = it }
             Cipler(sekmeler.map { it.ad }, sekme.ad) { ad -> secilen = MuzikSekmesi.entries.first { it.ad == ad } }

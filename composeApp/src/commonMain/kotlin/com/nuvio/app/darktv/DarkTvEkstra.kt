@@ -20,7 +20,7 @@ internal object DarkTvEkstra {
 
     fun satir(dramaAcik: Boolean, muzikAcik: Boolean, sira: List<String> = emptyList()): Collection? {
         val kutular = buildList {
-            if (muzikAcik && DarkTvMuzik.motor != null) add(kutu(MUZIK, "Müzik ve Radyo"))
+            if (muzikAcik && DarkTvMuzik.motor != null) add(kutu(MUZIK, "Radyo"))
             if (dramaAcik && DarkTvDrama.motor != null) add(kutu(DRAMA, "Drama Dizileri"))
         }
         if (kutular.isEmpty()) return null
