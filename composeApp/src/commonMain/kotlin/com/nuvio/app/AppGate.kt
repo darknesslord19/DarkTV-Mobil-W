@@ -344,7 +344,8 @@ internal fun AppGate(
         autoSkipProfileSelection = true
         if (profiles.size == 1) {
             val onlyProfile = profiles.first()
-            if (onlyProfile.pinEnabled) {
+            // Profil alanı açıkken tek profil olsa da "Kim izliyor?" ekranı gösterilir
+            if (onlyProfile.pinEnabled || DarkTvPanel.gorunum.value.uygulama.profilAlani) {
                 gateScreen = AppGateScreen.ProfileSelection.name
                 return
             }
@@ -418,6 +419,7 @@ internal fun AppGate(
             if (handleRememberedStartup(profileState.profiles, sync = true)) return@LaunchedEffect
 
             if (profileState.profiles.size != 1) return@LaunchedEffect
+            if (DarkTvPanel.gorunum.value.uygulama.profilAlani) return@LaunchedEffect
 
             val onlyProfile = profileState.profiles.first()
             if (onlyProfile.pinEnabled) return@LaunchedEffect
