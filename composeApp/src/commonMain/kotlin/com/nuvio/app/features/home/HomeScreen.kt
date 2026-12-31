@@ -1,5 +1,7 @@
 package com.nuvio.app.features.home
 
+import com.nuvio.app.darktv.DarkTvSatir
+import com.nuvio.app.darktv.drama.DarkTvDrama
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.MutatePriority
@@ -154,6 +156,17 @@ fun HomeScreen(
         }
     }
     val panelDurumu by DarkTvPanel.durum.collectAsStateWithLifecycle()
+    val panelGorunumu by DarkTvPanel.gorunum.collectAsStateWithLifecycle()
+    val panelSatirlari = remember(panelDurumu.satirlar, panelGorunumu.drama.acik) {
+        val satirlar = panelDurumu.satirlar
+        if (!panelGorunumu.drama.acik || DarkTvDrama.motor == null || satirlar.isEmpty()) {
+            satirlar
+        } else {
+            // "Ekstra" satırı en üstteki platform kutularının hemen altında durur
+            val yer = satirlar.indexOfFirst { it.kutular == null }.let { if (it < 0) satirlar.size else it }
+            satirlar.take(yer) + DarkTvSatir("ekstra", kutular = DarkTvDrama.ekstraSatiri) + satirlar.drop(yer)
+        }
+    }
     ScreenActivityEffect(Unit) { active -> if (active) DarkTvPanel.baslat() }
 
     val addonSignals by AddonRepository.uiState.collectMappedAsState { state ->
@@ -1294,7 +1307,7 @@ fun HomeScreen(
                         disintegrationRequest = continueWatchingDisintegrationRequest,
                     )
 
-                    panelDurumu.satirlar.forEach { satir ->
+                    panelSatirlari.forEach { satir ->
                         item(
                             key = "darktv_${satir.id}",
                             contentType = if (satir.kutular != null) "collection" else "catalog",

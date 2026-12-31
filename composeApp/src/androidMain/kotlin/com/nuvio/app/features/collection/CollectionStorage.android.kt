@@ -29,4 +29,10 @@ actual object CollectionStorage {
     actual fun savePanel(payload: String) {
         preferences?.edit()?.putString("darktv_panel", payload)?.apply()
     }
+
+    actual fun loadDrama(): String? = preferences?.getString("darktv_drama", null)
+
+    actual fun saveDrama(payload: String) {
+        preferences?.edit()?.putString("darktv_drama", payload)?.apply()
+    }
 }

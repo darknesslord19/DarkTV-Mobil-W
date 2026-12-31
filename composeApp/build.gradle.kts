@@ -534,6 +534,14 @@ kotlin {
                 implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("lib-*.aar"))))
                 if (androidDistribution == "full") {
                     implementation(files("libs/quickjs-kt-android-1.0.5-nuvio.aar"))
+                    // Drama alanının eklenti çalıştırıcısı; eklentilerin derlendiği sürümle aynıdır
+                    implementation("com.github.recloudstream.cloudstream:library-android:d9c55e2e5b") {
+                        exclude(group = "org.mozilla", module = "rhino")
+                        exclude(module = "newpipeextractor")
+                        exclude(module = "NewPipeExtractor")
+                        exclude(group = "com.github.TeamNewPipe")
+                        exclude(group = "com.github.TeamNewPipe.NewPipeExtractor")
+                    }
                     implementation(libs.ksoup)
                 }
             }

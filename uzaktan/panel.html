@@ -285,6 +285,12 @@ temaUygula();
       <label class="anahtar"><span class="yz"><b>Önce Türkçe</b><small>Türkçe dublaj, sonra altyazılı kaynaklar önce denenir</small></span><input type="checkbox" role="switch" id="g-onceTurkce"></label>
       <label class="anahtar"><span class="yz"><b>Uygulama ayarlarında göster</b><small id="g-goster-alt"></small></span><input type="checkbox" role="switch" id="g-ayarGoster"></label>
     </div>
+    <div class="kart gr">
+      <h2>Drama</h2>
+      <label class="anahtar"><span class="yz"><b>Drama alanı</b><small>Ana sayfada Drama kutusu görünür</small></span><input type="checkbox" role="switch" id="g-d-acik"></label>
+      <label class="anahtar"><span class="yz"><b>Bölüm sayısını göster</b><small>Afişin üstünde "50 Bölüm" yazar</small></span><input type="checkbox" role="switch" id="g-d-bolumSayisi"></label>
+      <label class="anahtar"><span class="yz"><b>Sonraki bölüme geç</b><small>Bölüm bitince kendi devam eder</small></span><input type="checkbox" role="switch" id="g-d-otomatikGecis"></label>
+    </div>
   </div>
   <p class="soluk" style="text-align:center;font-size:13px">Değişiklikler, telefonda uygulama kapatılıp açılınca uygulanır (birkaç dakika sürebilir).</p>
 </section>
@@ -676,10 +682,11 @@ function ciz(){
 }
 // --- Görünüm: seçimler önce burada denenir, Kaydet'e basınca tek seferde gönderilir
 const GKAPI=API.replace("eklentiler.json","gorunum.json");
-const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true}};
+const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true},drama:{acik:true,bolumSayisi:true,otomatikGecis:true}};
 const RENKLER=[["Alev","#f59a23","#b0308f"],["Okyanus","#06a3cc","#035388"],["Kırmızı","#ef3340","#8d0f1f"],["Bordo","#8c1c3a","#47091c"],["Turuncu","#ff7a1a","#c63d00"],["Altın","#f7d774","#c9942a","#241a00"],["Limon","#e6f24a","#a8cf1f","#1b2300"],["Yeşil","#22b45e","#0b6b36"],["Zümrüt","#10b99a","#045e57"],["Turkuaz","#3fe0dc","#17a2b5","#002a30"],["Buz","#dff4ff","#9fcdf0","#0a2436"],["Mavi","#2f7bff","#1741b8"],["Gece","#2c3f8f","#111a45"],["Mor","#9b4dff","#5316b3"],["Leylak","#dcc2ff","#b08bf2","#24103f"],["Pembe","#ff5fa8","#c81d72"],["Neon","#ff2bd6","#6a1bff"],["Gümüş","#eceef2","#a9afbb","#17191e"],["Kömür","#3a3c43","#141518"],["Bakır","#d98a5b","#8a4522"]];
 const GSECIM={yer:[["solserit","Sol üst şerit"],["sagserit","Sağ üst şerit"],["solhap","Sol üst hap"],["saghap","Sağ üst hap"],["solalt","Sol alt şerit"],["altserit","Alt boydan"],["altcam","Alt cam"],["capraz","Çapraz köşe"]],duzen:[["klasik","Klasik"],["polaroid","Polaroid"],["cam","Cam"]],kapsam:[["hepsi","Hepsinde"],["yeni","Yenilerde"],["yok","Kapalı"]]};
-const gkopya=v=>({...v,etiket:{...GVARSAYILAN.etiket,...(v.etiket||{})},oynatma:{...GVARSAYILAN.oynatma,...(v.oynatma||{})}});
+const gkopya=v=>({...v,etiket:{...GVARSAYILAN.etiket,...(v.etiket||{})},oynatma:{...GVARSAYILAN.oynatma,...(v.oynatma||{})},drama:{...GVARSAYILAN.drama,...(v.drama||{})}});
+const DRAMA=["acik","bolumSayisi","otomatikGecis"];
 let gorKayitli=gkopya({}), gor=gkopya({});
 const gorDegisti=()=>JSON.stringify(gor)!==JSON.stringify(gorKayitli);
 async function gorOku(){
@@ -702,15 +709,17 @@ function gorCiz(){
     [...kap.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===e[alan]));
   }
   for(const a of ["otomatik","onceTurkce","ayarGoster"]) $("g-"+a).checked=o[a];
+  for(const a of DRAMA) $("g-d-"+a).checked=gor.drama[a];
   $("g-oto-alt").textContent=o.otomatik?"Açık: Oynat'a basınca kaynağı uygulama bulur":"Kapalı: kaynak listesi çıkar, izleyen seçer";
   $("g-goster-alt").textContent=o.ayarGoster?"Görünüyor: izleyen kendi telefonunda değiştirebilir":"Gizli: sadece bu panel karar verir";
   gorCubuk();
 }
 $("g-yazi").oninput=e=>{gor.etiket.yazi=e.target.value.trim(); gorCiz()};
 for(const a of ["otomatik","onceTurkce","ayarGoster"]) $("g-"+a).onchange=e=>{gor.oynatma[a]=e.target.checked; gorCiz()};
+for(const a of DRAMA) $("g-d-"+a).onchange=e=>{gor.drama[a]=e.target.checked; gorCiz()};
 $("g-vazgec").onclick=()=>{gor=gkopya(gorKayitli); $("g-yazi").value=gor.etiket.yazi; gorCiz()};
 $("g-kaydet").onclick=()=>calistir(async()=>{
-  const {veri,sha}=await gorOku(), yeni={...veri,etiket:gor.etiket,oynatma:gor.oynatma};
+  const {veri,sha}=await gorOku(), yeni={...veri,etiket:gor.etiket,oynatma:gor.oynatma,drama:gor.drama};
   const bayt=new TextEncoder().encode(JSON.stringify(yeni,null,2)+"\n"); let ikili=""; bayt.forEach(b=>ikili+=String.fromCharCode(b));
   await istek(GKAPI,{method:"PUT",body:JSON.stringify({message:"Panel: görünüm güncellendi",branch:DAL,sha,content:btoa(ikili)})});
   gorKayitli=gkopya(yeni); gor=gkopya(yeni); gorCiz(); bildir("Kaydedildi","tamam");

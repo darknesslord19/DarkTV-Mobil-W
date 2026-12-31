@@ -91,7 +91,7 @@ private fun PlatformYuzu(ad: String, platform: DarkTvPlatform, sekil: RoundedCor
             )
         } else {
             Text(
-                text = ad.uppercase(),
+                text = platform.yazi ?: ad.uppercase(),
                 modifier = Modifier.align(BiasAlignment(0f, -0.28f)).padding(horizontal = 12.dp),
                 color = Color.White,
                 fontSize = 25.sp,

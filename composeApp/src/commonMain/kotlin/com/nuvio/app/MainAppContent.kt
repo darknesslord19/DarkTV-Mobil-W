@@ -1,5 +1,8 @@
 package com.nuvio.app
 
+import com.nuvio.app.darktv.drama.DarkTvDrama
+import com.nuvio.app.darktv.drama.DramaScreen
+import com.nuvio.app.navigation.DramaRoute
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.tween
@@ -1581,6 +1584,9 @@ internal fun MainAppContent(
                                 onCollectionsSettingsClick = { navController.navigate(CollectionsRoute(collectionsTitle)) },
                                 onWatchPartySettingsClick = { navController.navigate(PartyRoute(title = watchPartyTitle)) },
                                 onFolderClick = { collectionId, folderId ->
+                                    if (collectionId == DarkTvDrama.KOLEKSIYON) {
+                                        navController.navigate(DramaRoute("Drama Dizileri"))
+                                    } else {
                                     val folderTitle = CollectionRepository.collections.value
                                         .firstOrNull { it.id == collectionId }
                                         ?.folders
@@ -1594,6 +1600,7 @@ internal fun MainAppContent(
                                             title = folderTitle.ifBlank { collectionsTitle },
                                         )
                                     )
+                                    }
                                 },
                                 onRequestedSettingsPageConsumed = {
                                     requestedSettingsPageName = null
@@ -1736,6 +1743,9 @@ internal fun MainAppContent(
                         useNativeNavigation = useNativeNavigation,
                         onOpenDownload = ::openDownloadedItem,
                     )
+                }
+                entry<DramaRoute> { route ->
+                    DramaScreen(onBack = rememberGuardedPopBackStack(navController, route))
                 }
                 entry<CalendarRoute> { route ->
                     CalendarDestination(route = route, navController = navController)

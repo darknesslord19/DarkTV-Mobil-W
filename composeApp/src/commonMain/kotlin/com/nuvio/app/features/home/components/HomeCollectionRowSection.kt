@@ -1,5 +1,6 @@
 package com.nuvio.app.features.home.components
 
+import com.nuvio.app.darktv.drama.DarkTvDrama
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -142,7 +143,7 @@ private fun CollectionFolderCard(
     onClick: (() -> Unit)? = null,
 ) {
     val panelKapagi = DarkTvPanel.kapaklar[folder.id]
-    val panelPlatformu = DarkTvPanel.platformlar[folder.id]
+    val panelPlatformu = DarkTvPanel.platformlar[folder.id] ?: DarkTvDrama.kutuYuzu.takeIf { folder.id == DarkTvDrama.KUTU }
     if (panelKapagi != null || panelPlatformu != null) {
         DarkTvKutu(
             ad = folder.title,

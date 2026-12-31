@@ -8,6 +8,7 @@ import kotlinx.serialization.Serializable
 internal data class DarkTvGorunum(
     val etiket: DarkTvEtiket = DarkTvEtiket(),
     val oynatma: DarkTvOynatma = DarkTvOynatma(),
+    val drama: DarkTvDramaAyari = DarkTvDramaAyari(),
 )
 
 @Serializable
@@ -37,4 +38,13 @@ internal data class DarkTvOynatma(
     /** Kapalıyken uygulamada ayarı görünmez ve panelin değeri geçerlidir. */
     val ayarGoster: Boolean = false,
     val onceTurkce: Boolean = true,
+)
+
+/** Drama alanı: kendi deposu vardır, film ve dizi eklentileriyle karışmaz. */
+@Serializable
+internal data class DarkTvDramaAyari(
+    val acik: Boolean = true,
+    val depo: String = "https://raw.githubusercontent.com/banadabi/arcanadrama-addons/main/repo.json",
+    val bolumSayisi: Boolean = true,
+    val otomatikGecis: Boolean = true,
 )

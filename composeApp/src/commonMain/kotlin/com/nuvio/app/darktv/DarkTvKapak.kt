@@ -10,7 +10,7 @@ internal data class DarkTvKapak(
 )
 
 /** Platform kutusu: zemin rengi ve saydam logo; logosu yoksa adı yazılır. */
-internal data class DarkTvPlatform(val renk: Long, val logo: String?)
+internal data class DarkTvPlatform(val renk: Long, val logo: String?, val yazi: String? = null)
 
 internal object DarkTvPlatformlar {
     // Dosya adı: renk, logosu var mı (uzaktan/platformlar/logo)

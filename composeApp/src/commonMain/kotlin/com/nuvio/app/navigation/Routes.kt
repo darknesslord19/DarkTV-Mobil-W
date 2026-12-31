@@ -103,6 +103,12 @@ data class DownloadsRoute(override val title: String = "") : AppRoute {
 }
 
 @Serializable
+data class DramaRoute(override val title: String = "") : AppRoute {
+    override val preferredTabName: String
+        get() = "Home"
+}
+
+@Serializable
 data class CalendarRoute(override val title: String = "") : AppRoute {
     override val preferredTabName: String
         get() = "Library"

@@ -66,3 +66,20 @@
 # Audio Sync speech recognition uses JNI to read configuration fields by name.
 -keep class com.k2fsa.sherpa.onnx.** { *; }
 -keep interface com.k2fsa.sherpa.onnx.** { *; }
+
+# Drama eklentileri (.cs3) çalışırken yüklenir ve sınıfları uygulamadan tam adıyla arar.
+-keep class com.lagradost.** { *; }
+-keep class kotlin.** { *; }
+-keep class kotlinx.coroutines.** { *; }
+-keep class okhttp3.** { *; }
+-keep class okio.** { *; }
+-keep class org.jsoup.** { *; }
+-keep class com.fasterxml.jackson.** { *; }
+-dontwarn com.lagradost.**
+-dontwarn org.mozilla.javascript.**
+-dontwarn org.schabi.newpipe.**
+-dontwarn com.google.re2j.**
+-dontwarn javax.script.**
+-dontwarn org.jsoup.helper.Re2jRegex
+-dontwarn java.beans.ConstructorProperties
+-dontwarn java.beans.Transient
