@@ -215,14 +215,6 @@
    "deger": "1899"
   },
   {
-   "id": "top-hbomax-dizi",
-   "ad": "HBO Max Top 10 Dizi",
-   "tip": "top10",
-   "tur": "dizi",
-   "filtre": "platform",
-   "deger": "1899"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -480,6 +472,14 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "top-hbomax-dizi",
+   "ad": "HBO Max Top 10 Dizi",
+   "tip": "top10",
+   "tur": "dizi",
+   "filtre": "platform",
+   "deger": "1899"
   },
   {
    "id": "top-anime-film",
