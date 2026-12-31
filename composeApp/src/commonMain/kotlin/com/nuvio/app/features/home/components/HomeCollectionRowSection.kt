@@ -31,6 +31,8 @@ import com.nuvio.app.core.ui.landscapePosterWidth
 import com.nuvio.app.core.ui.nuvioCardDepth
 import com.nuvio.app.core.ui.posterCardClickable
 import com.nuvio.app.core.ui.rememberPosterCardStyleUiState
+import com.nuvio.app.darktv.DarkTvKutuKapagi
+import com.nuvio.app.darktv.DarkTvPanel
 import com.nuvio.app.features.collection.Collection
 import com.nuvio.app.features.collection.CollectionFolder
 import com.nuvio.app.features.home.PosterShape
@@ -124,6 +126,7 @@ private fun CollectionFolderCard(
     ) {
         val shapeCorner = RoundedCornerShape(posterCardStyle.cornerRadiusDp.dp)
         val imageUrl = collectionFolderCardImageUrl(folder)
+        val panelKapagi = DarkTvPanel.kapak(folder.id)
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -156,6 +159,7 @@ private fun CollectionFolderCard(
                                 LocalScreenActive.current,
                         )
                     }
+                    panelKapagi != null -> DarkTvKutuKapagi(panelKapagi, folder.title)
                     !folder.coverEmoji.isNullOrBlank() -> {
                         Text(
                             text = folder.coverEmoji,

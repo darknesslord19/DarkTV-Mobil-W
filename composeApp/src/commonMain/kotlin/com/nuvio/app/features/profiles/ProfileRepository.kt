@@ -109,18 +109,28 @@ object ProfileRepository {
         val stored = decodeStoredPayload()
         loadedCacheForUserId = userId
         if (stored == null) {
-            _state.value = ProfileState()
-            activeProfileIndex = 1
+            useLocalProfile()
             return
         }
 
         if (stored.userId != userId) {
-            _state.value = ProfileState()
-            activeProfileIndex = 1
+            useLocalProfile()
             return
         }
 
         applyStoredPayload(stored)
+    }
+
+    /** Dark TV: profil seçimi sorulmasın diye yerel kullanıcıya tek profil verilir. */
+    private fun useLocalProfile() {
+        activeProfileIndex = 1
+        if (!AuthRepository.state.value.isAnonymous) {
+            _state.value = ProfileState()
+            return
+        }
+        val profile = NuvioProfile(profileIndex = 1, name = "Dark TV")
+        _state.value = ProfileState(profiles = listOf(profile), activeProfile = profile, isLoaded = true)
+        persist()
     }
 
     fun clearInMemory() {

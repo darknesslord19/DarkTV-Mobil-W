@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.app.core.auth.AuthRepository
+import com.nuvio.app.darktv.DarkTvPanel
+import com.nuvio.app.features.catalog.CatalogTarget
 import com.nuvio.app.core.auth.AuthState
 import com.nuvio.app.core.network.NetworkCondition
 import com.nuvio.app.core.network.NetworkStatusRepository
@@ -151,6 +153,8 @@ fun HomeScreen(
             WatchProgressSourceCoordinator.ensureStarted()
         }
     }
+    val panelDurumu by DarkTvPanel.durum.collectAsStateWithLifecycle()
+    ScreenActivityEffect(Unit) { active -> if (active) DarkTvPanel.baslat() }
 
     val addonSignals by AddonRepository.uiState.collectMappedAsState { state ->
         state.addons.enabledAddons().toHomeAddonSignals()
@@ -993,7 +997,7 @@ fun HomeScreen(
     val isResolvingHeroSources = addonManifestsLoading || homeUiState.isLoading
 
     val visibleCollections = remember(collections) {
-        collections.filter { it.folders.isNotEmpty() }
+        collections.filter { it.folders.isNotEmpty() && !it.id.startsWith(DarkTvPanel.ON_EK) }
     }
     val collectionsMap = remember(visibleCollections) {
         visibleCollections.associateBy { "collection_${it.id}" }
@@ -1001,8 +1005,14 @@ fun HomeScreen(
     val sectionsMap = remember(homeUiState.sections) {
         homeUiState.sections.associateBy(HomeCatalogSection::key)
     }
-    val enabledHomeItems = remember(homeSettingsUiState.items) {
-        homeSettingsUiState.items.filter { it.enabled }
+    val panelKatalogAyari = { key: String ->
+        (sectionsMap[key]?.target as? CatalogTarget.Addon)?.let { panelDurumu.katalog(it.contentType, it.catalogId) }
+    }
+    // Eklenti katalogları panelde verilen sıraya ve gizleme ayarına uyar
+    val enabledHomeItems = remember(homeSettingsUiState.items, sectionsMap, panelDurumu.kataloglar) {
+        homeSettingsUiState.items
+            .filter { it.enabled && panelKatalogAyari(it.key)?.gizli != true }
+            .sortedBy { panelKatalogAyari(it.key)?.sira ?: Int.MAX_VALUE }
     }
     val keyedEnabledHomeItems = remember(enabledHomeItems) {
         enabledHomeItems.withDuplicateSafeLazyKeys(HomeCatalogSettingsItem::key)
@@ -1034,7 +1044,8 @@ fun HomeScreen(
             item.isCollection && collectionsMap[item.key] != null
         }
     }
-    val hasRenderableHomeRows = homeUiState.sections.isNotEmpty() || hasRenderableCollectionRows
+    val hasRenderableHomeRows = homeUiState.sections.isNotEmpty() || hasRenderableCollectionRows ||
+        panelDurumu.satirlar.isNotEmpty()
     val showHeroSlot = shouldShowHomeHeroSlot(
         heroEnabled = homeSettingsUiState.heroEnabled,
         hasHeroItems = homeUiState.heroItems.isNotEmpty(),
@@ -1054,7 +1065,8 @@ fun HomeScreen(
         addonManifestsLoading = addonManifestsLoading,
         homeCatalogLoading = homeUiState.isLoading,
     )
-    val showNoSources = !hasActiveAddons && !hasServerLibraries && !hasRenderableCollectionRows
+    val showNoSources = !hasActiveAddons && !hasServerLibraries && !hasRenderableCollectionRows &&
+        panelDurumu.satirlar.isEmpty()
     val initialContentReady = hasRenderableHomeRows || (showNoSources && !isInitialHomeContentLoading)
     var initialContentReported by remember { mutableStateOf(false) }
 
@@ -1229,7 +1241,7 @@ fun HomeScreen(
 
                 homeUiState.sections.isEmpty() && homeUiState.heroItems.isEmpty() &&
                     (!continueWatchingPreferences.isVisible || !hasContinueWatchingRows) &&
-                    !hasRenderableCollectionRows -> {
+                    !hasRenderableCollectionRows && panelDurumu.satirlar.isEmpty() -> {
                     item(key = "home_empty", contentType = "empty") {
                         val loadFailed = !homeUiState.errorMessage.isNullOrBlank()
                         if (networkStatusUiState.isOfflineLike && loadFailed) {
@@ -1282,6 +1294,36 @@ fun HomeScreen(
                         disintegrationRequest = continueWatchingDisintegrationRequest,
                     )
 
+                    panelDurumu.satirlar.forEach { satir ->
+                        item(
+                            key = "darktv_${satir.id}",
+                            contentType = if (satir.kutular != null) "collection" else "catalog",
+                        ) {
+                            satir.kutular?.let { kutular ->
+                                HomeCollectionRowSection(
+                                    collection = kutular,
+                                    modifier = Modifier.padding(bottom = 12.dp),
+                                    sectionPadding = homeSectionPadding,
+                                    animateGifs = animateCollectionGifs,
+                                    onFolderClick = onFolderClick,
+                                )
+                            }
+                            satir.raf?.let { raf ->
+                                HomeCatalogRowSection(
+                                    section = raf,
+                                    entries = raf.items.take(HOME_CATALOG_PREVIEW_LIMIT),
+                                    modifier = Modifier.padding(bottom = 12.dp),
+                                    sectionPadding = homeSectionPadding,
+                                    onViewAllClick = onCatalogClick?.let { { it(raf) } },
+                                    watchedKeys = watchedUiState.watchedKeys,
+                                    fullyWatchedSeriesKeys = fullyWatchedSeriesKeys,
+                                    onPosterClick = onPosterClick,
+                                    onPosterLongClick = onPosterLongClick,
+                                )
+                            }
+                        }
+                    }
+
                     keyedEnabledHomeItems.forEach { keyedSettingsItem ->
                         val settingsItem = keyedSettingsItem.value
                         if (settingsItem.isCollection) {
@@ -1298,7 +1340,9 @@ fun HomeScreen(
                                 }
                             }
                         } else {
+                            val panelAdi = panelKatalogAyari(settingsItem.key)?.ad
                             val section = sectionsMap[settingsItem.key]
+                                ?.let { if (panelAdi != null) it.copy(title = panelAdi) else it }
                             if (section != null && section.items.isNotEmpty()) {
                                 item(key = keyedSettingsItem.lazyKey, contentType = "catalog") {
                                     HomeCatalogRowSection(

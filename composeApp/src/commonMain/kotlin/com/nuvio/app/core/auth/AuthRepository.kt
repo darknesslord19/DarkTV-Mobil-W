@@ -47,6 +47,8 @@ object AuthRepository {
         if (initialized) return
         initialized = true
 
+        // Dark TV: hesap ekranı yok, cihaz kendi yerel kullanıcısıyla açılır.
+        if (AuthStorage.loadAnonymousUserId() == null) signInAnonymously()
         val savedAnonId = AuthStorage.loadAnonymousUserId()
         if (savedAnonId != null) {
             _state.value = AuthState.Authenticated(

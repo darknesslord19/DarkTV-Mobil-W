@@ -23,4 +23,10 @@ actual object CollectionStorage {
             ?.putString(ProfileScopedKey.of(payloadKey), payload)
             ?.apply()
     }
+
+    actual fun loadPanel(): String? = preferences?.getString("darktv_panel", null)
+
+    actual fun savePanel(payload: String) {
+        preferences?.edit()?.putString("darktv_panel", payload)?.apply()
+    }
 }

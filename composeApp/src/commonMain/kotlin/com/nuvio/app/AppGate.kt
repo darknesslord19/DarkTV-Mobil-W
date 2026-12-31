@@ -369,7 +369,8 @@ internal fun AppGate(
                 } else {
                     ProfileRepository.clearInMemory()
                     profileSelectionLoading = false
-                    gateScreen = AppGateScreen.Auth.name
+                    gateScreen = AppGateScreen.Loading.name
+                    AuthRepository.signInAnonymously()
                 }
             }
             is AuthState.Authenticated -> {

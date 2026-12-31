@@ -1437,6 +1437,7 @@ internal fun MainAppContent(
                         useNativeTabBar = useNativeTabBar,
                         liquidGlassNativeTabBarSupported = liquidGlassNativeTabBarSupported,
                         liquidGlassNativeTabBarEnabled = liquidGlassNativeTabBarEnabled,
+                        onCalendarClick = { navController.navigate(CalendarRoute(calendarTitle)) },
                         requests = remember(
                             homeScrollToTopRequests,
                             searchScrollToTopRequests,

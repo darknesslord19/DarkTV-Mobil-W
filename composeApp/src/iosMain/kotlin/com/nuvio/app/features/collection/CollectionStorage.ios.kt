@@ -12,4 +12,11 @@ actual object CollectionStorage {
     actual fun savePayload(payload: String) {
         NSUserDefaults.standardUserDefaults.setObject(payload, forKey = ProfileScopedKey.of(payloadKey))
     }
+
+    actual fun loadPanel(): String? =
+        NSUserDefaults.standardUserDefaults.stringForKey("darktv_panel")
+
+    actual fun savePanel(payload: String) {
+        NSUserDefaults.standardUserDefaults.setObject(payload, forKey = "darktv_panel")
+    }
 }
