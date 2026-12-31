@@ -199,14 +199,6 @@
    "deger": "337"
   },
   {
-   "id": "top-disney-dizi",
-   "ad": "Disney+ Top 10 Dizi",
-   "tip": "top10",
-   "tur": "dizi",
-   "filtre": "platform",
-   "deger": "337"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -464,6 +456,14 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "top-disney-dizi",
+   "ad": "Disney+ Top 10 Dizi",
+   "tip": "top10",
+   "tur": "dizi",
+   "filtre": "platform",
+   "deger": "337"
   },
   {
    "id": "top-hbomax-film",
