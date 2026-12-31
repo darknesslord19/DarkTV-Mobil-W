@@ -3,7 +3,7 @@ name: Dark TV Mobil APK
 on:
   push:
     branches: [main]
-    paths-ignore: ["**/*.md"]
+    paths-ignore: ["**/*.md", "uzaktan/**"]
   workflow_dispatch:
 
 permissions:

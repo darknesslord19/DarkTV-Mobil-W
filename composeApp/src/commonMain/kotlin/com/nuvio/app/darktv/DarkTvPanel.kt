@@ -62,14 +62,14 @@ internal data class DarkTvPanelDurumu(
 }
 
 /**
- * Dark TV yönetim panelinin dosyalarını (eklentiler.json, kategoriler.json) uygulamaya uygular.
+ * Dark Mobil yönetim panelinin dosyalarını (eklentiler.json, kategoriler.json) uygulamaya uygular.
  * TV sürümündeki RemoteSources ve Kategoriler ile aynı kuralları izler.
  */
 internal object DarkTvPanel {
     const val ON_EK = "darknes-"
     private const val LISTE_ID = "${ON_EK}liste"
     private const val KOK =
-        "https://raw.githubusercontent.com/darknesslord19/Deneme/nuvio-turkce-oncelik/nuvios-tv"
+        "https://raw.githubusercontent.com/darknesslord19/DarkTV-Mobil-W/main/uzaktan"
     private const val YENILEME_ARASI_MS = 10 * 60 * 1000L
 
     @Serializable
@@ -108,7 +108,7 @@ internal object DarkTvPanel {
             guvenli("kategoriler") {
                 val onceki = kayit.kategoriler
                 if (onceki != null && _durum.value.satirlar.isEmpty()) kategorileriUygula(onceki)
-                val yeni = indir("$KOK/uzaktan/kategoriler.json")
+                val yeni = indir("$KOK/kategoriler.json")
                 if (yeni != onceki || onceki == null) {
                     kategorileriUygula(yeni)
                     kaydet { it.copy(kategoriler = yeni) }
@@ -152,7 +152,7 @@ internal object DarkTvPanel {
     // --- Eklentiler: listeden eklenenler listeden çıkınca silinir, elle eklenenlere dokunulmaz
 
     private suspend fun eklentileriUygula() {
-        val liste = json.parseToJsonElement(indir("$KOK/uzaktan/eklentiler.json")) as JsonObject
+        val liste = json.parseToJsonElement(indir("$KOK/eklentiler.json")) as JsonObject
         val eklentiler = liste.adresler("addons") ?: return
         val pluginler = liste.adresler("plugins")?.mapNotNull(::mobilAdresi)?.toSet() ?: return
 
@@ -335,7 +335,7 @@ internal object DarkTvPanel {
         if (kaynaklar.isEmpty()) return null
         val kapak = when {
             gorsel.startsWith("http") -> gorsel
-            gorsel.isNotBlank() -> "$KOK/app/src/main/assets/platformlar/$gorsel-cover.webp"
+            gorsel.isNotBlank() -> "$KOK/platformlar/$gorsel-cover.webp"
             filtre == "platform" -> platformlar.firstOrNull { it.esit(deger) }?.logo
             else -> null
         }
