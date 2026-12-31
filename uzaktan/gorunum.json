@@ -33,7 +33,7 @@
   },
   "uygulama": {
     "icerikAyarlari": false,
-    "profilAlani": false,
-    "profilEkle": false
+    "profilAlani": true,
+    "profilEkle": true
   }
 }
