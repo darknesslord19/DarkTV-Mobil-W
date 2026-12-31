@@ -30,7 +30,7 @@
     "top10": "dev"
   },
   "uygulama": {
-    "icerikAyarlari": true,
+    "icerikAyarlari": false,
     "profilAlani": true,
     "profilEkle": true
   }
