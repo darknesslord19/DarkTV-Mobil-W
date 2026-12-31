@@ -231,14 +231,6 @@
    "deger": "anime"
   },
   {
-   "id": "top-anime-dizi",
-   "ad": "Anime Top 10 Dizi",
-   "tip": "top10",
-   "tur": "dizi",
-   "filtre": "anahtar",
-   "deger": "anime"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -496,6 +488,14 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "top-anime-dizi",
+   "ad": "Anime Top 10 Dizi",
+   "tip": "top10",
+   "tur": "dizi",
+   "filtre": "anahtar",
+   "deger": "anime"
   },
   {
    "id": "yerli-film",
