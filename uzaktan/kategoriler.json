@@ -241,6 +241,15 @@
    ]
   },
   {
+   "id": "ekstra",
+   "ad": "Ekstra",
+   "tip": "ekstra",
+   "sira": [
+    "muzik",
+    "drama"
+   ]
+  },
+  {
    "id": "temalar",
    "ad": "Temalar",
    "tip": "klasor",
@@ -335,15 +344,6 @@
      "filtre": "anahtar",
      "deger": "desert island"
     }
-   ]
-  },
-  {
-   "id": "ekstra",
-   "ad": "Ekstra",
-   "tip": "ekstra",
-   "sira": [
-    "muzik",
-    "drama"
    ]
   },
   {
