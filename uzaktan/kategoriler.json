@@ -275,15 +275,6 @@
    "sirala": "yeni"
   },
   {
-   "id": "kmyaa0fug",
-   "ad": "Animasyon",
-   "filtre": "ara",
-   "deger": "Animasyon",
-   "tip": "raf",
-   "tur": "film",
-   "sirala": "populer"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -541,6 +532,15 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "kmyaa0fug",
+   "ad": "Animasyon",
+   "filtre": "ara",
+   "deger": "Animasyon",
+   "tip": "raf",
+   "tur": "film",
+   "sirala": "populer"
   },
   {
    "id": "aksiyon",
