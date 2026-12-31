@@ -239,15 +239,6 @@
    "deger": "anime"
   },
   {
-   "id": "yerli-film",
-   "ad": "Yerli Filmler",
-   "tip": "raf",
-   "tur": "film",
-   "filtre": "dil",
-   "deger": "tr",
-   "sirala": "populer"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -505,6 +496,15 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "yerli-film",
+   "ad": "Yerli Filmler",
+   "tip": "raf",
+   "tur": "film",
+   "filtre": "dil",
+   "deger": "tr",
+   "sirala": "populer"
   },
   {
    "id": "yerli-dizi",
