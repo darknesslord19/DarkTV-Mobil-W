@@ -207,14 +207,6 @@
    "deger": "337"
   },
   {
-   "id": "top-hbomax-film",
-   "ad": "HBO Max Top 10 Film",
-   "tip": "top10",
-   "tur": "film",
-   "filtre": "platform",
-   "deger": "1899"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -472,6 +464,14 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "top-hbomax-film",
+   "ad": "HBO Max Top 10 Film",
+   "tip": "top10",
+   "tur": "film",
+   "filtre": "platform",
+   "deger": "1899"
   },
   {
    "id": "top-hbomax-dizi",
