@@ -257,15 +257,6 @@
    "sirala": "populer"
   },
   {
-   "id": "yeni-film",
-   "ad": "Yeni Çıkan Filmler",
-   "tip": "raf",
-   "tur": "film",
-   "filtre": "dil",
-   "deger": "en|tr",
-   "sirala": "yeni"
-  },
-  {
    "id": "turler",
    "ad": "Türler",
    "tip": "klasor",
@@ -523,6 +514,15 @@
      "deger": "Zombi"
     }
    ]
+  },
+  {
+   "id": "yeni-film",
+   "ad": "Yeni Çıkan Filmler",
+   "tip": "raf",
+   "tur": "film",
+   "filtre": "dil",
+   "deger": "en|tr",
+   "sirala": "yeni"
   },
   {
    "id": "yeni-dizi",
