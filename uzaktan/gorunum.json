@@ -48,7 +48,7 @@
   },
   "afis": {
     "gorunum": "zigzag",
-    "renk": false,
+    "renk": true,
     "egilme": false,
     "yansima": false,
     "yakinlasma": false,
