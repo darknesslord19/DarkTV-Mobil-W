@@ -180,6 +180,20 @@ body.degisti #bildirim{bottom:96px}body.degisti main{padding-bottom:96px}
 :is(#radyolar,#ckanallar) .kr{padding-left:12px;gap:12px;min-height:62px}:is(#radyolar,#ckanallar) .kr+.kr::before{left:64px}:is(#radyolar,#ckanallar) .kr.gizli .yz,:is(#radyolar,#ckanallar) .kr.gizli .ks{opacity:.42}
 :is(#radyolar,#ckanallar) .ks{font-weight:750;font-size:14px;overflow:hidden}:is(#radyolar,#ckanallar) .kr .kck{width:52px}#rdaha{margin-top:12px}#rsayi{margin:0 4px 10px;font-size:13px}
 </style>
+<style>
+#menu-ac{margin-left:auto;width:48px;height:48px;flex:none;display:grid;place-items:center;padding:0;border-radius:14px}
+#menu-ac+#cikis{margin-left:8px}
+#menu-ac svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#menu-ac line{transition:transform .3s,opacity .2s;transform-origin:12px 12px}
+#menu-ac[aria-expanded=true] line:nth-child(1){transform:translateY(5px) rotate(45deg)}
+#menu-ac[aria-expanded=true] line:nth-child(2){opacity:0}
+#menu-ac[aria-expanded=true] line:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.sekmeler{overflow:hidden;grid-auto-rows:min-content}
+.bos{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 1px 10px;font-size:10px;color:var(--soluk);border:1px dashed var(--kenar);border-radius:16px;box-sizing:border-box;opacity:.7}
+.bos svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sekmeler .bos{display:none}.sekmeler.acik .bos{display:flex;animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(-14px)}}
+</style>
 </head>
 <body>
 <script>
@@ -211,6 +225,7 @@ temaUygula();
 <header>
   <button type="button" class="logo" id="logo" aria-label="Temayı değiştir"><svg class="dsimge" viewBox="0 0 945 945" aria-hidden="true"><g transform="translate(-500 -290)"><g class="suz-s"><path class="p mor" d="M519 712C519 680 527 655 545 627L692 393C725 342 775 318 827 318C850 318 870 322 890 330L900 600L700 950L573 830C540 795 519 755 519 712Z"/><path class="p sari" d="M775 430C800 355 870 312 945 312C965 312 980 315 1000 321L1295 417C1370 442 1421 510 1421 585C1421 605 1417 622 1410 645L1310 950C1290 1010 1260 1040 1220 1060L800 900L700 650Z"/><path class="p tur" d="M552 735C552 660 600 595 668 570L800 540L1240 800L1290 915C1294 932 1294 945 1294 955C1294 1030 1245 1100 1165 1122L862 1208C845 1212 830 1213 813 1213C735 1213 665 1160 645 1085L560 785C554 765 552 750 552 735Z"/><rect class="kare" x="660" y="458" width="596" height="595" rx="160"/><path class="cub" d="M796 715C796 682 822 661 857 661L857 885C857 905 870 922 887 933L850 933C818 933 796 905 796 875Z"/><path class="dis" d="M796 670L796 632C796 600 822 576 855 576L963 576C1065 576 1142 655 1142 755C1142 855 1065 933 963 933L925 933C897 933 880 910 880 872L965 872C1030 872 1081 820 1081 755C1081 690 1030 638 965 638L850 638C825 638 806 652 796 670Z"/><g class="oyna"><path class="atim" d="M912 705C912 694 925 690 935 695L1018 743C1027 749 1027 761 1018 767L935 815C925 820 912 815 912 805Z"/></g></g></g></svg></button>
   <div><h1>Dark <i>Mobil</i></h1><small>Uzaktan yönetim paneli · MOBİL</small></div>
+  <button type="button" id="menu-ac" aria-label="Menü" aria-expanded="false" hidden><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
   <button id="cikis" hidden>Çıkış</button>
 </header>
 
@@ -987,5 +1002,14 @@ $("ekle").onsubmit=e=>{
 const kayitli=depo.oku();
 if(kayitli){token=kayitli; $("hatirla").checked=true; baglan()}
 </script>
+<script>
+(()=>{const m=document.getElementById("menu-ac"), n=document.querySelector(".sekmeler");
+for(let i=0;i<6;i++) n.insertAdjacentHTML("beforeend",'<div class="bos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Boş</span></div>');
+m.onclick=()=>{const a=!n.classList.contains("acik"), once=n.offsetHeight; m.setAttribute("aria-expanded",a); n.classList.toggle("acik",a); const sonra=n.offsetHeight;
+ if(!a) n.classList.add("acik"); const h=n.animate([{height:once+"px"},{height:sonra+"px"}],{duration:350,easing:"cubic-bezier(.2,.8,.2,1)"}); if(!a) h.onfinish=()=>n.classList.remove("acik")};
+new MutationObserver(()=>{m.hidden=document.getElementById("panel").hidden}).observe(document.getElementById("panel"),{attributes:true});
+})();
+</script>
+
 </body>
 </html>
