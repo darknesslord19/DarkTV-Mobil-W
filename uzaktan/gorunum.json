@@ -11,7 +11,8 @@
   "oynatma": {
     "otomatik": true,
     "ayarGoster": false,
-    "onceTurkce": true
+    "onceTurkce": true,
+    "onArama": true
   },
   "drama": {
     "depo": "https://raw.githubusercontent.com/banadabi/arcanadrama-addons/main/repo.json",
@@ -44,5 +45,14 @@
     "adres": "https://raw.githubusercontent.com/darknesslord19/Tarama-player/refs/heads/main/tr.m3u",
     "gizliKategoriler": [],
     "gizliKanallar": []
+  },
+  "afis": {
+    "gorunum": "fan",
+    "renk": false,
+    "egilme": false,
+    "yansima": false,
+    "yakinlasma": false,
+    "titreme": false,
+    "sallanma": false
   }
 }
