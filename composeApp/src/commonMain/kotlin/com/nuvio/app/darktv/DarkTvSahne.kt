@@ -37,6 +37,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -265,6 +266,7 @@ internal fun DarkTvSahne(items: List<MetaPreview>, ayar: DarkTvAfisAyari, onTikl
                 contentAlignment = Alignment.TopCenter,
             ) {
                 liste.forEachIndexed { i, oge ->
+                    key(i) {
                     fun uzaklik(k: Float): Float {
                         var d = i - k
                         d -= floor(d / adet + .5f) * adet
@@ -275,7 +277,7 @@ internal fun DarkTvSahne(items: List<MetaPreview>, ayar: DarkTvAfisAyari, onTikl
                         val yer = yerlesim(ayar.gorunum, (sira + it).toFloat(), w.value, h.value, i, adet)
                         yer.gorunme > 0f && yer.z <= 900f
                     }
-                    if (!cizilsin) return@forEachIndexed
+                    if (cizilsin) {
                     val a = abs(sira)
                     val ortada = i == secili
 
@@ -385,6 +387,8 @@ internal fun DarkTvSahne(items: List<MetaPreview>, ayar: DarkTvAfisAyari, onTikl
                                 alignment = Alignment.BottomCenter,
                             )
                         }
+                    }
+                    }
                     }
                 }
             }
