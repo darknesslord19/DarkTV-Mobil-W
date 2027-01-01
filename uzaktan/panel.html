@@ -191,6 +191,8 @@ body.degisti #bildirim{bottom:96px}body.degisti main{padding-bottom:96px}
 .sekmeler{overflow:hidden;grid-auto-rows:min-content}
 .bos{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 1px 10px;font-size:10px;color:var(--soluk);border:1px dashed var(--kenar);border-radius:16px;box-sizing:border-box;opacity:.7}
 .bos svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sekmeler .ikinci{display:none}.sekmeler.acik .ikinci{display:flex;animation:in .35s both}
+.afisler{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.afisler button{padding:11px 4px;font-size:13px}.afisler button[aria-pressed=true]{background:var(--vurgu);color:#14120c}
 .sekmeler .bos{display:none}.sekmeler.acik .bos{display:flex;animation:in .35s both}
 @keyframes in{from{opacity:0;transform:translateY(-14px)}}
 </style>
@@ -249,6 +251,7 @@ temaUygula();
     <button data-sekme="gorunum" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2-1 1.6-2-.6-1.5.3-3 2-3H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg><span class="yazi">Görünüm</span></button>
     <button data-sekme="muzik" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><span class="yazi">Radyo</span></button>
     <button data-sekme="canli" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 3l4 4 4-4"/></svg><span class="yazi">Canlı TV</span></button>
+    <button data-sekme="afis" role="tab" class="ikinci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v18H8zM4 6v12M20 6v12"/></svg><span class="yazi">Afiş</span></button>
   </nav>
   <div id="adresler">
   <form id="ekle" class="kart">
@@ -351,7 +354,18 @@ temaUygula();
     <div id="radyolar" class="kl"></div>
     <button type="button" id="rdaha" class="genis" hidden>Daha fazla göster</button>
   </div>
-  <div id="canli" hidden>
+  <section id="afis" hidden>
+  <div class="kart"><h2>Afiş görünümü</h2><p class="soluk">Varsayılan, uygulamanın şimdiki büyük afişidir.</p><div class="afisler" id="a-gorunum"></div></div>
+  <div class="kart"><h2>Arka plan</h2>
+    <label class="anahtar"><span class="yz"><b>Afiş rengine göre</b><small>Ana sayfa ortadaki afişin rengini alır</small></span><input type="checkbox" role="switch" id="a-renk"></label></div>
+  <div class="kart"><h2>Efektler</h2><p class="soluk">Varsayılan dışındaki görünümlerde çalışır.</p>
+    <label class="anahtar"><span class="yz"><b>Eğilme</b><small>Parmağını takip eder</small></span><input type="checkbox" role="switch" id="a-egilme"></label>
+    <label class="anahtar"><span class="yz"><b>Yansıma</b></span><input type="checkbox" role="switch" id="a-yansima"></label>
+    <label class="anahtar"><span class="yz"><b>Yakınlaşma</b></span><input type="checkbox" role="switch" id="a-yakinlasma"></label>
+    <label class="anahtar"><span class="yz"><b>Titreme</b></span><input type="checkbox" role="switch" id="a-titreme"></label>
+    <label class="anahtar"><span class="yz"><b>Sallanma</b></span><input type="checkbox" role="switch" id="a-sallanma"></label></div>
+</section>
+<div id="canli" hidden>
     <div class="kart gr">
       <h2>Canlı TV</h2>
       <label class="anahtar"><span class="yz"><b>Canlı TV alanı</b><small>Adres girilince ana sayfada Canlı TV kutusu görünür</small></span><input type="checkbox" role="switch" id="g-c-acik"></label>
@@ -736,9 +750,9 @@ function el(ad,sinif,metin){const e=document.createElement(ad); if(sinif)e.class
 function ciz(){
   for(const t of ["addons","plugins"]) $("s-"+t).textContent=liste[t].length;
   document.querySelectorAll("[data-sekme]").forEach(b=>b.setAttribute("aria-selected",b.dataset.sekme===sekme));
-  $("adresler").hidden=$("ekle").hidden=!BASLIK[sekme]; $("kategoriler").hidden=sekme!=="kategoriler"; $("gorunum").hidden=sekme!=="gorunum"; $("muzik").hidden=sekme!=="muzik"; $("canli").hidden=sekme!=="canli";
+  $("adresler").hidden=$("ekle").hidden=!BASLIK[sekme]; $("kategoriler").hidden=sekme!=="kategoriler"; $("gorunum").hidden=sekme!=="gorunum"; $("muzik").hidden=sekme!=="muzik"; $("canli").hidden=sekme!=="canli"; $("afis").hidden=sekme!=="afis";
   topluCiz(); gorCubuk();
-  if(sekme==="gorunum") return gorCiz();
+  if(sekme==="gorunum"||sekme==="afis") return gorCiz();
   if(sekme==="muzik"){gorCiz(); radyoCiz(); if(!radyolar.length) radyoGetir(); return}
   if(sekme==="canli"){gorCiz(); canliCiz(); if(!kanallar.length && gor.canli.adres) canliOku(); return}
   if(sekme==="kategoriler"){katCiz(); if(!bulunan) kataloglariBul(); return}
@@ -761,10 +775,11 @@ function ciz(){
 }
 // --- Görünüm: seçimler önce burada denenir, Kaydet'e basınca tek seferde gönderilir
 const GKAPI=API.replace("eklentiler.json","gorunum.json");
-const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true,onArama:true},drama:{depo:"https://raw.githubusercontent.com/banadabi/arcanadrama-addons/main/repo.json",nuvioKatalog:"",nuvioEklenti:"",acik:true,bolumSayisi:true,otomatikGecis:true,yaziBoyu:"orta",yaziStili:"kutu"},canli:{acik:true,adres:"",gizliKategoriler:[],gizliKanallar:[]},muzik:{acik:true,radyo:true,telefon:true,sozler:true,gizli:[]},ana:{afisHareketi:"yumusak",top10:"dev"},uygulama:{icerikAyarlari:true,profilAlani:true,profilEkle:true}};
+const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true,onArama:true},drama:{depo:"https://raw.githubusercontent.com/banadabi/arcanadrama-addons/main/repo.json",nuvioKatalog:"",nuvioEklenti:"",acik:true,bolumSayisi:true,otomatikGecis:true,yaziBoyu:"orta",yaziStili:"kutu"},canli:{acik:true,adres:"",gizliKategoriler:[],gizliKanallar:[]},muzik:{acik:true,radyo:true,telefon:true,sozler:true,gizli:[]},ana:{afisHareketi:"yumusak",top10:"dev"},uygulama:{icerikAyarlari:true,profilAlani:true,profilEkle:true},afis:{gorunum:"vars",renk:false,egilme:false,yansima:false,yakinlasma:false,titreme:false,sallanma:false}};
+const AFISLER=[["vars","Varsayılan"],["fan","Yelpaze"],["carousel","Dönme Dolap"],["stack","Yığın"],["coverflow","Kapak Akışı"],["rainbow","Gökkuşağı"],["stairs","Merdiven"],["wave","Dalga"],["hand","Kart Eli"],["spiral","Sarmal"],["orbit","Yörünge"],["tunnel","Tünel"],["cube","Küp"],["strip","Şerit"],["zigzag","Zikzak"],["polaroid","Polaroid"],["showcase","Vitrin"],["panorama","Panorama"],["corridor","Koridor"],["focus","Odak"],["flower","Çiçek"],["dance","Dans"]];
 const RENKLER=[["Alev","#f59a23","#b0308f"],["Okyanus","#06a3cc","#035388"],["Kırmızı","#ef3340","#8d0f1f"],["Bordo","#8c1c3a","#47091c"],["Turuncu","#ff7a1a","#c63d00"],["Altın","#f7d774","#c9942a","#241a00"],["Limon","#e6f24a","#a8cf1f","#1b2300"],["Yeşil","#22b45e","#0b6b36"],["Zümrüt","#10b99a","#045e57"],["Turkuaz","#3fe0dc","#17a2b5","#002a30"],["Buz","#dff4ff","#9fcdf0","#0a2436"],["Mavi","#2f7bff","#1741b8"],["Gece","#2c3f8f","#111a45"],["Mor","#9b4dff","#5316b3"],["Leylak","#dcc2ff","#b08bf2","#24103f"],["Pembe","#ff5fa8","#c81d72"],["Neon","#ff2bd6","#6a1bff"],["Gümüş","#eceef2","#a9afbb","#17191e"],["Kömür","#3a3c43","#141518"],["Bakır","#d98a5b","#8a4522"]];
 const GSECIM={yer:[["solserit","Sol üst şerit"],["sagserit","Sağ üst şerit"],["solhap","Sol üst hap"],["saghap","Sağ üst hap"],["solalt","Sol alt şerit"],["altserit","Alt boydan"],["altcam","Alt cam"],["capraz","Çapraz köşe"]],duzen:[["klasik","Klasik"],["polaroid","Polaroid"],["cam","Cam"]],kapsam:[["hepsi","Hepsinde"],["yeni","Yenilerde"],["yok","Kapalı"]]};
-const gkopya=v=>({...v,ana:{...GVARSAYILAN.ana,...(v.ana||{})},uygulama:{...GVARSAYILAN.uygulama,...(v.uygulama||{})},etiket:{...GVARSAYILAN.etiket,...(v.etiket||{})},oynatma:{...GVARSAYILAN.oynatma,...(v.oynatma||{})},drama:{...GVARSAYILAN.drama,...(v.drama||{})},canli:{...GVARSAYILAN.canli,...(v.canli||{}),gizliKategoriler:[...new Set((v.canli||{}).gizliKategoriler||[])].sort(),gizliKanallar:[...new Set((v.canli||{}).gizliKanallar||[])].sort()},muzik:{...GVARSAYILAN.muzik,...(v.muzik||{}),gizli:[...new Set((v.muzik||{}).gizli||[])].sort()}});
+const gkopya=v=>({...v,afis:{...GVARSAYILAN.afis,...(v.afis||{})},ana:{...GVARSAYILAN.ana,...(v.ana||{})},uygulama:{...GVARSAYILAN.uygulama,...(v.uygulama||{})},etiket:{...GVARSAYILAN.etiket,...(v.etiket||{})},oynatma:{...GVARSAYILAN.oynatma,...(v.oynatma||{})},drama:{...GVARSAYILAN.drama,...(v.drama||{})},canli:{...GVARSAYILAN.canli,...(v.canli||{}),gizliKategoriler:[...new Set((v.canli||{}).gizliKategoriler||[])].sort(),gizliKanallar:[...new Set((v.canli||{}).gizliKanallar||[])].sort()},muzik:{...GVARSAYILAN.muzik,...(v.muzik||{}),gizli:[...new Set((v.muzik||{}).gizli||[])].sort()}});
 const ANASECIM={afisHareketi:[["yumusak","Yumuşak"],["belirgin","Belirgin"],["kapali","Kapalı"]],top10:[["dev","Dev rakam"],["kose","Köşe bayrağı"],["altin","Altın madalya"]]};
 const DRAMASECIM={yaziBoyu:[["kucuk","Küçük"],["orta","Orta"],["buyuk","Büyük"]],yaziStili:[["kutu","Siyah kutu"],["kenar","Kenarlıklı"]]};
 const UYGULAMA=["icerikAyarlari","profilAlani","profilEkle"];
@@ -775,8 +790,12 @@ async function gorOku(){
   const d=await istek(GKAPI+"?ref="+DAL);
   return {veri:gkopya(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.content.replace(/\n/g,"")),c=>c.charCodeAt(0))))),sha:d.sha};
 }
-function gorCubuk(){const a=(sekme==="gorunum"||sekme==="muzik"||sekme==="canli")&&gorDegisti(); $("kaydet-cubuk").hidden=!a; document.body.classList.toggle("degisti",a)}
+function gorCubuk(){const a=(sekme==="gorunum"||sekme==="muzik"||sekme==="canli"||sekme==="afis")&&gorDegisti(); $("kaydet-cubuk").hidden=!a; document.body.classList.toggle("degisti",a)}
 function gorCiz(){
+  const ak=$("a-gorunum");
+  if(!ak.children.length) ak.append(...AFISLER.map(([v,ad])=>{const b=el("button","",ad); b.type="button"; b.dataset.k=v; b.onclick=()=>{gor.afis.gorunum=v; gorCiz()}; return b}));
+  [...ak.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===gor.afis.gorunum));
+  for(const a of ["renk","egilme","yansima","yakinlasma","titreme","sallanma"]){$("a-"+a).checked=gor.afis[a]; $("a-"+a).onchange=e=>{gor.afis[a]=e.target.checked; gorCiz()}}
   const e=gor.etiket, o=gor.oynatma, k=$("gorunum").style, r=RENKLER.findIndex(c=>c[1]===e.renk1&&c[2]===e.renk2);
   k.setProperty("--b1",e.renk1); k.setProperty("--b2",e.renk2); k.setProperty("--by",e.yaziRengi);
   const z=$("g-onizleme"); z.dataset.yer=e.yer; z.dataset.duzen=e.duzen;
@@ -877,7 +896,7 @@ $("rdaha").onclick=()=>{radet+=100; radyoCiz()};
 $("rgizle").onclick=()=>radyoAyarla(radyoListesi().map(r=>r.k),true);
 $("rgoster").onclick=()=>radyoAyarla(radyoListesi().map(r=>r.k),false);
 $("g-kaydet").onclick=()=>calistir(async()=>{
-  const {veri,sha}=await gorOku(), yeni={...veri,etiket:gor.etiket,oynatma:gor.oynatma,drama:gor.drama,muzik:gor.muzik,canli:gor.canli,ana:gor.ana,uygulama:gor.uygulama};
+  const {veri,sha}=await gorOku(), yeni={...veri,etiket:gor.etiket,oynatma:gor.oynatma,drama:gor.drama,muzik:gor.muzik,canli:gor.canli,ana:gor.ana,uygulama:gor.uygulama,afis:gor.afis};
   const bayt=new TextEncoder().encode(JSON.stringify(yeni,null,2)+"\n"); let ikili=""; bayt.forEach(b=>ikili+=String.fromCharCode(b));
   await istek(GKAPI,{method:"PUT",body:JSON.stringify({message:"Panel: görünüm güncellendi",branch:DAL,sha,content:btoa(ikili)})});
   gorKayitli=gkopya(yeni); gor=gkopya(yeni); gorCiz(); radyoCiz(); canliCiz(); bildir("Kaydedildi","tamam");
@@ -1004,7 +1023,7 @@ if(kayitli){token=kayitli; $("hatirla").checked=true; baglan()}
 </script>
 <script>
 (()=>{const m=document.getElementById("menu-ac"), n=document.querySelector(".sekmeler");
-for(let i=0;i<6;i++) n.insertAdjacentHTML("beforeend",'<div class="bos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Boş</span></div>');
+for(let i=0;i<5;i++) n.insertAdjacentHTML("beforeend",'<div class="bos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Boş</span></div>');
 m.onclick=()=>{const a=!n.classList.contains("acik"), once=n.offsetHeight; m.setAttribute("aria-expanded",a); n.classList.toggle("acik",a); const sonra=n.offsetHeight;
  if(!a) n.classList.add("acik"); const h=n.animate([{height:once+"px"},{height:sonra+"px"}],{duration:350,easing:"cubic-bezier(.2,.8,.2,1)"}); if(!a) h.onfinish=()=>n.classList.remove("acik")};
 new MutationObserver(()=>{m.hidden=document.getElementById("panel").hidden}).observe(document.getElementById("panel"),{attributes:true});

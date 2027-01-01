@@ -1,5 +1,7 @@
 package com.nuvio.app.features.home.components
 
+import com.nuvio.app.darktv.darkTvResim
+import com.nuvio.app.darktv.DarkTvSahneRenk
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -199,6 +201,9 @@ fun HomeHeroSection(
             ?.let(items::get)
             ?: items[currentPage % items.size]
 
+        val renkAdresi = currentItem.banner ?: currentItem.poster
+        LaunchedEffect(renkAdresi) { DarkTvSahneRenk.secili = renkAdresi }
+
         // Panelden seçilen yavaş büyüyüp küçülme
         val buyume = darkTvAfisBuyumesi()
 
@@ -255,7 +260,10 @@ fun HomeHeroSection(
                                     if (layout.isTablet) Alignment.TopCenter else Alignment.Center,
                                 ),
                                 contentScale = ContentScale.Crop,
-                                onSuccess = { state -> backdropFocus.onImageLoaded(state.result.image) },
+                                onSuccess = { state ->
+                                    backdropFocus.onImageLoaded(state.result.image)
+                                    layerImageUrl?.let { DarkTvSahneRenk.oku(it, darkTvResim(state.result)) }
+                                },
                                 onError = { backdropFocus.onImageFailed() },
                             )
                         }

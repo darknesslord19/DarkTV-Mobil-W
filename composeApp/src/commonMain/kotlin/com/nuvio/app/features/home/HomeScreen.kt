@@ -1,5 +1,7 @@
 package com.nuvio.app.features.home
 
+import com.nuvio.app.darktv.DarkTvSahne
+import com.nuvio.app.darktv.DarkTvArkaPlan
 import com.nuvio.app.darktv.DarkTvSatir
 import com.nuvio.app.darktv.DarkTvEkstra
 import androidx.compose.animation.Crossfade
@@ -1145,6 +1147,8 @@ fun HomeScreen(
             Modifier
         }
 
+        val afisAyari = DarkTvPanel.gorunum.collectAsStateWithLifecycle().value.afis
+        DarkTvArkaPlan {
         NuvioScreen(
             modifier = Modifier.fillMaxSize().then(heroStretchModifier),
             horizontalPadding = 0.dp,
@@ -1165,6 +1169,12 @@ fun HomeScreen(
                                 modifier = Modifier,
                                 viewportHeight = maxHeight,
                                 mobileBelowSectionHeightHint = mobileHeroBelowSectionHeightHint,
+                            )
+
+                            homeUiState.heroItems.isNotEmpty() && afisAyari.gorunum != "vars" -> DarkTvSahne(
+                                items = homeHeroState.items,
+                                ayar = afisAyari,
+                                onTikla = onPosterClick,
                             )
 
                             homeUiState.heroItems.isNotEmpty() -> HomeHeroSection(
@@ -1395,6 +1405,7 @@ fun HomeScreen(
                     }
                 }
             }
+        }
         }
     }
 }

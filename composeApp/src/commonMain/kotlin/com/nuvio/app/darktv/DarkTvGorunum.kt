@@ -13,6 +13,20 @@ internal data class DarkTvGorunum(
     val canli: DarkTvCanliAyari = DarkTvCanliAyari(),
     val ana: DarkTvAnaAyari = DarkTvAnaAyari(),
     val uygulama: DarkTvUygulamaAyari = DarkTvUygulamaAyari(),
+    val afis: DarkTvAfisAyari = DarkTvAfisAyari(),
+)
+
+/** Ana sayfa afişlerinin görünümü. "vars" uygulamanın kendi büyük afişidir. */
+@Serializable
+internal data class DarkTvAfisAyari(
+    val gorunum: String = "vars",
+    /** Zemin, ortadaki afişin rengini alsın mı. */
+    val renk: Boolean = false,
+    val egilme: Boolean = false,
+    val yansima: Boolean = false,
+    val yakinlasma: Boolean = false,
+    val titreme: Boolean = false,
+    val sallanma: Boolean = false,
 )
 
 @Serializable
