@@ -46,6 +46,7 @@ internal class DramaBaglantilari(
 
 internal class DramaMotoruAndroid(context: Context) : DramaMotoru {
     private val eklentiler = DramaEklentileri(context)
+    private val nuvio = DramaNuvio()
     private val yuklu = ConcurrentHashMap<String, YukluEklenti>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val detaylar = ConcurrentHashMap<String, DramaDetay>()
@@ -54,11 +55,26 @@ internal class DramaMotoruAndroid(context: Context) : DramaMotoru {
     private val cozumler = ConcurrentHashMap<String, Cozum>()
 
     override suspend fun hazirla(depo: String, ilerleme: (Int, Int) -> Unit): List<DramaKaynak> {
-        if (yuklu.isEmpty()) eklentiler.yukle(depo, ilerleme).forEach { yuklu[it.id] = it }
-        return yuklu.values.sortedBy { it.ad.lowercase() }.map { DramaKaynak(it.id, it.ad, it.eklenti.openSettings != null) }
+        if (yuklu.isEmpty()) {
+            try {
+                eklentiler.yukle(depo, ilerleme).forEach { yuklu[it.id] = it }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                // CloudStream deposu açılmasa da Nuvio kaynağı çalışsın
+                if (!nuvio.ayarli) throw e
+                Log.w(ETIKET, "Depo açılamadı: $e")
+            }
+        }
+        val kaynaklar = yuklu.values.sortedBy { it.ad.lowercase() }.map { DramaKaynak(it.id, it.ad, it.eklenti.openSettings != null) }
+        val ek = if (nuvio.ayarli) dene("Nuvio katalog", 25_000) { nuvio.kaynak() } else null
+        return kaynaklar + listOfNotNull(ek)
     }
 
     override suspend fun kesfet(kaynakId: String, sayfa: Int): DramaSayfa = withContext(Dispatchers.IO) {
+        if (kaynakId == DramaNuvio.NUVIO_KAYNAK) {
+            return@withContext dene("Nuvio liste", 25_000) { nuvio.kesfet(sayfa) } ?: DramaSayfa(emptyList(), false)
+        }
         val api = yuklu[kaynakId]?.api
         if (api == null || !api.hasMainPage) return@withContext DramaSayfa(emptyList(), false)
         // Genel listenin yanında, varsa kaynağın dublajlı listesi de okunur
@@ -82,6 +98,9 @@ internal class DramaMotoruAndroid(context: Context) : DramaMotoru {
     }
 
     override suspend fun ara(kaynakId: String, sorgu: String): List<DramaDizi> = withContext(Dispatchers.IO) {
+        if (kaynakId == DramaNuvio.NUVIO_KAYNAK) {
+            return@withContext dene("Nuvio arama", 20_000) { nuvio.ara(sorgu) }.orEmpty()
+        }
         val api = yuklu[kaynakId]?.api ?: return@withContext emptyList()
         dene("$kaynakId arama", 20_000) { api.search(sorgu, 1)?.items }.orEmpty().map { it.dizi(kaynakId, false) }
     }
@@ -89,6 +108,12 @@ internal class DramaMotoruAndroid(context: Context) : DramaMotoru {
     override suspend fun detay(dizi: DramaDizi): DramaDetay {
         detaylar[dizi.anahtar]?.let { return it }
         return withContext(Dispatchers.IO) {
+            if (dizi.kaynakId == DramaNuvio.NUVIO_KAYNAK) {
+                val bulunan = withTimeoutOrNull(30_000) { nuvio.detay(dizi) }
+                    ?: throw IllegalStateException("Kaynak yanıt vermedi.")
+                if (bulunan.bolumler.isNotEmpty()) detaylar[dizi.anahtar] = bulunan
+                return@withContext bulunan
+            }
             val api = kaynagiBekle(dizi.kaynakId)
             val yanit = withTimeoutOrNull(30_000) { sar { api.load(dizi.url) } }
                 ?: throw IllegalStateException("Kaynak yanıt vermedi.")
@@ -126,6 +151,7 @@ internal class DramaMotoruAndroid(context: Context) : DramaMotoru {
         val eski = cozumler[anahtar]
         if (!yenile && eski != null && simdi - eski.zaman < 120_000 && !eski.sonuc.isCancelled) return eski.sonuc
         val sonuc = scope.async {
+            if (dizi.kaynakId == DramaNuvio.NUVIO_KAYNAK) return@async nuvio.baglantilar(bolum)
             val api = kaynagiBekle(dizi.kaynakId)
             val linkler = Collections.synchronizedList(mutableListOf<ExtractorLink>())
             val altyazilar = Collections.synchronizedList(mutableListOf<SubtitleFile>())

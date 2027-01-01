@@ -67,6 +67,9 @@ internal data class DarkTvOynatma(
 internal data class DarkTvDramaAyari(
     val acik: Boolean = true,
     val depo: String = "https://raw.githubusercontent.com/banadabi/arcanadrama-addons/main/repo.json",
+    /** Nuvio tarzı kaynak: katalog (manifest.json) ve oynatan eklenti; ikisi de boşsa kapalıdır. */
+    val nuvioKatalog: String = "",
+    val nuvioEklenti: String = "",
     val bolumSayisi: Boolean = true,
     val otomatikGecis: Boolean = true,
     /** Altyazı boyu: kucuk, orta, buyuk */
