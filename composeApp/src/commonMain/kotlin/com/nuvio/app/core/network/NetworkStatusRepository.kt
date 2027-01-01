@@ -56,7 +56,7 @@ fun NetworkCondition.messageForEmptyState(): String =
     }
 
 object NetworkStatusRepository {
-    private const val REQUEST_TIMEOUT_MS = 4_500L
+    private const val REQUEST_TIMEOUT_MS = 8_000L
     private const val FOREGROUND_REFRESH_DELAY_MS = 6_000L
     private const val FOREGROUND_FAILURE_CONFIRM_DELAY_MS = 2_000L
     private const val PUBLIC_PROBE_PRIMARY = "https://www.gstatic.com/generate_204"
@@ -118,9 +118,10 @@ object NetworkStatusRepository {
 
         val previousCondition = _uiState.value.condition
         var nextCondition = probeCondition()
+        // İlk açılışta bağlantı yavaş kurulabilir; uyarmadan önce bir kez daha denenir
+        val ilkAcilis = previousCondition == NetworkCondition.Checking
         if (
-            confirmFailures &&
-            previousCondition == NetworkCondition.Online &&
+            (ilkAcilis || confirmFailures && previousCondition == NetworkCondition.Online) &&
             nextCondition.isOfflineLike()
         ) {
             delay(FOREGROUND_FAILURE_CONFIRM_DELAY_MS)
