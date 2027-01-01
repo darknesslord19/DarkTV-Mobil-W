@@ -189,10 +189,15 @@ body.degisti #bildirim{bottom:96px}body.degisti main{padding-bottom:96px}
 #menu-ac[aria-expanded=true] line:nth-child(2){opacity:0}
 #menu-ac[aria-expanded=true] line:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 .sekmeler{overflow:hidden;grid-auto-rows:min-content}
-.bos{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 1px 10px;font-size:10px;color:var(--soluk);border:1px dashed var(--kenar);border-radius:16px;box-sizing:border-box;opacity:.7}
+.bos{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 1px 10px;font-size:12px;color:var(--soluk);border:1px dashed var(--kenar);border-radius:16px;box-sizing:border-box;opacity:.7}
 .bos svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .sekmeler .ikinci{display:none}.sekmeler.acik .ikinci{display:flex;animation:in .35s both}
 .afisler{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.afisler button{padding:11px 4px;font-size:13px}.afisler button[aria-pressed=true]{background:var(--vurgu);color:#14120c}
+.sekmeler{grid-template-columns:repeat(4,1fr)!important}
+.sekmeler button{font-size:12px!important;padding:18px 1px 10px!important}
+.sekmeler .sayi,.sekmeler button[aria-selected=true] .sayi{top:3px;right:auto;left:calc(50% + 10px);min-width:18px;height:17px;line-height:17px;padding:0 4px;box-sizing:border-box;font-size:11px;border-radius:9px;text-align:center}
+.sekmeler .sayi{background:var(--vurgu)!important;color:#14120c!important}
+.sekmeler button[aria-selected=true] .sayi{background:#14120c!important;color:#fff!important}
 .sekmeler .bos{display:none}.sekmeler.acik .bos{display:flex;animation:in .35s both}
 @keyframes in{from{opacity:0;transform:translateY(-14px)}}
 </style>
@@ -249,8 +254,8 @@ temaUygula();
     <button data-sekme="plugins" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span class="yazi">Plugin</span><span class="sayi" id="s-plugins">0</span></button>
     <button data-sekme="kategoriler" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="yazi">Kategoriler</span><span class="sayi" id="s-kategoriler">0</span></button>
     <button data-sekme="gorunum" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2-1 1.6-2-.6-1.5.3-3 2-3H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg><span class="yazi">Görünüm</span></button>
-    <button data-sekme="muzik" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><span class="yazi">Radyo</span></button>
-    <button data-sekme="canli" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 3l4 4 4-4"/></svg><span class="yazi">Canlı TV</span></button>
+    <button data-sekme="muzik" role="tab" class="ikinci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><span class="yazi">Radyo</span></button>
+    <button data-sekme="canli" role="tab" class="ikinci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 3l4 4 4-4"/></svg><span class="yazi">Canlı TV</span></button>
     <button data-sekme="afis" role="tab" class="ikinci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v18H8zM4 6v12M20 6v12"/></svg><span class="yazi">Afiş</span></button>
   </nav>
   <div id="adresler">
@@ -1023,7 +1028,7 @@ if(kayitli){token=kayitli; $("hatirla").checked=true; baglan()}
 </script>
 <script>
 (()=>{const m=document.getElementById("menu-ac"), n=document.querySelector(".sekmeler");
-for(let i=0;i<5;i++) n.insertAdjacentHTML("beforeend",'<div class="bos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Boş</span></div>');
+n.querySelector("[data-sekme=afis]").insertAdjacentHTML("beforebegin",'<div class="bos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Boş</span></div>');
 m.onclick=()=>{const a=!n.classList.contains("acik"), once=n.offsetHeight; m.setAttribute("aria-expanded",a); n.classList.toggle("acik",a); const sonra=n.offsetHeight;
  if(!a) n.classList.add("acik"); const h=n.animate([{height:once+"px"},{height:sonra+"px"}],{duration:350,easing:"cubic-bezier(.2,.8,.2,1)"}); if(!a) h.onfinish=()=>n.classList.remove("acik")};
 new MutationObserver(()=>{m.hidden=document.getElementById("panel").hidden}).observe(document.getElementById("panel"),{attributes:true});
