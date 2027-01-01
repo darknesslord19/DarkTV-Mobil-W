@@ -1028,7 +1028,7 @@ if(kayitli){token=kayitli; $("hatirla").checked=true; baglan()}
 </script>
 <script>
 (()=>{const m=document.getElementById("menu-ac"), n=document.querySelector(".sekmeler");
-n.querySelector("[data-sekme=afis]").insertAdjacentHTML("beforebegin",'<div class="bos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Boş</span></div>');
+n.insertAdjacentHTML("beforeend",'<div class="bos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Boş</span></div>');
 m.onclick=()=>{const a=!n.classList.contains("acik"), once=n.offsetHeight; m.setAttribute("aria-expanded",a); n.classList.toggle("acik",a); const sonra=n.offsetHeight;
  if(!a) n.classList.add("acik"); const h=n.animate([{height:once+"px"},{height:sonra+"px"}],{duration:350,easing:"cubic-bezier(.2,.8,.2,1)"}); if(!a) h.onfinish=()=>n.classList.remove("acik")};
 new MutationObserver(()=>{m.hidden=document.getElementById("panel").hidden}).observe(document.getElementById("panel"),{attributes:true});
