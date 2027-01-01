@@ -60,6 +60,8 @@ internal data class DarkTvOynatma(
     /** Kapalıyken uygulamada ayarı görünmez ve panelin değeri geçerlidir. */
     val ayarGoster: Boolean = false,
     val onceTurkce: Boolean = true,
+    /** Film sayfasında beklerken kaynaklar arkada aranır. */
+    val onArama: Boolean = true,
 )
 
 /** Drama alanı: kendi deposu vardır, film ve dizi eklentileriyle karışmaz. */

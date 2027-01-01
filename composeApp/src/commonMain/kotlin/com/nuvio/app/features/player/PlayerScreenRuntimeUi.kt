@@ -1,5 +1,6 @@
 package com.nuvio.app.features.player
 
+import com.nuvio.app.darktv.DarkTvKaynakPuani
 import com.nuvio.app.features.player.skip.creditsStartSeconds
 import androidx.compose.runtime.setValue
 import com.nuvio.app.features.tracking.TrackingScrobbleCoordinator
@@ -273,6 +274,7 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
                         refreshAudioTracksIfChanged()
                         if (!snapshot.isLoading) initialLoadCompleted = true
                         if (snapshot.isPlaying && !snapshot.isLoading) UsenetPlayback.onFirstFrame(activeSourceUrl)
+                        if (snapshot.isPlaying && !snapshot.isLoading) DarkTvKaynakPuani.calisti(activeSourceUrl, parentMetaId)
                         if (snapshot.isEnded) {
                             shouldPlay = false
                             controlsVisible = !playerControlsLocked

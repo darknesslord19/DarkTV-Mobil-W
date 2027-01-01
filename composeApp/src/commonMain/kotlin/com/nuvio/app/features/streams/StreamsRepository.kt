@@ -62,6 +62,51 @@ object StreamsRepository {
     ): String =
         "$type::$videoId::$season::$episode::$manualSelection"
 
+    /** Film sayfasında beklerken aramayı başlatır; Oynat'a basılınca aynı arama sürer. */
+    suspend fun onArama(type: String, videoId: String, parentMetaId: String?, season: Int?, episode: Int?) {
+        if (ServerStreams.isNativeRequest(videoId)) return
+        if (MetaDetailsRepository.findEmbeddedStreams(videoId).isNotEmpty()) return
+        val pluginUiState = if (AppFeaturePolicy.pluginsEnabled) {
+            PluginRepository.initialize()
+            PluginRepository.uiState.value
+        } else {
+            PluginsUiState(pluginsEnabled = false)
+        }
+        PlayerSettingsRepository.ensureLoaded()
+        val pluginScrapers = if (AppFeaturePolicy.pluginsEnabled) PluginRepository.getEnabledScrapersForType(type) else emptyList()
+        val streamAddons = AddonRepository.uiState.value.addons.enabledAddons().mapNotNull { addon ->
+            val manifest = addon.manifest ?: return@mapNotNull null
+            if (!manifest.supportsStream(type, videoId)) return@mapNotNull null
+            InstalledStreamAddonTarget(
+                addonName = addon.displayTitle.ifBlank { manifest.name },
+                addonId = addon.streamAddonInstanceId(manifest.id),
+                manifest = manifest,
+                manifestUrl = addon.manifestUrl,
+            )
+        }
+        val targets = StreamSearchTargets(
+            type = type,
+            videoId = videoId,
+            season = season,
+            episode = episode,
+            streamAddons = streamAddons,
+            serverSources = ServerStreams.sources(type, videoId, season, episode, false, DebridSettingsRepository.snapshot()),
+            pluginProviderGroups = pluginScrapers.toPluginProviderGroups(
+                repositories = pluginUiState.repositories,
+                groupByRepository = pluginUiState.groupStreamsByRepository,
+            ),
+            usenetSource = UsenetStreamSource.create(type, videoId, season, episode, parentMetaId),
+        )
+        if (targets.totalTasks == 0) return
+        PluginRepository.setLocalPluginSearchPaused(false)
+        StreamSearchSessions.search(
+            profileId = ProfileRepository.activeProfileId,
+            targets = targets,
+            forceRefresh = false,
+            onArama = true,
+        ).collect { }
+    }
+
     fun load(type: String, videoId: String, parentMetaId: String? = null, season: Int? = null, episode: Int? = null, manualSelection: Boolean = false) {
         PluginRepository.setLocalPluginSearchPaused(false)
         load(

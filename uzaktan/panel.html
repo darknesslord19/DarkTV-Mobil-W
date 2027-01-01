@@ -299,6 +299,7 @@ temaUygula();
     </div>
     <div class="kart gr">
       <h2>Otomatik kaynak seçimi</h2>
+      <label class="anahtar"><span class="yz"><b>Film sayfasında ön arama</b><small>Sayfada beklerken kaynaklar aranır, Oynat hızlanır</small></span><input type="checkbox" role="switch" id="g-onArama"></label>
       <label class="anahtar"><span class="yz"><b>Otomatik seçim</b><small id="g-oto-alt"></small></span><input type="checkbox" role="switch" id="g-otomatik"></label>
       <label class="anahtar"><span class="yz"><b>Önce Türkçe</b><small>Türkçe dublaj, sonra altyazılı kaynaklar önce denenir</small></span><input type="checkbox" role="switch" id="g-onceTurkce"></label>
       <label class="anahtar"><span class="yz"><b>Uygulama ayarlarında göster</b><small id="g-goster-alt"></small></span><input type="checkbox" role="switch" id="g-ayarGoster"></label>
@@ -745,7 +746,7 @@ function ciz(){
 }
 // --- Görünüm: seçimler önce burada denenir, Kaydet'e basınca tek seferde gönderilir
 const GKAPI=API.replace("eklentiler.json","gorunum.json");
-const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true},drama:{depo:"https://raw.githubusercontent.com/banadabi/arcanadrama-addons/main/repo.json",nuvioKatalog:"",nuvioEklenti:"",acik:true,bolumSayisi:true,otomatikGecis:true,yaziBoyu:"orta",yaziStili:"kutu"},canli:{acik:true,adres:"",gizliKategoriler:[],gizliKanallar:[]},muzik:{acik:true,radyo:true,telefon:true,sozler:true,gizli:[]},ana:{afisHareketi:"yumusak",top10:"dev"},uygulama:{icerikAyarlari:true,profilAlani:true,profilEkle:true}};
+const GVARSAYILAN={etiket:{yazi:"DarknesLord",renk1:"#f59a23",renk2:"#b0308f",yaziRengi:"#ffffff",yer:"solserit",duzen:"klasik",kapsam:"hepsi"},oynatma:{otomatik:true,ayarGoster:false,onceTurkce:true,onArama:true},drama:{depo:"https://raw.githubusercontent.com/banadabi/arcanadrama-addons/main/repo.json",nuvioKatalog:"",nuvioEklenti:"",acik:true,bolumSayisi:true,otomatikGecis:true,yaziBoyu:"orta",yaziStili:"kutu"},canli:{acik:true,adres:"",gizliKategoriler:[],gizliKanallar:[]},muzik:{acik:true,radyo:true,telefon:true,sozler:true,gizli:[]},ana:{afisHareketi:"yumusak",top10:"dev"},uygulama:{icerikAyarlari:true,profilAlani:true,profilEkle:true}};
 const RENKLER=[["Alev","#f59a23","#b0308f"],["Okyanus","#06a3cc","#035388"],["Kırmızı","#ef3340","#8d0f1f"],["Bordo","#8c1c3a","#47091c"],["Turuncu","#ff7a1a","#c63d00"],["Altın","#f7d774","#c9942a","#241a00"],["Limon","#e6f24a","#a8cf1f","#1b2300"],["Yeşil","#22b45e","#0b6b36"],["Zümrüt","#10b99a","#045e57"],["Turkuaz","#3fe0dc","#17a2b5","#002a30"],["Buz","#dff4ff","#9fcdf0","#0a2436"],["Mavi","#2f7bff","#1741b8"],["Gece","#2c3f8f","#111a45"],["Mor","#9b4dff","#5316b3"],["Leylak","#dcc2ff","#b08bf2","#24103f"],["Pembe","#ff5fa8","#c81d72"],["Neon","#ff2bd6","#6a1bff"],["Gümüş","#eceef2","#a9afbb","#17191e"],["Kömür","#3a3c43","#141518"],["Bakır","#d98a5b","#8a4522"]];
 const GSECIM={yer:[["solserit","Sol üst şerit"],["sagserit","Sağ üst şerit"],["solhap","Sol üst hap"],["saghap","Sağ üst hap"],["solalt","Sol alt şerit"],["altserit","Alt boydan"],["altcam","Alt cam"],["capraz","Çapraz köşe"]],duzen:[["klasik","Klasik"],["polaroid","Polaroid"],["cam","Cam"]],kapsam:[["hepsi","Hepsinde"],["yeni","Yenilerde"],["yok","Kapalı"]]};
 const gkopya=v=>({...v,ana:{...GVARSAYILAN.ana,...(v.ana||{})},uygulama:{...GVARSAYILAN.uygulama,...(v.uygulama||{})},etiket:{...GVARSAYILAN.etiket,...(v.etiket||{})},oynatma:{...GVARSAYILAN.oynatma,...(v.oynatma||{})},drama:{...GVARSAYILAN.drama,...(v.drama||{})},canli:{...GVARSAYILAN.canli,...(v.canli||{}),gizliKategoriler:[...new Set((v.canli||{}).gizliKategoriler||[])].sort(),gizliKanallar:[...new Set((v.canli||{}).gizliKanallar||[])].sort()},muzik:{...GVARSAYILAN.muzik,...(v.muzik||{}),gizli:[...new Set((v.muzik||{}).gizli||[])].sort()}});
@@ -785,7 +786,7 @@ function gorCiz(){
     [...kap.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===gor.drama[alan]));
   }
   for(const a of UYGULAMA) $("g-u-"+a).checked=gor.uygulama[a];
-  for(const a of ["otomatik","onceTurkce","ayarGoster"]) $("g-"+a).checked=o[a];
+  for(const a of ["otomatik","onceTurkce","ayarGoster","onArama"]) $("g-"+a).checked=o[a];
   for(const a of DRAMA) $("g-d-"+a).checked=gor.drama[a];
   for(const a of MUZIK) $("g-m-"+a).checked=gor.muzik[a];
   if($("g-d-depo").value.trim()!==gor.drama.depo) $("g-d-depo").value=gor.drama.depo;
@@ -797,7 +798,7 @@ function gorCiz(){
   gorCubuk();
 }
 $("g-yazi").oninput=e=>{gor.etiket.yazi=e.target.value.trim(); gorCiz()};
-for(const a of ["otomatik","onceTurkce","ayarGoster"]) $("g-"+a).onchange=e=>{gor.oynatma[a]=e.target.checked; gorCiz()};
+for(const a of ["otomatik","onceTurkce","ayarGoster","onArama"]) $("g-"+a).onchange=e=>{gor.oynatma[a]=e.target.checked; gorCiz()};
 for(const a of UYGULAMA) $("g-u-"+a).onchange=e=>{gor.uygulama[a]=e.target.checked; gorCiz()};
 for(const a of DRAMA) $("g-d-"+a).onchange=e=>{gor.drama[a]=e.target.checked; gorCiz()};
 for(const a of MUZIK) $("g-m-"+a).onchange=e=>{gor.muzik[a]=e.target.checked; gorCiz()};

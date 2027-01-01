@@ -1,5 +1,8 @@
 package com.nuvio.app.features.details
 
+import com.nuvio.app.darktv.DarkTvPanel
+import com.nuvio.app.features.streams.runCatchingUnlessCancelled
+import com.nuvio.app.features.streams.StreamsRepository
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -843,6 +846,23 @@ fun MetaDetailsScreen(
                     seasonNumber = seriesAction?.seasonNumber,
                     episodeNumber = seriesAction?.episodeNumber,
                 )
+                // Sayfada 2 saniye kalınınca kaynaklar arkada aranmaya başlar
+                val onAramaAcik = DarkTvPanel.gorunum.collectAsStateWithLifecycle().value.oynatma.onArama
+                val diziMi = meta.type == "series" || hasEpisodes
+                val onAramaHazir = onAramaAcik && isPrimaryPlayEnabled && !shufflePoolEmpty && (!diziMi || seriesAction != null)
+                LaunchedEffect(meta.id, primaryVideoId, onAramaHazir) {
+                    if (!onAramaHazir) return@LaunchedEffect
+                    delay(2_000)
+                    runCatchingUnlessCancelled {
+                        StreamsRepository.onArama(
+                            type = meta.type,
+                            videoId = primaryVideoId,
+                            parentMetaId = meta.id,
+                            season = seriesAction?.seasonNumber.takeIf { diziMi },
+                            episode = seriesAction?.episodeNumber.takeIf { diziMi },
+                        )
+                    }
+                }
                 val playText = stringResource(Res.string.action_play)
                 val resumeText = stringResource(Res.string.action_resume)
                 val chooseEpisodesText = stringResource(Res.string.shuffle_change_selection)

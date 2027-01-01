@@ -34,6 +34,32 @@ internal object DarkTvKaynakPuani {
         )
     }
 
+    private const val DIZI_ANAHTARI = "darktv_dizi_kaynagi"
+    private val diziler by lazy {
+        MutableStateFlow(
+            CollectionStorage.loadDarkTv(DIZI_ANAHTARI)
+                ?.let { runCatching { json.decodeFromString<Map<String, String>>(it) }.getOrNull() }
+                .orEmpty(),
+        )
+    }
+    /** Bu oturumda gelen adreslerin hangi kaynaktan olduğu. */
+    private val adresler = MutableStateFlow<Map<String, String>>(emptyMap())
+
+    fun adres(url: String?, kaynak: String) {
+        if (!url.isNullOrBlank()) adresler.update { (it + (url to kaynak)).entries.toList().takeLast(1500).associate { e -> e.key to e.value } }
+    }
+
+    /** Görüntü geldi: bu dizide bu kaynak çalıştı. */
+    fun calisti(url: String?, dizi: String?) {
+        val kaynak = url?.let { adresler.value[it] } ?: return
+        if (dizi.isNullOrBlank() || diziler.value[dizi] == kaynak) return
+        diziler.update { ((it - dizi) + (dizi to kaynak)).entries.toList().takeLast(200).associate { e -> e.key to e.value } }
+        CollectionStorage.saveDarkTv(DIZI_ANAHTARI, json.encodeToString(diziler.value))
+    }
+
+    fun diziKaynagi(videoId: String, season: Int?, episode: Int?): String? =
+        if (season == null || episode == null) null else diziler.value[videoId.removeSuffix(":$season:$episode")]
+
     fun ekle(kaynak: String, sonuclar: List<PluginRuntimeResult>, ms: Long) {
         val puanlar = sonuclar.map { sonuc ->
             val puan = DarkTvTurkce.metinPuani(listOfNotNull(sonuc.name, sonuc.title, sonuc.language).joinToString(" \n "))

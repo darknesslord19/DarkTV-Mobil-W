@@ -96,6 +96,8 @@ internal object StreamSearchSessions {
         var job: Job? = null
         var completedAtMs: Long? = null
         var invalidated = false
+        /** Film sayfasında başlatıldı ve henüz kimse sonuç ekranından katılmadı. */
+        var onArama = false
     }
 
     /**
@@ -107,6 +109,7 @@ internal object StreamSearchSessions {
         profileId: Int,
         targets: StreamSearchTargets,
         forceRefresh: Boolean,
+        onArama: Boolean = false,
     ): Flow<StreamLoadCompletion> = flow {
         val key = StreamSearchKey(
             profileId = profileId,
@@ -116,7 +119,7 @@ internal object StreamSearchSessions {
             episode = targets.episode,
             sourceConfiguration = targets.sourceConfiguration,
         )
-        val session = acquire(key, targets, forceRefresh)
+        val session = acquire(key, targets, forceRefresh, onArama)
         var emitted = 0
         emitAll(
             session.progress.transformWhile { progress ->
@@ -135,20 +138,31 @@ internal object StreamSearchSessions {
         sessions.clear()
     }
 
-    private suspend fun acquire(key: StreamSearchKey, targets: StreamSearchTargets, forceRefresh: Boolean): Session {
+    private suspend fun acquire(
+        key: StreamSearchKey,
+        targets: StreamSearchTargets,
+        forceRefresh: Boolean,
+        onArama: Boolean,
+    ): Session {
         var created: Session? = null
         val selected = mutex.withLock {
             removeExpiredLocked()
             removeObsoleteLocked(key)
+            // Yarım kalan başka ön aramalar gerçek aramayı bekletmesin
+            val bosuna = sessions.entries.filter { it.key != key && it.value.onArama && !it.value.progress.value.isComplete }
+                .map { it.key }
+            bosuna.forEach { sessions.remove(it)?.cancel() }
             if (forceRefresh) {
                 sessions.remove(key)?.cancel()
             } else {
                 sessions[key]?.let { existing ->
                     log.d { "Joining source search for ${key.type} ${key.videoId}" }
+                    if (!onArama) existing.onArama = false
                     return@withLock existing
                 }
             }
             Session(targets.totalTasks).also { session ->
+                session.onArama = onArama
                 session.job = scope.launch(start = CoroutineStart.LAZY) {
                     try {
                         coroutineScope {
@@ -278,10 +292,13 @@ private fun CoroutineScope.launchStreamSearchTasks(
         launch { source.search().collect { group -> onCompletion(StreamLoadCompletion.Addon(group)) } }
     }
 
+    val calisanKaynak = DarkTvKaynakPuani.diziKaynagi(targets.videoId, targets.season, targets.episode)
     // Sık Türkçe getiren ve hızlı kaynaklar önce sıraya girer
     targets.pluginProviderGroups
         .flatMap { grup -> grup.scrapers.map { grup to it } }
-        .sortedBy { (_, kaynak) -> DarkTvKaynakPuani.sira(kaynak.id) }
+        .sortedBy { (_, kaynak) ->
+            if (kaynak.id == calisanKaynak) -1L else DarkTvKaynakPuani.sira(kaynak.id)
+        }
         .forEach { (providerGroup, scraper) ->
             launch(start = CoroutineStart.UNDISPATCHED) {
                 val completion = PluginRepository.executeScraper(
@@ -305,6 +322,7 @@ private fun CoroutineScope.launchStreamSearchTasks(
                                     addonId = providerGroup.addonId,
                                     includeScraperNameInSubtitle = false,
                                 )
+                                DarkTvKaynakPuani.adres(oge.url, scraper.id)
                                 val sure = DarkTvKaynakPuani.sonSure(scraper.id)
                                 oge.copy(
                                     description = listOfNotNull(oge.description?.takeIf { it.isNotBlank() }, sure?.let { "⏱ $it" })
