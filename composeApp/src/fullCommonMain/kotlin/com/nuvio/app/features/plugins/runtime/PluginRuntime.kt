@@ -1,5 +1,11 @@
 package com.nuvio.app.features.plugins.runtime
 
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlin.time.TimeSource
+import com.nuvio.app.darktv.DarkTvKaynakPuani
 import com.nuvio.app.features.plugins.PluginRuntimeResult
 import com.nuvio.app.features.plugins.PluginStorage
 import com.nuvio.app.features.plugins.runtime.crypto.CryptoBridge
@@ -40,6 +46,8 @@ import org.jetbrains.compose.resources.getString
 
 internal const val MAX_CONCURRENT_PLUGINS = 16
 internal const val PLUGIN_TIMEOUT_MS = 25_000L
+private const val YAVAS_SAYILMA_MS = 8_000L
+private const val YAVAS_KAYNAK_SINIRI = 8
 
 internal object PluginRuntime {
     private val json = Json { ignoreUnknownKeys = true }
@@ -65,7 +73,11 @@ internal object PluginRuntime {
                 json.decodeFromString<Map<String, JsonElement>>(scraperSettingsJson)
             }.getOrElse { emptyMap() }
 
-            return scraperSemaphore.withPermit {
+            return sirayla {
+                val basladi = TimeSource.Monotonic.markNow()
+                fun kaydet(sonuclar: List<PluginRuntimeResult>) =
+                    DarkTvKaynakPuani.ekle(scraperId, sonuclar, basladi.elapsedNow().inWholeMilliseconds)
+                try {
                 withContext(pluginDispatcher) {
                     withTimeout(PLUGIN_TIMEOUT_MS) {
                         executePluginInternal(
@@ -78,6 +90,15 @@ internal object PluginRuntime {
                             scraperSettings = scraperSettingsMap,
                         )
                     }
+                }.also { kaydet(it) }
+                } catch (e: TimeoutCancellationException) {
+                    kaydet(emptyList())
+                    throw e
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    kaydet(emptyList())
+                    throw e
                 }
             }
         }
@@ -86,6 +107,29 @@ internal object PluginRuntime {
             runWhenSearchActive { run() }
         } else {
             run()
+        }
+    }
+
+    private val yavasSeridi = Semaphore(YAVAS_KAYNAK_SINIRI)
+
+    /** 8 saniyede bitmeyen kaynak yerini sıradakine bırakır ve arkada çalışmayı sürdürür. */
+    private suspend fun <T> sirayla(islem: suspend () -> T): T {
+        scraperSemaphore.acquire()
+        var yavas = false
+        return coroutineScope {
+            val sayac = launch {
+                delay(YAVAS_SAYILMA_MS)
+                if (yavasSeridi.tryAcquire()) {
+                    yavas = true
+                    scraperSemaphore.release()
+                }
+            }
+            try {
+                islem()
+            } finally {
+                withContext(NonCancellable) { sayac.cancelAndJoin() }
+                if (yavas) yavasSeridi.release() else scraperSemaphore.release()
+            }
         }
     }
 

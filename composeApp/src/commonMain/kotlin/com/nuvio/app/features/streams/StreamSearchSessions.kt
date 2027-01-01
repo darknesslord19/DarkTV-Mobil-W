@@ -1,5 +1,6 @@
 package com.nuvio.app.features.streams
 
+import com.nuvio.app.darktv.DarkTvKaynakPuani
 import co.touchlab.kermit.Logger
 import com.nuvio.app.features.addons.buildAddonResourceUrl
 import com.nuvio.app.features.addons.fetchAddonResponseText
@@ -277,9 +278,12 @@ private fun CoroutineScope.launchStreamSearchTasks(
         launch { source.search().collect { group -> onCompletion(StreamLoadCompletion.Addon(group)) } }
     }
 
-    targets.pluginProviderGroups.forEach { providerGroup ->
-        providerGroup.scrapers.forEach { scraper ->
-            launch {
+    // Sık Türkçe getiren ve hızlı kaynaklar önce sıraya girer
+    targets.pluginProviderGroups
+        .flatMap { grup -> grup.scrapers.map { grup to it } }
+        .sortedBy { (_, kaynak) -> DarkTvKaynakPuani.sira(kaynak.id) }
+        .forEach { (providerGroup, scraper) ->
+            launch(start = CoroutineStart.UNDISPATCHED) {
                 val completion = PluginRepository.executeScraper(
                     scraper = scraper,
                     tmdbId = pluginContentId(
@@ -295,11 +299,16 @@ private fun CoroutineScope.launchStreamSearchTasks(
                         StreamLoadCompletion.PluginScraper(
                             addonId = providerGroup.addonId,
                             streams = results.map { result ->
-                                result.toStreamItem(
+                                val oge = result.toStreamItem(
                                     scraper = scraper,
                                     addonName = providerGroup.addonName,
                                     addonId = providerGroup.addonId,
                                     includeScraperNameInSubtitle = false,
+                                )
+                                val sure = DarkTvKaynakPuani.sonSure(scraper.id)
+                                oge.copy(
+                                    description = listOfNotNull(oge.description?.takeIf { it.isNotBlank() }, sure?.let { "⏱ $it" })
+                                        .joinToString(" · ").ifBlank { null },
                                 )
                             },
                             error = null,
@@ -317,7 +326,6 @@ private fun CoroutineScope.launchStreamSearchTasks(
                 onCompletion(completion)
             }
         }
-    }
 }
 
 /**
