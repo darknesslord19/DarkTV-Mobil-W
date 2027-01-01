@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -61,7 +62,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -201,14 +201,20 @@ internal fun DarkTvSahne(items: List<MetaPreview>, ayar: DarkTvAfisAyari, onTikl
     if (adet == 0) return
     val konum = remember(adet) { Animatable((adet / 2).toFloat()) }
     val kapsam = rememberCoroutineScope()
-    val secili = ((konum.value.roundToInt() % adet) + adet) % adet
+    // Yalnız ortadaki afiş değişince yeniden kurulur; kayma sırasında sadece çizim yenilenir
+    val secili by remember(adet) { derivedStateOf { ((konum.value.roundToInt() % adet) + adet) % adet } }
     val film = liste[secili]
     val adres = film.poster ?: film.banner
     LaunchedEffect(adres) { DarkTvSahneRenk.secili = adres }
-    // Beş saniyede bir sıradaki afiş
-    LaunchedEffect(secili, adet) {
-        delay(5_000)
-        if (adet > 1) konum.animateTo(konum.value.roundToInt() + 1f, tween(600, easing = FastOutSlowInEasing))
+    var surukleniyor by remember { mutableStateOf(false) }
+    // Beş saniyede bir sıradaki afiş. Anahtarda "secili" yok: geçiş kendi kendini yarıda kesmesin.
+    LaunchedEffect(adet, surukleniyor) {
+        if (surukleniyor || adet < 2) return@LaunchedEffect
+        while (true) {
+            delay(5_000)
+            // Ayrı iş: parmak animasyonu keserse sayaç ölmesin
+            launch { konum.animateTo(konum.value.roundToInt() + 1f, tween(600, easing = FastOutSlowInEasing)) }
+        }
     }
 
     val sonsuz = rememberInfiniteTransition(label = "sahne")
@@ -229,12 +235,16 @@ internal fun DarkTvSahne(items: List<MetaPreview>, ayar: DarkTvAfisAyari, onTikl
                     .fillMaxWidth()
                     .height(h + 30.dp + ust + alt)
                     .pointerInput(adet) {
+                        fun otur() {
+                            surukleniyor = false
+                            kapsam.launch {
+                                konum.animateTo(konum.value.roundToInt().toFloat(), tween(320, easing = FastOutSlowInEasing))
+                            }
+                        }
                         detectHorizontalDragGestures(
-                            onDragEnd = {
-                                kapsam.launch {
-                                    konum.animateTo(konum.value.roundToInt().toFloat(), tween(320, easing = FastOutSlowInEasing))
-                                }
-                            },
+                            onDragStart = { surukleniyor = true },
+                            onDragEnd = { otur() },
+                            onDragCancel = { otur() },
                         ) { degisim, fark ->
                             degisim.consume()
                             kapsam.launch { konum.snapTo(konum.value - fark / adim) }
@@ -255,53 +265,61 @@ internal fun DarkTvSahne(items: List<MetaPreview>, ayar: DarkTvAfisAyari, onTikl
                 contentAlignment = Alignment.TopCenter,
             ) {
                 liste.forEachIndexed { i, oge ->
-                    var d = i - konum.value
-                    d -= floor(d / adet + .5f) * adet
-                    val yer = yerlesim(ayar.gorunum, d, w.value, h.value, i, adet)
-                    if (yer.gorunme <= 0f || yer.z > 900f) return@forEachIndexed
-                    val a = abs(d)
+                    fun uzaklik(k: Float): Float {
+                        var d = i - k
+                        d -= floor(d / adet + .5f) * adet
+                        return d
+                    }
+                    val sira by remember(adet) { derivedStateOf { uzaklik(konum.value.roundToInt().toFloat()).roundToInt() } }
+                    val cizilsin = (-1..1).any {
+                        val yer = yerlesim(ayar.gorunum, (sira + it).toFloat(), w.value, h.value, i, adet)
+                        yer.gorunme > 0f && yer.z <= 900f
+                    }
+                    if (!cizilsin) return@forEachIndexed
+                    val a = abs(sira)
                     val ortada = i == secili
-                    val perspektif = 1100f / (1100f - yer.z)
-                    val sallama = if (ayar.sallanma && ortada) sin(zaman * 2 * PI.toFloat() * 3.33f) * 3.5f else 0f
-                    val titreme = if (ayar.titreme && ortada) {
-                        val t = (zaman * 8000f % 2600f) / 2600f
-                        if (t < .18f) 4f * (1 - t / .18f) * sin(t * PI.toFloat() / .02f) else 0f
-                    } else 0f
-                    val ziplama = if (ayar.gorunum == "dance") -.07f * h.value * abs(sin((zaman * 5 + i * .125f) * PI.toFloat())) else 0f
-                    val takla = if (ayar.gorunum == "showcase") {
-                        val kesir = konum.value - floor(konum.value)
-                        if (kesir < .5f) kesir * 164f else -(1 - kesir) * 164f
-                    } else 0f
-                    val karanlik = if (ayar.gorunum == "flower") .25f * min(a, 1f) else min(a * .18f, .8f)
 
                     Box(
                         modifier = Modifier
-                            .zIndex(if (ayar.gorunum == "stack" && d < -.01f) 200f else 100f - a)
+                            .zIndex(if (ayar.gorunum == "stack" && sira < 0) 200f else 100f - a)
                             .padding(top = 10.dp + ust)
-                            .offset {
-                                IntOffset(
-                                    ((yer.x * perspektif + titreme).dp).roundToPx(),
-                                    ((yer.y * perspektif + ziplama).dp).roundToPx(),
-                                )
-                            }
                             .size(w, h)
                             .graphicsLayer {
+                                // Burada okunan değerler her karede yalnız çizimi yeniler
+                                val d = uzaklik(konum.value)
+                                val yer = yerlesim(ayar.gorunum, d, w.value, h.value, i, adet)
+                                val perspektif = 1100f / (1100f - min(yer.z, 900f))
+                                var ek = 0f
+                                if (ayar.titreme && ortada) {
+                                    val t = (zaman * 8000f % 2600f) / 2600f
+                                    if (t < .18f) ek = 4f * (1 - t / .18f) * sin(t * PI.toFloat() / .02f)
+                                }
+                                val ziplama = if (ayar.gorunum == "dance") -.07f * h.value * abs(sin((zaman * 5 + i * .125f) * PI.toFloat())) else 0f
+                                var takla = 0f
+                                if (ayar.gorunum == "showcase") {
+                                    val kesir = konum.value - floor(konum.value)
+                                    takla = if (kesir < .5f) kesir * 164f else -(1 - kesir) * 164f
+                                }
                                 transformOrigin = when (ayar.gorunum) {
                                     "fan" -> TransformOrigin(.5f, 1f)
                                     "hand" -> TransformOrigin(.5f, 1.35f)
                                     "rainbow" -> TransformOrigin(.5f, 2.5f)
                                     else -> TransformOrigin.Center
                                 }
+                                translationX = (yer.x * perspektif + ek) * density
+                                translationY = (yer.y * perspektif + ziplama) * density
                                 rotationZ = yer.don
                                 rotationY = yer.donY + takla
                                 scaleX = yer.olcek * perspektif
                                 scaleY = yer.olcek * perspektif
-                                alpha = yer.gorunme
+                                alpha = if (yer.z > 900f) 0f else yer.gorunme
                                 cameraDistance = 14f * density
                             }
                             .clickable {
                                 if (ortada) onTikla?.invoke(oge)
-                                else kapsam.launch { konum.animateTo(konum.value + d, tween(450, easing = FastOutSlowInEasing)) }
+                                else kapsam.launch {
+                                    konum.animateTo(konum.value + uzaklik(konum.value), tween(450, easing = FastOutSlowInEasing))
+                                }
                             },
                     ) {
                         val resim = oge.poster ?: oge.banner
@@ -313,7 +331,7 @@ internal fun DarkTvSahne(items: List<MetaPreview>, ayar: DarkTvAfisAyari, onTikl
                                 .graphicsLayer {
                                     if (ayar.sallanma && ortada) {
                                         transformOrigin = TransformOrigin(.5f, -.08f)
-                                        rotationZ = sallama
+                                        rotationZ = sin(zaman * 2 * PI.toFloat() * 3.33f) * 3.5f
                                     }
                                     val p = dokunma
                                     if (ayar.egilme && ortada && p != null) {
@@ -323,6 +341,12 @@ internal fun DarkTvSahne(items: List<MetaPreview>, ayar: DarkTvAfisAyari, onTikl
                                 }
                                 .then(odak)
                                 .clip(kose)
+                                .drawWithContent {
+                                    drawContent()
+                                    val uzak = abs(uzaklik(konum.value))
+                                    val karanlik = if (ayar.gorunum == "flower") .25f * min(uzak, 1f) else min(uzak * .18f, .8f)
+                                    if (karanlik > 0f) drawRect(Color.Black.copy(alpha = karanlik))
+                                }
                                 .background(if (ayar.gorunum == "polaroid") Color(0xFFF4F1EA) else Color(0xFF1A1D27))
                                 .then(if (ayar.gorunum == "polaroid") Modifier.padding(start = 8.dp, top = 8.dp, end = 8.dp, bottom = 32.dp) else Modifier),
                         ) {
@@ -343,7 +367,6 @@ internal fun DarkTvSahne(items: List<MetaPreview>, ayar: DarkTvAfisAyari, onTikl
                                     resim?.let { DarkTvSahneRenk.oku(it, darkTvResim(durum.result)) }
                                 },
                             )
-                            if (karanlik > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = karanlik)))
                         }
                         if (ayar.yansima) {
                             AsyncImage(
