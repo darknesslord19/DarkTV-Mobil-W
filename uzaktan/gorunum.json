@@ -9,11 +9,14 @@
     "kapsam": "hepsi"
   },
   "oynatma": {
-    "otomatik": true,
+    "otomatik": false,
     "ayarGoster": false,
     "onceTurkce": true
   },
   "drama": {
+    "depo": "https://raw.githubusercontent.com/banadabi/arcanadrama-addons/main/repo.json",
+    "nuvioKatalog": "",
+    "nuvioEklenti": "",
     "acik": true,
     "bolumSayisi": true,
     "otomatikGecis": true,
