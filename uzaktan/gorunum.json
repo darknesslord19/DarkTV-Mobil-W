@@ -9,7 +9,7 @@
     "kapsam": "hepsi"
   },
   "oynatma": {
-    "otomatik": false,
+    "otomatik": true,
     "ayarGoster": false,
     "onceTurkce": true
   },
